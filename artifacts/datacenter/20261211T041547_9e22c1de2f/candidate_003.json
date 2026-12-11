@@ -1,0 +1,100 @@
+{
+  "id": 3,
+  "parent": 0,
+  "valid": true,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 334,
+    "prompt_tokens": 1522,
+    "prompt_tokens_details": {
+      "cached_tokens": 1015
+    },
+    "total_tokens": 1856
+  },
+  "expression": "maximum(0, (free_cpu - cpu) / (cpu + 1e-9)) + maximum(0, (free_ram - ram) / (ram + 1e-9)) - 0.001 * (maximum(0, free_cpu - cpu) + maximum(0, free_ram - ram))",
+  "coefficients": null,
+  "rationale": "The original function `-(a+b)` is equivalent to `-(free_cpu - cpu + free_ram - ram)`. This prioritizes jobs that require less resources, which can lead to fragmentation and lower acceptance rates for larger jobs. The proposed function aims to balance resource availability with job requirements. It prioritizes machines that have a high ratio of free CPU to requested CPU (`(free_cpu - cpu) / (cpu + 1e-9)`) and similarly for RAM. The `maximum(0, ...)` ensures that only positive ratios contribute to the priority, meaning we only favor machines with *more* free resources than requested. A small penalty is added to discourage long waiting times, calculated as `0.001 * (maximum(0, free_cpu - cpu) + maximum(0, free_ram - ram))`. This term is a simplification of the original penalty and aims to penalize machines that have a large surplus of free resources, as this might indicate they are underutilized and could potentially accommodate jobs faster. This new function is a genuine arithmetic change that attempts to improve acceptance rate by considering resource ratios and adding a nuanced waiting penalty.",
+  "train": {
+    "score": 0.8696429038047152,
+    "accepted_rate": 0.8699324560362752,
+    "mean_wait": 87.15522169954923,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 857,
+        "completed": 857,
+        "rejected": 330,
+        "accepted_rate": 0.7219882055602359,
+        "mean_wait": 50.98349720186699,
+        "p95_wait": 209.56409179999991,
+        "mean_cpu": 0.48269571035853404,
+        "mean_ram": 0.5549769731275365,
+        "valid": true,
+        "decisions": 857,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7218188251708609
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.89444172046888,
+        "p95_wait": 261.3681792,
+        "mean_cpu": 0.25545450696196625,
+        "mean_ram": 0.09435188455853288,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.973196340646427
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 21.209674580645164,
+        "p95_wait": 153.78182230000004,
+        "mean_cpu": 0.15382761642507997,
+        "mean_ram": 0.06982545946323007,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.9999295359648483
+      },
+      {
+        "jobs": 1093,
+        "accepted": 857,
+        "completed": 857,
+        "rejected": 236,
+        "accepted_rate": 0.7840805123513266,
+        "mean_wait": 136.53327329521588,
+        "p95_wait": 280.25801060000003,
+        "mean_cpu": 0.4007612977810336,
+        "mean_ram": 0.12143566360173108,
+        "valid": true,
+        "decisions": 857,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.7836269134367245
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 5.1617352000000665
+}

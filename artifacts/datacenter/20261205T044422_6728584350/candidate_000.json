@@ -1,0 +1,99 @@
+{
+  "id": 0,
+  "parent": null,
+  "expression": "-(a+b)",
+  "coefficients": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "origin": "best_fit",
+  "rationale": "Xuất phát từ Best Fit; heuristic bài báo chỉ dùng làm đối chứng đánh giá.",
+  "valid": true,
+  "train": {
+    "score": 0.5895241377208141,
+    "accepted_rate": 0.5897462446004234,
+    "mean_wait": 66.85417076235072,
+    "per_trace": [
+      {
+        "jobs": 2000,
+        "accepted": 1021,
+        "completed": 1021,
+        "rejected": 979,
+        "accepted_rate": 0.5105,
+        "mean_wait": 88.45403057100881,
+        "p95_wait": 283.59728100000007,
+        "mean_cpu": 0.48198019205579207,
+        "mean_ram": 0.553274517364154,
+        "valid": true,
+        "decisions": 1021,
+        "ticks": 24362.43236,
+        "event_steps": 3999,
+        "time_unit": "seconds",
+        "utility": 0.5102061327888006
+      },
+      {
+        "jobs": 1914,
+        "accepted": 1685,
+        "completed": 1685,
+        "rejected": 229,
+        "accepted_rate": 0.880355276907001,
+        "mean_wait": 89.28307562195845,
+        "p95_wait": 283.2908656000001,
+        "mean_cpu": 0.20668110738051274,
+        "mean_ram": 0.08624230252466729,
+        "valid": true,
+        "decisions": 1685,
+        "ticks": 12508.856386,
+        "event_steps": 3827,
+        "time_unit": "seconds",
+        "utility": 0.8800586553933067
+      },
+      {
+        "jobs": 1887,
+        "accepted": 96,
+        "completed": 96,
+        "rejected": 1791,
+        "accepted_rate": 0.05087440381558029,
+        "mean_wait": 0.0,
+        "p95_wait": 0.0,
+        "mean_cpu": 0.43403661535593113,
+        "mean_ram": 0.13833559392325187,
+        "valid": true,
+        "decisions": 96,
+        "ticks": 15783.000453,
+        "event_steps": 3773,
+        "time_unit": "seconds",
+        "utility": 0.05087440381558029
+      },
+      {
+        "jobs": 1982,
+        "accepted": 1818,
+        "completed": 1818,
+        "rejected": 164,
+        "accepted_rate": 0.917255297679112,
+        "mean_wait": 89.67957685643566,
+        "p95_wait": 255.35078975,
+        "mean_cpu": 0.24196973415783482,
+        "mean_ram": 0.33701897996087155,
+        "valid": true,
+        "decisions": 1818,
+        "ticks": 10294.592044,
+        "event_steps": 3963,
+        "time_unit": "seconds",
+        "utility": 0.916957358885569
+      }
+    ],
+    "trace_hashes": [
+      "e0617c70be9712abeee48277458045d87a7799d9462b30ccdecbc5938977dfb2",
+      "e223af97d396f08ad7cfc03a593b39255e60e20ad761c096b1612c36301351ae",
+      "ebc3a17b1536245297647ac2c9b2c7d2c96b7545741456a7ae0ef1741a0390b3",
+      "32dbc376bc0d613c8accae84417de249ca5130e9e61b0b38486fb243419fc361"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "parent": 0,
+  "valid": false,
+  "origin": "api",
+  "error": "LLM API trả HTTP 429 sau 3 lần gọi; kiểm tra model, key và hạn mức.",
+  "transport": {
+    "http_attempts": 3,
+    "http_status": 429
+  },
+  "seconds": 60.861844899999824
+}

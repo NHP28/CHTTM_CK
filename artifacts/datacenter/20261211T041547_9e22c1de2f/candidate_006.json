@@ -1,0 +1,97 @@
+{
+  "id": 6,
+  "parent": 0,
+  "valid": true,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 231,
+    "prompt_tokens": 1522,
+    "total_tokens": 1753
+  },
+  "expression": "minimum(1.0, (cpu + ram) / (free_cpu + free_ram + 1e-9))",
+  "coefficients": null,
+  "rationale": "The previous function `-(a+b)` was essentially trying to maximize the available resources by minimizing the used resources (`a` and `b`). However, it did not directly consider the total available resources or the ratio of demand to supply. The new function `minimum(1.0, (cpu + ram) / (free_cpu + free_ram + 1e-9))` prioritizes jobs that have a lower demand relative to the total available resources (CPU and RAM). By taking the minimum with 1.0, it caps the priority at 1, preventing extremely high priorities for jobs with very little demand. This approach aims to improve the accepted rate by favoring jobs that are more likely to fit within the available resources. The epsilon is added to prevent division by zero. The fitness function already penalizes waiting time, so this expression focuses on maximizing the accepted rate by considering resource utilization.",
+  "train": {
+    "score": 0.8666540532833438,
+    "accepted_rate": 0.8669476195451942,
+    "mean_wait": 88.36344481697648,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 845,
+        "completed": 845,
+        "rejected": 342,
+        "accepted_rate": 0.7118786857624263,
+        "mean_wait": 55.94743864852071,
+        "p95_wait": 210.8283654000001,
+        "mean_cpu": 0.4811458480228557,
+        "mean_ram": 0.5548319063296695,
+        "valid": true,
+        "decisions": 845,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7116928138732286
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.7713489522092,
+        "p95_wait": 261.3545892,
+        "mean_cpu": 0.25545450696196625,
+        "mean_ram": 0.09435188455853305,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.9731967495925009
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 21.24373240752688,
+        "p95_wait": 153.7812422,
+        "mean_cpu": 0.1538276164250799,
+        "mean_ram": 0.06982545946323006,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.9999294228159218
+      },
+      {
+        "jobs": 1093,
+        "accepted": 855,
+        "completed": 855,
+        "rejected": 238,
+        "accepted_rate": 0.7822506861848124,
+        "mean_wait": 136.49125925964913,
+        "p95_wait": 280.39237679999997,
+        "mean_cpu": 0.39979929412990295,
+        "mean_ram": 0.12136761453284037,
+        "valid": true,
+        "decisions": 855,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.7817972268517239
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 5.096317999999883
+}

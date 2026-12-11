@@ -1,0 +1,29 @@
+{
+  "id": "bestfit_start_v2",
+  "initial_policy": "best_fit",
+  "initial_expression": "-(a+b)",
+  "paper_role": "evaluation_only",
+  "fitness": "accepted_rate - 0.001 * mean_wait/(max_wait+1)",
+  "selection": "Top five train candidates plus initial; maximize validation score, then train score, then shorter expression.",
+  "dataset_hashes": {
+    "train": [
+      "e0617c70be9712abeee48277458045d87a7799d9462b30ccdecbc5938977dfb2",
+      "e223af97d396f08ad7cfc03a593b39255e60e20ad761c096b1612c36301351ae",
+      "ebc3a17b1536245297647ac2c9b2c7d2c96b7545741456a7ae0ef1741a0390b3",
+      "32dbc376bc0d613c8accae84417de249ca5130e9e61b0b38486fb243419fc361"
+    ],
+    "validation": [
+      "372f1a2e561ee4649832df4cbcc4f4da6384768a0dbef994253388475522b2dc",
+      "e9d0c9e0a40d5c635af3eae946b28792421cf51bdd7b7f51930db0434f33d3eb"
+    ],
+    "test": [
+      "10a0a798fece571591078bc0a9344b815377938d643c38e55008c7075c3fbd2b",
+      "19e67194a188d99181044ffd0887e3b1a0cacd1bcbfe0920a41753a9b1b7f807",
+      "050969edcd3f17c93364947e930ff691625c130cc76b902c23705bf295883834",
+      "c67941ecf0621d8769fc6e388e78512f19b87a542264bfce03f1837ae7e7e30e",
+      "1d32d0738aebf391733e91d13289bd50cf1b207727cbfbb05a5aee0e98891f88"
+    ]
+  },
+  "evaluation_status": "exploratory_public_trace_replication",
+  "limitation": "This public subset and its test windows have been inspected during development; not a pristine confirmatory test."
+}

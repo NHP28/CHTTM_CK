@@ -1,0 +1,20 @@
+{
+  "id": 7,
+  "parent": 0,
+  "valid": false,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 290,
+    "prompt_tokens": 1522,
+    "prompt_tokens_details": {
+      "cached_tokens": 1015
+    },
+    "total_tokens": 1812
+  },
+  "expression": "maximum(0, 1 - (cpu + ram) / (free_cpu + free_ram + 1e-9)) - 0.001 * (mean_wait / (max_wait + 1))",
+  "coefficients": null,
+  "rationale": "The previous function `-(a+b)` focused solely on minimizing the sum of unused CPU and RAM, which might have led to over-provisioning and higher waiting times. The new function aims to balance resource utilization with job acceptance and waiting time. It prioritizes jobs that have a higher demand relative to available resources (represented by `1 - (cpu + ram) / (free_cpu + free_ram)`). This term encourages placing jobs on machines that are already somewhat utilized, as opposed to completely idle ones, which can lead to better overall packing. The `maximum(0, ...)` ensures that the resource utilization term doesn't become negative, effectively capping its contribution. The penalty term `0.001 * (mean_wait / (max_wait + 1))` is retained to penalize longer waiting times, but its impact is slightly reduced by the new resource utilization term. This approach aims to increase the accepted rate by making more informed decisions about machine selection, considering both resource availability and the potential for efficient packing, while still keeping waiting times in check.",
+  "error": "Unknown priority variable",
+  "seconds": 1.8379893999999695
+}

@@ -1,0 +1,97 @@
+{
+  "id": 5,
+  "parent": 4,
+  "valid": true,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 170,
+    "prompt_tokens": 1702,
+    "total_tokens": 1872
+  },
+  "expression": "-( (u + v) / 2.0 * 1000.0 + (a + b) / 2.0 * 0.001 )",
+  "coefficients": null,
+  "rationale": "The previous function used `maximum(u, v)` which heavily favors jobs that require the resource with the highest utilization. This can lead to an imbalance and potentially reject jobs that could have been scheduled on a less utilized resource. The new function uses the average utilization `(u + v) / 2.0` and average free resource `(a + b) / 2.0`. This promotes a more balanced scheduling by considering both CPU and RAM utilization. The penalty for waiting is kept small at `0.001`.",
+  "train": {
+    "score": 0.8683626362250222,
+    "accepted_rate": 0.8686506527865223,
+    "mean_wait": 86.69298501155589,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 852,
+        "completed": 852,
+        "rejected": 335,
+        "accepted_rate": 0.7177759056444819,
+        "mean_wait": 49.66825713849765,
+        "p95_wait": 207.40069709999995,
+        "mean_cpu": 0.4836900446240642,
+        "mean_ram": 0.5549444877239497,
+        "valid": true,
+        "decisions": 852,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7176108948234238
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.92366266816953,
+        "p95_wait": 261.3681792,
+        "mean_cpu": 0.2554545069619664,
+        "mean_ram": 0.09435188455853293,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.9731962435668665
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 20.869970350537635,
+        "p95_wait": 153.78167065000005,
+        "mean_cpu": 0.15382761642507997,
+        "mean_ram": 0.06982545946323003,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.9999306645503304
+      },
+      {
+        "jobs": 1093,
+        "accepted": 856,
+        "completed": 856,
+        "rejected": 237,
+        "accepted_rate": 0.7831655992680695,
+        "mean_wait": 136.3100498890187,
+        "p95_wait": 280.317966,
+        "mean_cpu": 0.4003436644546486,
+        "mean_ram": 0.12131094382589494,
+        "valid": true,
+        "decisions": 856,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.7827127419594682
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 4.695307299999968
+}

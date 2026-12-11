@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "parent": 0,
+  "valid": false,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 256,
+    "prompt_tokens": 1522,
+    "total_tokens": 1778
+  },
+  "expression": "maximum(0, (cpu + ram) / (free_cpu + free_ram + 1e-9)) - 0.001 * mean_wait / (max_wait + 1)",
+  "coefficients": null,
+  "rationale": "The original function `-(a+b)` aims to minimize the sum of unused resources. However, it doesn't directly consider the available capacity. The proposed function `maximum(0, (cpu + ram) / (free_cpu + free_ram + 1e-9))` prioritizes jobs that can be placed on machines with higher available resource ratios (cpu + ram) / (free_cpu + free_ram). This is a more direct measure of machine suitability. The `maximum(0, ...)` ensures that the priority is non-negative. The epsilon is added for numerical stability. The waiting penalty `0.001 * mean_wait / (max_wait + 1)` is kept to penalize jobs that wait longer, aiming to balance throughput with responsiveness. This new function directly uses the resource utilization and availability to prioritize, offering a different heuristic than the previous one which focused on minimizing negative slack.",
+  "error": "Unknown priority variable",
+  "seconds": 2.250358500000175
+}

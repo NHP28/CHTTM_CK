@@ -1,0 +1,38 @@
+{
+  "selected_at_utc": "2026-12-03T09:48:43.574639+00:00",
+  "test_evaluation_started": false,
+  "selected_id": 2,
+  "expression": "-((1.00000)*(a+b)+(0.44842)*1/(a+b+0.001))",
+  "finalists": [
+    {
+      "id": 8,
+      "train_score": 0.8697825242947356,
+      "validation_score": 0.7846012118034051
+    },
+    {
+      "id": 7,
+      "train_score": 0.8696053882466647,
+      "validation_score": 0.7837653436291282
+    },
+    {
+      "id": 2,
+      "train_score": 0.8692021656790331,
+      "validation_score": 0.7846068051239599
+    },
+    {
+      "id": 3,
+      "train_score": 0.8689532632420407,
+      "validation_score": 0.7837301449197439
+    },
+    {
+      "id": 4,
+      "train_score": 0.867496294848918,
+      "validation_score": 0.782874703873579
+    },
+    {
+      "id": 0,
+      "train_score": 0.8666540532833438,
+      "validation_score": 0.7828766474920521
+    }
+  ]
+}

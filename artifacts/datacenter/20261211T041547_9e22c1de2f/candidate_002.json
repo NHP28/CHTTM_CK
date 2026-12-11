@@ -1,0 +1,20 @@
+{
+  "id": 2,
+  "parent": 0,
+  "valid": false,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 240,
+    "prompt_tokens": 1522,
+    "prompt_tokens_details": {
+      "cached_tokens": 1015
+    },
+    "total_tokens": 1762
+  },
+  "expression": "-(maximum(u, v) * minimum(a, b) - 0.001 * mean_wait / (max_wait + 1))",
+  "coefficients": null,
+  "rationale": "The previous priority function `-(a+b)` prioritized machines with more available CPU and RAM, but did not consider the job's resource needs. The new function `-(maximum(u, v) * minimum(a, b) - 0.001 * mean_wait / (max_wait + 1))` aims to improve the acceptance rate by considering both the relative availability of the most constrained resource (maximum of u and v) and the absolute scarcity of the least constrained resource (minimum of a and b). Multiplying these two terms creates a score that favors machines where the most needed resource is abundant and the least needed resource is also available. The penalty term `0.001 * mean_wait / (max_wait + 1)` is retained to penalize longer waiting times, ensuring that jobs are not excessively delayed. This approach balances resource utilization with timely job completion.",
+  "error": "Unknown priority variable",
+  "seconds": 1.7062834999999268
+}

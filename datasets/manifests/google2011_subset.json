@@ -1,0 +1,96 @@
+{
+  "dataset": "Google Cluster Data 2011, version 2.1",
+  "synthetic": false,
+  "source": "https://github.com/google/cluster-data/blob/master/ClusterData2011_2.md",
+  "schema_url": "https://storage.googleapis.com/clusterdata-2011-2/schema.csv",
+  "license": "CC-BY; credit Google, Charles Reiss and John Wilkes",
+  "download_manifest": "datasets/manifests/google2011_download.json",
+  "raw_audit": {
+    "event_rows": 1086990,
+    "excluded_missing_info_or_spread_constraint": 111480,
+    "excluded_complex_or_incomplete_lifecycle": 152906,
+    "excluded_invalid_or_left_censored_time": 6666,
+    "excluded_missing_or_invalid_requests": 787,
+    "task_identities": 345562,
+    "retained_simple_complete_tasks": 73723
+  },
+  "raw_time_range": {
+    "first_positive_event_us": 600026913,
+    "last_event_us": 30666441808,
+    "shards": 6
+  },
+  "schema_positions": {
+    "time": 0,
+    "missing info": 1,
+    "job ID": 2,
+    "task index": 3,
+    "machine ID": 4,
+    "event type": 5,
+    "user": 6,
+    "scheduling class": 7,
+    "priority": 8,
+    "CPU request": 9,
+    "memory request": 10,
+    "disk space request": 11,
+    "different machines restriction": 12
+  },
+  "chronological_boundaries_us": [
+    19198216320,
+    23353828138
+  ],
+  "excluded_tasks_in_jobs_crossing_split_boundaries": 1937,
+  "excluded_by_per_split_task_budget": {
+    "train": 13534,
+    "validation": 4455,
+    "test": 3797
+  },
+  "files": {
+    "train": {
+      "path": "datasets/processed/google2011/train.json",
+      "tasks": 30000,
+      "jobs": 2081,
+      "sha256": "e26f00d27256bfc4a75e848a21045889465eacab0c1aa1b339b58976b274190c",
+      "first_submit_us": 604046280,
+      "last_submit_us": 16117133312
+    },
+    "validation": {
+      "path": "datasets/processed/google2011/validation.json",
+      "tasks": 10000,
+      "jobs": 736,
+      "sha256": "e5eed47a7a514eb1e51ea731e23023e79b81de868163e5f8310aaf7fb25ba1d5",
+      "first_submit_us": 19207973732,
+      "last_submit_us": 22566596968
+    },
+    "test": {
+      "path": "datasets/processed/google2011/test.json",
+      "tasks": 10000,
+      "jobs": 528,
+      "sha256": "cc2bf7d57525973f5f03189ab642fa77dda9aa11dc77aadc337761fdfaa46541",
+      "first_submit_us": 23361040096,
+      "last_submit_us": 27484810241
+    }
+  },
+  "machine_capacity": [
+    0.5,
+    0.4995
+  ],
+  "machine_profile_frequency": 6672,
+  "normalization": "Keep original CPU/memory units; each virtual machine uses the most frequent initial hardware capacity profile. No min-max fit on test.",
+  "rules": [
+    "Keep exactly one SUBMIT(0), SCHEDULE(1), FINISH(4), positive submission time and positive running duration.",
+    "Exclude missing-info records, resource updates, restarts, eviction, failure, kill, incomplete lifetimes and spread constraints.",
+    "Use CPU and memory REQUEST at submission; do not substitute observed usage.",
+    "Arrival is SUBMIT time. Service duration is FINISH minus SCHEDULE, not FINISH minus SUBMIT.",
+    "Use microseconds from source; replay converts to seconds without rounding to ticks.",
+    "Partition chronologically at 60/80 percent submission quantiles; exclude whole jobs spanning a boundary.",
+    "Retain whole observed eligible-job groups within per-split task budgets in chronological order."
+  ],
+  "limitations": [
+    "Only first six shards, not a representative sample of all 29 days.",
+    "Completed simple lifetimes are selected; right-censoring and workload filtering introduce selection bias.",
+    "A retained job may have other tasks excluded by lifecycle filtering; full job dependency semantics are not reconstructed.",
+    "CPU/RAM only; placement constraints, priorities, disk, failures and performance interference are not modeled.",
+    "Logged runtime is assumed invariant under simulated placement. Its future value is never exposed to the priority function.",
+    "Queue deadlines and virtual machine count are experiment settings, not SLAs supplied by the trace."
+  ]
+}

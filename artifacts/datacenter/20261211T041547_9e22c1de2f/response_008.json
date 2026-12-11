@@ -1,0 +1,12 @@
+{
+  "text": "```json\n{\n  \"expression\": \"minimum(1000.0, (cpu + ram) / (free_cpu + free_ram + 1e-9) - 0.001 * mean_wait / (max_wait + 1))\",\n  \"rationale\": \"The previous function `-(a+b)` was equivalent to `-(free_cpu - cpu + free_ram - ram)`, which is `cpu + ram - free_cpu - free_ram`. This prioritizes machines with high resource utilization (high `cpu` and `ram`) and low free resources. However, it doesn't directly consider the available capacity (`free_cpu`, `free_ram`) for new jobs. The new expression `minimum(1000.0, (cpu + ram) / (free_cpu + free_ram + 1e-9) - 0.001 * mean_wait / (max_wait + 1))` aims to improve the accepted rate by considering both resource utilization and available capacity. The term `(cpu + ram) / (free_cpu + free_ram + 1e-9)` represents the ratio of used resources to free resources, scaled by the total used resources. A higher value indicates a machine that is more utilized relative to its free capacity. The `minimum(1000.0, ...)` is a cap to prevent excessively high values. The penalty term `- 0.001 * mean_wait / (max_wait + 1)` is retained from the objective function to penalize jobs with longer waiting times, indirectly encouraging faster scheduling and thus a higher accepted rate. This new function balances the need to place jobs on machines that are already busy (but still have capacity) with the need to avoid overly long waiting times.\"\n}\n```",
+  "usage": {
+    "completion_tokens": 388,
+    "prompt_tokens": 1522,
+    "prompt_tokens_details": {
+      "cached_tokens": 1015
+    },
+    "total_tokens": 1910
+  },
+  "model": "gemini-2.5-flash-lite"
+}

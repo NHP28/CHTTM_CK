@@ -1,0 +1,9 @@
+{
+  "text": "```json\n{\n  \"expression\": \"minimum(1.0, (cpu + ram) / (free_cpu + free_ram + 1e-9))\",\n  \"rationale\": \"The previous function `-(a+b)` was essentially trying to maximize the available resources by minimizing the used resources (`a` and `b`). However, it did not directly consider the total available resources or the ratio of demand to supply. The new function `minimum(1.0, (cpu + ram) / (free_cpu + free_ram + 1e-9))` prioritizes jobs that have a lower demand relative to the total available resources (CPU and RAM). By taking the minimum with 1.0, it caps the priority at 1, preventing extremely high priorities for jobs with very little demand. This approach aims to improve the accepted rate by favoring jobs that are more likely to fit within the available resources. The epsilon is added to prevent division by zero. The fitness function already penalizes waiting time, so this expression focuses on maximizing the accepted rate by considering resource utilization.\"\n}\n```",
+  "usage": {
+    "completion_tokens": 231,
+    "prompt_tokens": 1522,
+    "total_tokens": 1753
+  },
+  "model": "gemini-2.5-flash-lite"
+}

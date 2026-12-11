@@ -1,0 +1,9 @@
+{
+  "text": "```json\n{\n  \"expression\": \"-( (u + v) / 2.0 * 1000.0 + abs(a - b) * 0.001 )\",\n  \"rationale\": \"The previous function prioritized machines with high resource utilization (high u, v) and low idle resources (low a, b). The new function aims to balance resource utilization and idle resources more effectively. It uses the average of u and v to represent overall resource availability and the absolute difference between a and b to penalize machines with highly imbalanced idle resources. This approach may lead to better distribution of jobs across machines, reducing contention and improving the accepted rate while keeping the waiting penalty low.\"\n}\n```",
+  "usage": {
+    "completion_tokens": 153,
+    "prompt_tokens": 1804,
+    "total_tokens": 1957
+  },
+  "model": "gemini-2.5-flash-lite"
+}

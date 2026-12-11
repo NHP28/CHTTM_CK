@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "parent": 0,
+  "valid": false,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 393,
+    "prompt_tokens": 1560,
+    "total_tokens": 1953
+  },
+  "expression": "minimum(1.0, (cpu + ram) / (free_cpu + free_ram + 1e-9)) - 0.001 * (max_wait - minimum(max_wait, (cpu + ram) / (free_cpu + free_ram + 1e-9)))",
+  "coefficients": null,
+  "rationale": "The previous function `-(a+b)` prioritizes machines with high available resources (low `a` and `b`). However, it doesn't directly consider the job's resource requirements relative to the machine's total capacity. The new function `minimum(1.0, (cpu + ram) / (free_cpu + free_ram + 1e-9)) - 0.001 * (max_wait - minimum(max_wait, (cpu + ram) / (free_cpu + free_ram + 1e-9)))` aims to improve this. It calculates the ratio of requested resources (`cpu + ram`) to available resources (`free_cpu + free_ram`). This ratio is capped at 1.0 using `minimum(1.0, ...)` to avoid excessively high priorities for jobs that are extremely small relative to the machine. The penalty term `- 0.001 * (max_wait - minimum(max_wait, (cpu + ram) / (free_cpu + free_ram + 1e-9)))` is a novel approach to penalize waiting time. It subtracts a penalty proportional to how much the job's resource ratio is *less* than the maximum wait time. This encourages accepting jobs that might have a slightly lower resource fit but would otherwise wait a long time, thus improving the overall accepted rate and potentially reducing mean wait time for jobs that *do* get accepted.",
+  "error": "Unknown priority variable",
+  "seconds": 2.2376753999999437
+}

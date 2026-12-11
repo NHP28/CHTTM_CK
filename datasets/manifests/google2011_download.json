@@ -1,0 +1,84 @@
+{
+  "dataset": "Google Cluster Data 2011 version 2.1",
+  "source": "https://storage.googleapis.com/clusterdata-2011-2/",
+  "documentation": "https://github.com/google/cluster-data/blob/master/ClusterData2011_2.md",
+  "license": "CC-BY; attribution to Google, John Wilkes and Charles Reiss",
+  "retrieved_at_utc": "2026-12-03T08:05:58.902038+00:00",
+  "task_shards_requested": 6,
+  "budget_bytes": 67108864,
+  "files": [
+    {
+      "object": "schema.csv",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/schema.csv",
+      "bytes": 3963,
+      "sha256": "b3490ab5ad8806ef30eb5bdf432b662bc4e280abdec549bb3c3edb4b1ab6baeb",
+      "etag": "\"a63e0b1d584b6899d406bde9523d970a\"",
+      "last_modified": "Tue, 18 Nov 2014 09:39:04 GMT",
+      "local_path": "datasets/raw/google2011/schema.csv"
+    },
+    {
+      "object": "machine_events/part-00000-of-00001.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/machine_events/part-00000-of-00001.csv.gz",
+      "bytes": 347211,
+      "sha256": "fc44b8d2b33a96a261382488789855be7a0ce338888c99930ff45cb592249664",
+      "etag": "\"f2db36613e6480e653eaa25b9e23eebf\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:38 GMT",
+      "local_path": "datasets/raw/google2011/machine_events/part-00000-of-00001.csv.gz"
+    },
+    {
+      "object": "task_events/part-00000-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00000-of-00500.csv.gz",
+      "bytes": 4139742,
+      "sha256": "eae977d521bc6ed5d8deef56f1e06009d41844d4eb9a7e308e610d68e1b10f18",
+      "etag": "\"8bf959e4cb5ff232ab1ac8f4bc2857ad\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:49 GMT",
+      "local_path": "datasets/raw/google2011/task_events/part-00000-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00001-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00001-of-00500.csv.gz",
+      "bytes": 924634,
+      "sha256": "c122f250cf1f9817dc722a5b7457eb5caf122619accfada078de66d40f311501",
+      "etag": "\"1f4ce6476cb11b08744a038b2bfe1d45\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:37 GMT",
+      "local_path": "datasets/raw/google2011/task_events/part-00001-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00002-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00002-of-00500.csv.gz",
+      "bytes": 1821031,
+      "sha256": "3534b71a7c6a3952f192485c4726119ff8d904fc2d7b828b8d96987db4aab767",
+      "etag": "\"e4b950db238df98b2e16b759eca25c8a\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:40 GMT",
+      "local_path": "datasets/raw/google2011/task_events/part-00002-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00003-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00003-of-00500.csv.gz",
+      "bytes": 1335641,
+      "sha256": "23b3df1b0e6c06d56c0cb28359635931bd0bbb7e584423537e23104580c56740",
+      "etag": "\"58e5ad259d59190f79d421a89ae4121f\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:22 GMT",
+      "local_path": "datasets/raw/google2011/task_events/part-00003-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00004-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00004-of-00500.csv.gz",
+      "bytes": 1367039,
+      "sha256": "84f2198e7a083021294ce9c764ba4dcbed6baad30746f257b3580874f802e88e",
+      "etag": "\"5ab37a4eff0c88307a2d51d8d235f332\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:55 GMT",
+      "local_path": "datasets/raw/google2011/task_events/part-00004-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00005-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00005-of-00500.csv.gz",
+      "bytes": 1849244,
+      "sha256": "44dc8e710448bc35a1cb51bbb0b34a8cdf58284606b6038d6e4a016aeee03cfa",
+      "etag": "\"eb7a5ad339de4fc6d5aa9ee127ba7142\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:13 GMT",
+      "local_path": "datasets/raw/google2011/task_events/part-00005-of-00500.csv.gz"
+    }
+  ],
+  "downloaded_bytes": 11788505
+}

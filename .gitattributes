@@ -1,0 +1,6 @@
+# Preserve bytes used by dataset checksums and experiment source hashes.
+*.json -text
+*.py -text
+README.md text eol=lf
+.env text eol=lf
+.env.example text eol=lf

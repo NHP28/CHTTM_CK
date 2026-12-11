@@ -1,0 +1,17 @@
+{
+  "id": 2,
+  "parent": 0,
+  "valid": false,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 276,
+    "prompt_tokens": 1560,
+    "total_tokens": 1836
+  },
+  "expression": "maximum(0, (cpu + ram) / (free_cpu + free_ram + 1e-9)) - 0.001 * mean_wait / (max_wait + 1)",
+  "coefficients": null,
+  "rationale": "The previous function `-(a+b)` which simplifies to `-(free_cpu - cpu + free_ram - ram)` is equivalent to `(cpu + ram) - (free_cpu + free_ram)`. This function prioritizes machines with less available CPU and RAM, which is counterintuitive for scheduling. The new function `maximum(0, (cpu + ram) / (free_cpu + free_ram + 1e-9))` prioritizes machines that have a higher ratio of used resources (cpu + ram) to total available resources (free_cpu + free_ram). This aims to place jobs on machines that are already more utilized, potentially leaving less utilized machines free for larger future jobs. The `maximum(0, ...)` ensures the priority is non-negative. The penalty term `0.001 * mean_wait / (max_wait + 1)` is retained from the objective function to penalize waiting time, albeit with a reduced coefficient to emphasize the resource utilization aspect more.",
+  "error": "Unknown priority variable",
+  "seconds": 1.7228878000000805
+}

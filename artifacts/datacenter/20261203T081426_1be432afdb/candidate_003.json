@@ -1,0 +1,64 @@
+{
+  "id": 3,
+  "parent": 0,
+  "valid": true,
+  "origin": "offline",
+  "expression": "-((-0.55132)*(u+v)+(1.00000)*(u/v+v/u)+(-4.04827)*(a+b)+(-0.93942)*(a-b)*(a-b))",
+  "coefficients": [
+    -0.5513203871704513,
+    1.0,
+    -4.0482658056581196,
+    -0.9394179116960721,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rationale": "Đột biến hệ số theo ngữ pháp offline; không gọi LLM.",
+  "train": {
+    "score": 0.8502154355690213,
+    "accepted_rate": 0.8503521126760563,
+    "mean_wait": 41.139809217522796,
+    "per_trace": [
+      {
+        "jobs": 567,
+        "accepted": 567,
+        "completed": 567,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 21.42379140740741,
+        "p95_wait": 140.90486339999998,
+        "mean_cpu": 0.46940901510298805,
+        "mean_ram": 0.5592725038350995,
+        "valid": true,
+        "decisions": 567,
+        "ticks": 23748.681046,
+        "event_steps": 1133,
+        "time_unit": "seconds",
+        "utility": 0.9999288246132644
+      },
+      {
+        "jobs": 568,
+        "accepted": 398,
+        "completed": 398,
+        "rejected": 170,
+        "accepted_rate": 0.7007042253521126,
+        "mean_wait": 60.855827027638185,
+        "p95_wait": 237.47908354999993,
+        "mean_cpu": 0.31856379587112404,
+        "mean_ram": 0.06274390750275972,
+        "valid": true,
+        "decisions": 398,
+        "ticks": 3905.686066,
+        "event_steps": 1135,
+        "time_unit": "seconds",
+        "utility": 0.7005020465247783
+      }
+    ],
+    "trace_hashes": [
+      "02490943b66282eb95e8a38048557033973350d8d54d3fab3ba0e57eee991878",
+      "5932b653d9a47f1078e1df2c89a32bb4212fee293cc0681fe1684a1b2adc5e3f"
+    ]
+  },
+  "seconds": 0.3328135999981896
+}

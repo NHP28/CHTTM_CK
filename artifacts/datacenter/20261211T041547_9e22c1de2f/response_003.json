@@ -1,0 +1,12 @@
+{
+  "text": "```json\n{\n  \"expression\": \"maximum(0, (free_cpu - cpu) / (cpu + 1e-9)) + maximum(0, (free_ram - ram) / (ram + 1e-9)) - 0.001 * (maximum(0, free_cpu - cpu) + maximum(0, free_ram - ram))\",\n  \"rationale\": \"The original function `-(a+b)` is equivalent to `-(free_cpu - cpu + free_ram - ram)`. This prioritizes jobs that require less resources, which can lead to fragmentation and lower acceptance rates for larger jobs. The proposed function aims to balance resource availability with job requirements. It prioritizes machines that have a high ratio of free CPU to requested CPU (`(free_cpu - cpu) / (cpu + 1e-9)`) and similarly for RAM. The `maximum(0, ...)` ensures that only positive ratios contribute to the priority, meaning we only favor machines with *more* free resources than requested. A small penalty is added to discourage long waiting times, calculated as `0.001 * (maximum(0, free_cpu - cpu) + maximum(0, free_ram - ram))`. This term is a simplification of the original penalty and aims to penalize machines that have a large surplus of free resources, as this might indicate they are underutilized and could potentially accommodate jobs faster. This new function is a genuine arithmetic change that attempts to improve acceptance rate by considering resource ratios and adding a nuanced waiting penalty.\"\n}\n```",
+  "usage": {
+    "completion_tokens": 334,
+    "prompt_tokens": 1522,
+    "prompt_tokens_details": {
+      "cached_tokens": 1015
+    },
+    "total_tokens": 1856
+  },
+  "model": "gemini-2.5-flash-lite"
+}

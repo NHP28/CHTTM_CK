@@ -1,0 +1,33 @@
+{
+  "selected_at_utc": "2026-12-11T04:16:31.862986+00:00",
+  "test_evaluation_started": false,
+  "selected_id": 3,
+  "expression": "maximum(0, (free_cpu - cpu) / (cpu + 1e-9)) + maximum(0, (free_ram - ram) / (ram + 1e-9)) - 0.001 * (maximum(0, free_cpu - cpu) + maximum(0, free_ram - ram))",
+  "finalists": [
+    {
+      "id": 4,
+      "train_score": 0.8704481170312796,
+      "validation_score": 0.783771887495149
+    },
+    {
+      "id": 3,
+      "train_score": 0.8696429038047152,
+      "validation_score": 0.7846053941907024
+    },
+    {
+      "id": 5,
+      "train_score": 0.8691853500897574,
+      "validation_score": 0.7841826026289571
+    },
+    {
+      "id": 0,
+      "train_score": 0.8666540532833438,
+      "validation_score": 0.7828766474920521
+    },
+    {
+      "id": 6,
+      "train_score": 0.8666540532833438,
+      "validation_score": 0.7828766474920521
+    }
+  ]
+}

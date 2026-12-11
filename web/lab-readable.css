@@ -1,0 +1,9 @@
+/* Task-critical controls and numeric evidence remain readable on a projector. */
+label,input,select{font-size:14px}
+.cluster-stat small{font-size:13px}
+.status-row,.section-description,.rationale,.history,.test-results,summary,details p{font-size:14px}
+table{font-size:14px}
+th{font-size:12px}
+.history-bottom{font-size:12px}
+.small-label{font-size:11px}
+@media(max-width:700px){table{font-size:12px}.status-row{font-size:12px}}

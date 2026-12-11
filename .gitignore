@@ -1,0 +1,49 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Private environment overrides; .env contains public defaults only
+.env.*
+!.env.example
+
+# Local reports, presentations and paper references
+/docs/
+/deliverables/
+/references/
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.pdf
+~$*
+
+# Document/submission helpers are not required to run the project
+/tools/build_speech.mjs
+/tools/lab_speech_content.mjs
+/tools/render_with_word.ps1
+/tools/write_github_link.py
+
+# Archived versions, QA scratch files and re-downloadable raw traces
+/archive/
+/tmp/
+/datasets/raw/
+
+# Editor, operating-system and dependency files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+node_modules/
+*.log
+*.tmp
+
+# Keep README files, processed datasets, manifests, experiment artifacts/results,
+# application source, tests and reproducibility tools under version control.

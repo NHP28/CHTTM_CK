@@ -1,0 +1,100 @@
+{
+  "id": 3,
+  "parent": 0,
+  "valid": true,
+  "origin": "offline",
+  "expression": "-((-0.55132)*(u+v)+(1.00000)*(u/v+v/u)+(-4.04827)*(a+b)+(-0.93942)*(a-b)*(a-b))",
+  "coefficients": [
+    -0.5513203871704513,
+    1.0,
+    -4.0482658056581196,
+    -0.9394179116960721,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rationale": "Đột biến hệ số theo ngữ pháp offline; không gọi LLM.",
+  "train": {
+    "score": 0.8689737249658726,
+    "accepted_rate": 0.8692643844988589,
+    "mean_wait": 87.48851942887616,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 856,
+        "completed": 856,
+        "rejected": 331,
+        "accepted_rate": 0.7211457455770851,
+        "mean_wait": 52.44710438551402,
+        "p95_wait": 211.89628425000004,
+        "mean_cpu": 0.48289340455224783,
+        "mean_ram": 0.5551577493346326,
+        "valid": true,
+        "decisions": 856,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7209715027053725
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.8642639918846,
+        "p95_wait": 261.3681792,
+        "mean_cpu": 0.25545450696196614,
+        "mean_ram": 0.09435188455853284,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.9731964409046615
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 20.85702279892473,
+        "p95_wait": 153.7812402,
+        "mean_cpu": 0.15382761642507992,
+        "mean_ram": 0.06982545946322985,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.9999307075654521
+      },
+      {
+        "jobs": 1093,
+        "accepted": 855,
+        "completed": 855,
+        "rejected": 238,
+        "accepted_rate": 0.7822506861848124,
+        "mean_wait": 136.78568653918128,
+        "p95_wait": 280.73726509999995,
+        "mean_cpu": 0.39992578445993854,
+        "mean_ram": 0.12118615038635351,
+        "valid": true,
+        "decisions": 855,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.7817962486880045
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 3.489998699998978
+}

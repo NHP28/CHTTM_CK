@@ -1,0 +1,100 @@
+{
+  "id": 1,
+  "parent": 0,
+  "valid": true,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 209,
+    "prompt_tokens": 1560,
+    "prompt_tokens_details": {
+      "cached_tokens": 1016
+    },
+    "total_tokens": 1769
+  },
+  "expression": "-(minimum(u, v) / (a + b + 1e-9))",
+  "coefficients": null,
+  "rationale": "The previous function `-(a+b)` prioritizes jobs that require the least amount of free CPU and RAM. However, it doesn't consider the *availability* of resources, only the *shortage*. This new function `-(minimum(u, v) / (a + b + 1e-9))` aims to balance resource utilization. `minimum(u, v)` prioritizes jobs that can fit into the *most constrained* resource (either CPU or RAM), as these are likely to be the bottleneck. Dividing by `(a + b + 1e-9)` penalizes jobs that would significantly increase the shortage of both resources. This should lead to a higher accepted rate by making more efficient use of the most limited resources while still penalizing excessive resource demand. The small epsilon prevents division by zero.",
+  "train": {
+    "score": 0.8697828890950234,
+    "accepted_rate": 0.8700706179319566,
+    "mean_wait": 86.60637991685005,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 862,
+        "completed": 862,
+        "rejected": 325,
+        "accepted_rate": 0.7262005054759899,
+        "mean_wait": 49.81280919257541,
+        "p95_wait": 209.95726729999998,
+        "mean_cpu": 0.48176044185893624,
+        "mean_ram": 0.5550003124022319,
+        "valid": true,
+        "decisions": 862,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7260350144155494
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.89444172046888,
+        "p95_wait": 261.3681792,
+        "mean_cpu": 0.25545450696196625,
+        "mean_ram": 0.09435188455853288,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.973196340646427
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 21.140982097849463,
+        "p95_wait": 153.78082310000005,
+        "mean_cpu": 0.1538276164250798,
+        "mean_ram": 0.06982545946323016,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.9999297641790769
+      },
+      {
+        "jobs": 1093,
+        "accepted": 853,
+        "completed": 853,
+        "rejected": 240,
+        "accepted_rate": 0.7804208600182982,
+        "mean_wait": 135.57728665650646,
+        "p95_wait": 279.829617,
+        "mean_cpu": 0.39909052767458075,
+        "mean_ram": 0.12093671378143213,
+        "valid": true,
+        "decisions": 853,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.7799704371390408
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 5.17896410000003
+}

@@ -1,0 +1,97 @@
+{
+  "id": 4,
+  "parent": 3,
+  "valid": true,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 191,
+    "prompt_tokens": 1655,
+    "total_tokens": 1846
+  },
+  "expression": "-(maximum(u, v) * 1000.0 + minimum(a, b) * 0.001)",
+  "coefficients": null,
+  "rationale": "The previous function prioritized machines with low resource utilization (high free resources) and low resource scarcity (low used resources). The new function prioritizes machines with high resource utilization (high u, v) and low resource scarcity (low a, b). This is achieved by changing the signs of the terms involving u and v, and a and b. Specifically, it now rewards machines that are highly utilized (high u, v) and penalizes machines that have a large difference between free and used resources (low a, b). The multiplication factors are kept to maintain the relative importance of CPU and RAM, and the penalty for waiting time is implicitly handled by the objective function's focus on accepted rate.",
+  "train": {
+    "score": 0.8709246096082817,
+    "accepted_rate": 0.8712142592860279,
+    "mean_wait": 87.18455300162367,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 862,
+        "completed": 862,
+        "rejected": 325,
+        "accepted_rate": 0.7262005054759899,
+        "mean_wait": 51.27276859860789,
+        "p95_wait": 211.8953979000001,
+        "mean_cpu": 0.48176044185893563,
+        "mean_ram": 0.555000312402232,
+        "valid": true,
+        "decisions": 862,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7260301640520743
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.92366266816953,
+        "p95_wait": 261.3681792,
+        "mean_cpu": 0.2554545069619664,
+        "mean_ram": 0.09435188455853293,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.9731962435668665
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 20.885984532258064,
+        "p95_wait": 153.7812422,
+        "mean_cpu": 0.15382761642507975,
+        "mean_ram": 0.06982545946322996,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.999930611347069
+      },
+      {
+        "jobs": 1093,
+        "accepted": 858,
+        "completed": 858,
+        "rejected": 235,
+        "accepted_rate": 0.7849954254345837,
+        "mean_wait": 136.65579620745922,
+        "p95_wait": 280.31170560000004,
+        "mean_cpu": 0.4012066810098311,
+        "mean_ram": 0.12156867045953564,
+        "valid": true,
+        "decisions": 858,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.784541419467117
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 5.18966260000002
+}

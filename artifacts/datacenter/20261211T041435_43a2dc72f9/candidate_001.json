@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "parent": 0,
+  "valid": false,
+  "origin": "api",
+  "model": "gemini-2.5-flash-lite",
+  "usage": {
+    "completion_tokens": 332,
+    "prompt_tokens": 1560,
+    "total_tokens": 1892
+  },
+  "expression": "maximum(0, (cpu + ram) / (free_cpu + free_ram + 1e-9)) - 0.001 * (max_wait / (mean_wait + 1e-9))",
+  "coefficients": null,
+  "rationale": "The previous function `-(a+b)` which is equivalent to `-(free_cpu - cpu + free_ram - ram)` or `(cpu + ram) - (free_cpu + free_ram)` was likely too aggressive in prioritizing jobs that consume a lot of resources, potentially leading to fragmentation and rejection of smaller jobs. The new function aims to balance resource utilization and job acceptance. `maximum(0, (cpu + ram) / (free_cpu + free_ram + 1e-9))` prioritizes jobs that have a high ratio of their resource demand (cpu+ram) relative to the available resources (free_cpu+free_ram). This encourages placing jobs on machines that can accommodate them well without being overly restrictive. The `maximum(0, ...)` ensures that the priority is not negative. The penalty term `0.001 * (max_wait / (mean_wait + 1e-9))` penalizes longer waiting times, with a preference for jobs that have already waited longer (`max_wait`) relative to the average waiting time (`mean_wait`). This is a more nuanced approach to the waiting penalty than simply subtracting `mean_wait`. The addition of `1e-9` in denominators prevents division by zero.",
+  "error": "Unknown priority variable",
+  "seconds": 1.8977747999999792
+}

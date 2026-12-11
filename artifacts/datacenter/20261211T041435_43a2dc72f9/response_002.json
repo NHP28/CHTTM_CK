@@ -1,0 +1,9 @@
+{
+  "text": "```json\n{\n  \"expression\": \"minimum(1.0, (cpu + ram) / (free_cpu + free_ram + 1e-9)) - 0.001 * (max_wait - mean_wait) / (max_wait + 1)\",\n  \"rationale\": \"The previous function `-(a+b)` which simplifies to `-(free_cpu - cpu + free_ram - ram)` aims to penalize jobs that require more resources than are currently free. However, it doesn't directly consider the available resources relative to the job's needs. The proposed function `minimum(1.0, (cpu + ram) / (free_cpu + free_ram + 1e-9)) - 0.001 * (max_wait - mean_wait) / (max_wait + 1)` aims to prioritize jobs by considering the ratio of requested resources (cpu + ram) to available resources (free_cpu + free_ram). A lower ratio indicates higher priority. The `minimum(1.0, ...)` caps the priority at 1.0. The penalty term `0.001 * (max_wait - mean_wait) / (max_wait + 1)` is an inverse waiting penalty; it penalizes jobs that have waited longer (higher mean_wait relative to max_wait), encouraging faster job acceptance. This approach balances resource utilization with minimizing wait times.\"\n}\n```",
+  "usage": {
+    "completion_tokens": 312,
+    "prompt_tokens": 1560,
+    "total_tokens": 1872
+  },
+  "model": "gemini-2.5-flash-lite"
+}

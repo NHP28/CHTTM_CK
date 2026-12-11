@@ -1,0 +1,38 @@
+{
+  "selected_at_utc": "2026-12-03T09:30:41.483216+00:00",
+  "test_evaluation_started": false,
+  "selected_id": 0,
+  "expression": "-(a+b)",
+  "finalists": [
+    {
+      "id": 8,
+      "train_score": 0.8696045859502821,
+      "validation_score": 0.7816180792399141
+    },
+    {
+      "id": 4,
+      "train_score": 0.8687646580664844,
+      "validation_score": 0.7828736413624147
+    },
+    {
+      "id": 6,
+      "train_score": 0.8674434079806962,
+      "validation_score": 0.7820316435166037
+    },
+    {
+      "id": 1,
+      "train_score": 0.8670799719116262,
+      "validation_score": 0.7824527919875661
+    },
+    {
+      "id": 3,
+      "train_score": 0.8666729448379331,
+      "validation_score": 0.7820346894851469
+    },
+    {
+      "id": 0,
+      "train_score": 0.8666540532833438,
+      "validation_score": 0.7828766474920521
+    }
+  ]
+}

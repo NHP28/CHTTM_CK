@@ -1,0 +1,20 @@
+{
+  "configuration": {
+    "dataset": "google2011",
+    "seed": 42,
+    "scenario": "google2011",
+    "count": 600,
+    "machines": 12,
+    "horizon": null,
+    "max_wait": 300,
+    "rounds": 8,
+    "provider": "offline",
+    "mode": "evolution"
+  },
+  "created_at_utc": "2026-12-03T08:14:26.950242+00:00",
+  "source_sha256": "1fb1acb339d182acf065a39d25d0a9bb849a64390690a17e5458639ea9ed9f91",
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.4"
+  }
+}

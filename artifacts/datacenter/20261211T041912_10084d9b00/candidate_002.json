@@ -1,0 +1,8 @@
+{
+  "id": 2,
+  "parent": 1,
+  "valid": false,
+  "origin": "api",
+  "error": "LLM API trả HTTP 429; kiểm tra model, key và hạn mức.",
+  "seconds": 0.2516845000000103
+}
