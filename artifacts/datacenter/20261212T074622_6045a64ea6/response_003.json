@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + abs(a - b) / (a + b + 1e-9))\", \"rationale\": \"Ranks feasible machines by favoring those with balanced normalized resource ratios (smooth max/min trade-off) while penalizing large absolute residual imbalance relative to total free capacity, which helps pack jobs onto machines that leave both cpu and ram headroom, improving admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1262,
+    "completion_tokens": 94,
+    "total_tokens": 1356,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 238
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

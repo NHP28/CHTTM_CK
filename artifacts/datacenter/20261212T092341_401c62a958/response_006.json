@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v) + (cpu + ram) / (free_cpu + free_ram + 1e-9))\", \"rationale\": \"Penalizes the busiest normalized dimension (maximum) while softly rewarding balance via the smaller ratio, and adds an absolute imbalance term to steer jobs toward machines whose CPU and RAM utilizations are close. The residual fraction discourages overloading already-tight machines, improving admission under deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 113,
+    "total_tokens": 1261,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

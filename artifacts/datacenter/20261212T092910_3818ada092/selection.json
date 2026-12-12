@@ -1,0 +1,38 @@
+{
+  "selected_at_utc": "2026-12-12T09:30:19.880251+00:00",
+  "test_evaluation_started": false,
+  "selected_id": 10,
+  "expression": "-(maximum(u,v) + abs(u - v) + (a*b)/(a+b+1) + (u*v)/(u+v+1))",
+  "finalists": [
+    {
+      "id": 10,
+      "train_score": 0.7617301826114041,
+      "validation_score": 0.4556346969482244
+    },
+    {
+      "id": 11,
+      "train_score": 0.7611509681198272,
+      "validation_score": 0.4556346969482244
+    },
+    {
+      "id": 14,
+      "train_score": 0.7610705830462554,
+      "validation_score": 0.4556346969482244
+    },
+    {
+      "id": 8,
+      "train_score": 0.7606233369976865,
+      "validation_score": 0.4556346969482244
+    },
+    {
+      "id": 1,
+      "train_score": 0.7604752108889555,
+      "validation_score": 0.4556346969482244
+    },
+    {
+      "id": 0,
+      "train_score": 0.7525486630071141,
+      "validation_score": 0.4556302046627348
+    }
+  ]
+}

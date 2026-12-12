@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + maximum(u, v)/(minimum(u, v) + 1e-9) + minimum(u, v)/(maximum(u, v) + 1e-9))\", \"rationale\": \"Replaces the fixed u/v and v/u ratios with smooth min/max trade-offs: the dominant normalized resource (maximum(u,v)) and the secondary one (minimum(u,v)) are both penalized, and their cross-ratios are computed from the max/min pair. This keeps the score sensitive to the larger of the two normalized demands, which better distinguishes feasible machines when one resource is nearly saturated and the other is free, improving admission before deadlines while retaining a waiting penalty.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 155,
+    "total_tokens": 1303,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,106 @@
+{
+  "id": 2,
+  "parent": 0,
+  "valid": true,
+  "origin": "api",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1262,
+    "completion_tokens": 95,
+    "total_tokens": 1357,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 238
+  },
+  "expression": "-(u + v + abs(u - v) + u/v + v/u)",
+  "coefficients": null,
+  "rationale": "Adds an absolute imbalance term abs(u-v) so that among feasible machines, those with more balanced normalized CPU/RAM ratios are preferred over skewed ones. This smooth penalty breaks ties toward machines whose remaining resource fractions are similar, reducing fragmentation and helping pack future jobs, while retaining the original ratio penalties that discourage over-committing either dimension.",
+  "train": {
+    "score": 0.8698157430321828,
+    "accepted_rate": 0.8701068444820097,
+    "mean_wait": 87.62153639787962,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 860,
+        "completed": 860,
+        "rejected": 327,
+        "accepted_rate": 0.7245155855096883,
+        "mean_wait": 52.43834491744186,
+        "p95_wait": 210.88175235000006,
+        "mean_cpu": 0.480943492000866,
+        "mean_ram": 0.5553371952847703,
+        "valid": true,
+        "decisions": 860,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7243413717391984
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.8642639918846,
+        "p95_wait": 261.3681792,
+        "mean_cpu": 0.25545450696196614,
+        "mean_ram": 0.09435188455853284,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.9731964409046615
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 21.39785014301075,
+        "p95_wait": 153.78167265000005,
+        "mean_cpu": 0.1538276164250797,
+        "mean_ram": 0.06982545946323011,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.9999289107968671
+      },
+      {
+        "jobs": 1093,
+        "accepted": 855,
+        "completed": 855,
+        "rejected": 238,
+        "accepted_rate": 0.7822506861848124,
+        "mean_wait": 136.78568653918128,
+        "p95_wait": 280.73726509999995,
+        "mean_cpu": 0.39992578445993854,
+        "mean_ram": 0.12118615038635351,
+        "valid": true,
+        "decisions": 855,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.7817962486880045
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 5.56450919999952
+}

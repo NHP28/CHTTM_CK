@@ -1,0 +1,38 @@
+{
+  "selected_at_utc": "2026-12-12T09:34:15.730893+00:00",
+  "test_evaluation_started": false,
+  "selected_id": 3,
+  "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9))",
+  "finalists": [
+    {
+      "id": 10,
+      "train_score": 0.37945406171784307,
+      "validation_score": 0.6821660085509822
+    },
+    {
+      "id": 4,
+      "train_score": 0.37945406162908907,
+      "validation_score": 0.6821660085509822
+    },
+    {
+      "id": 6,
+      "train_score": 0.37889970784335963,
+      "validation_score": 0.6775793236449997
+    },
+    {
+      "id": 3,
+      "train_score": 0.37820993620592985,
+      "validation_score": 0.6824990263844873
+    },
+    {
+      "id": 1,
+      "train_score": 0.3756610838774151,
+      "validation_score": 0.681916155747055
+    },
+    {
+      "id": 0,
+      "train_score": 0.3686406891674132,
+      "validation_score": 0.6801677098697567
+    }
+  ]
+}

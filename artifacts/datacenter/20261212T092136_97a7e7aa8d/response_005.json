@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9) + maximum(u, v) * minimum(a, b) / (free_cpu + free_ram + 1e-9))\", \"rationale\": \"Keeps the dominant-demand penalty and min/max balance rewards, but replaces the residual-product term maximum(u,v)*maximum(a,b) with maximum(u,v)*minimum(a,b). This ranks machines higher when a job's dominant normalized demand is paired with a large smaller-residual (the tighter resource has more absolute headroom), favoring machines that remain well-provisioned on their bottleneck resource rather than only on total free capacity.\"}",
+  "usage": {
+    "prompt_tokens": 2499,
+    "completion_tokens": 170,
+    "total_tokens": 2669,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2371
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

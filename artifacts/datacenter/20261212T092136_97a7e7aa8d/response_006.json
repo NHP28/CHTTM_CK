@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9) + abs(u - v) / (u + v + 1e-9) + (u + v) / (a + b + 1e-9) - minimum(u, v) * minimum(a, b) / (free_cpu + free_ram + 1e-9))\", \"rationale\": \"Keeps the best-performing demand penalty, balance rewards, and demand-over-residual term, but adds a reward for machines where the job's smaller normalized demand aligns with the smaller residual headroom (min(u,v)*min(a,b)). This prefers machines whose scarce resource matches the job's lighter demand, improving packing of balanced jobs and reducing queue buildup without disrupting the dominant-demand ordering.\"}",
+  "usage": {
+    "prompt_tokens": 2721,
+    "completion_tokens": 197,
+    "total_tokens": 2918,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2593
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

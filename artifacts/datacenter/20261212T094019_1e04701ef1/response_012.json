@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(free_cpu, free_ram) + 1e-9))\", \"rationale\": \"Keeps the balanced-load bottleneck term maximum(u,v) and ratio term, but replaces the squared-imbalance and reciprocal-residual pieces with a relative imbalance abs(u-v)/max(u,v) plus a normalized residual-pressure term minimum(a,b)/max(free_cpu,free_ram). This ranks machines by how balanced their CPU/RAM ratios are and how much slack the tighter residual dimension retains, steering jobs toward machines that can absorb both resource types without becoming a bottleneck, which should admit more jobs before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 3071,
+    "completion_tokens": 207,
+    "total_tokens": 3278,
+    "prompt_tokens_details": {
+      "cached_tokens": 1536
+    },
+    "prompt_cache_hit_tokens": 1536,
+    "prompt_cache_miss_tokens": 1535
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

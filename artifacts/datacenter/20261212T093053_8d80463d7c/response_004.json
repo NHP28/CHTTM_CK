@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + minimum(a,b) + u/v + v/u)\", \"rationale\": \"Penalize imbalance more sharply by using max(u,v) instead of the sum u+v, and add a smooth residual term minimum(a,b) that favors machines with balanced leftover capacity on both resources. The ratio terms u/v+v/u still discourage extreme per-resource relative load. This changes ranking among feasible machines toward balanced residual capacity rather than pure additive load, which should admit more deadline-sensitive jobs while keeping waits low.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 111,
+    "total_tokens": 1259,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

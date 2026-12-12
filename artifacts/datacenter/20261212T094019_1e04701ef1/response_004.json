@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + (u - v) * (u - v) / (u + v + 1e-9))\", \"rationale\": \"Adds a normalized squared imbalance term (u-v)^2/(u+v) so that among machines with similar bottleneck load, the one with more balanced normalized CPU/RAM ratios is preferred; this changes the ranking of feasible machines rather than a constant offset, encouraging placements that preserve headroom on both resources and thus admit more jobs before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 2020,
+    "completion_tokens": 151,
+    "total_tokens": 2171,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 868
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

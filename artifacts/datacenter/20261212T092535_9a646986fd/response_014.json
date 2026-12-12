@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.3 * minimum(u, v) + 0.7 * abs(u - v) + 0.5 * (a * b) / (cpu * ram + 1e-9) - 0.5 * (minimum(a, b) / (maximum(a, b) + 1e-9)) + 0.2 * (minimum(a, b) / (free_cpu + free_ram + 1e-9)) - 0.2 * (abs(a - b) / (free_cpu + free_ram + 1e-9)))\", \"rationale\": \"Rebalances the core: lower the min(u,v) reward and raise the abs(u-v) penalty so machines where the job's normalized CPU and RAM demands are close are preferred, and add a residual-imbalance penalty (abs(a-b) over total free capacity). This changes ranking: among machines with similar utilization, it favors those whose remaining capacity is balanced, improving the chance a second small task fits and reducing queue waits.\"}",
+  "usage": {
+    "prompt_tokens": 3434,
+    "completion_tokens": 230,
+    "total_tokens": 3664,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 1386
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

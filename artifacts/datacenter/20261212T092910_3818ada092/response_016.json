@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + abs(u - v) + (a*b)/(a+b+1) + (u*v)/(u+v+1) + (a+b)/(maximum(u,v)+1))\", \"rationale\": \"Keeps the best program's dominant-demand, imbalance, and normalized-product terms, but adds a new ranking term (a+b)/(maximum(u,v)+1): the sum of absolute residual headroom scaled by the dominant normalized load. This favors machines that keep substantial leftover capacity in both resources while still lightly loaded, which should admit more jobs before deadlines rather than just balancing ratios.\"}",
+  "usage": {
+    "prompt_tokens": 2533,
+    "completion_tokens": 128,
+    "total_tokens": 2661,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2533
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

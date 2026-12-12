@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v) + 0.5 * (a * b) / (cpu * ram + 1e-9) - 0.4 * (minimum(a, b) / (maximum(a, b) + 1e-9)) + 0.25 * (a * b) / (free_cpu * free_ram + 1e-9) + 0.15 * (maximum(u, v) - minimum(u, v)))\", \"rationale\": \"Adds a normalized spread penalty (max(u,v)-min(u,v)) that explicitly rewards machines where the job's CPU and RAM demands are balanced relative to free capacity, changing ranking among feasible machines beyond the existing residual-product and residual-balance terms. This should steer jobs toward machines that keep both resources proportionally consumed, improving admission before deadlines with minimal added wait.\"}",
+  "usage": {
+    "prompt_tokens": 2997,
+    "completion_tokens": 201,
+    "total_tokens": 3198,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2869
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

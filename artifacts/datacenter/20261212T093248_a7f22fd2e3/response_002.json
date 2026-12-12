@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + 2 * abs(u - v) + 0.5 * minimum(u, v) + 0.5 * (a / (b + 1e-9) + b / (a + 1e-9)))\", \"rationale\": \"Prioritize balanced machines: charge both normalized loads u and v, strongly penalize imbalance via abs(u-v), lightly charge the lighter resource, and add residual-ratio terms a/b and b/a to favor machines whose remaining absolute capacity is also balanced (so neither CPU nor RAM becomes the bottleneck), improving admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1408,
+    "completion_tokens": 130,
+    "total_tokens": 1538,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 512
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

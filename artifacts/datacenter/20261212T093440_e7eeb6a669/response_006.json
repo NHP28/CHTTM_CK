@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + u/v + v/u) + 0.5*(minimum(a,b)/(maximum(a,b)+1e-9))\", \"rationale\": \"The current score penalizes machines by relative utilization (u+v+u/v+v/u), which can make a machine with balanced but tight load look worse than one with a single heavily loaded resource. Adding a smooth min/max residual term rewards machines where both residual dimensions (a=free_cpu-cpu, b=free_ram-ram) are large and balanced, favoring placements that keep both resources available for future jobs and reduce queueing. This changes the ranking between feasible machines by preferring balanced headroom over merely low normalized ratios.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 149,
+    "total_tokens": 1272,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

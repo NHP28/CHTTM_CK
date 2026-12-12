@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + 1 / (minimum(a, b) + 1e-9))\", \"rationale\": \"Adds a relative imbalance term abs(u-v)/max(u,v) to prefer machines where CPU and RAM ratios are balanced (so neither resource becomes the bottleneck), plus a residual-minimum term 1/min(a,b) that strongly favors machines with both residual capacities large after placement, improving admission under bursty load.\"}",
+  "usage": {
+    "prompt_tokens": 2323,
+    "completion_tokens": 159,
+    "total_tokens": 2482,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2195
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

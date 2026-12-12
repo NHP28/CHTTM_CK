@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + minimum(u,v) + abs(u - v) + (a*b)/(a+b+1))\", \"rationale\": \"Rewards machines where the dominant normalized resource demand is small (maximum(u,v)) while penalizing imbalance via abs(u-v), and adds a smooth residual-product term (a*b)/(a+b+1) that is small when either residual resource is tight, so jobs prefer machines with balanced headroom rather than the current ratio-only heuristic.\"}",
+  "usage": {
+    "prompt_tokens": 1247,
+    "completion_tokens": 104,
+    "total_tokens": 1351,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 223
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

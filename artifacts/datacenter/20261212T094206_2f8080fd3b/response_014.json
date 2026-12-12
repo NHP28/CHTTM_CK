@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * (u + v) + abs(a - b) / (a + b + 1))\", \"rationale\": \"Rewards machines whose two normalized utilization ratios are both moderate and balanced, penalizes whichever resource is the bottleneck (maximum ratio) and adds a mild residual-imbalance term, so jobs are steered toward machines with headroom in both dimensions rather than just a low combined ratio.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 99,
+    "total_tokens": 1222,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

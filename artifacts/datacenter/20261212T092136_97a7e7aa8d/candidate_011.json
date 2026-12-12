@@ -1,0 +1,26 @@
+{
+  "id": 11,
+  "parent": 6,
+  "valid": false,
+  "origin": "api",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3518,
+    "completion_tokens": 225,
+    "total_tokens": 3743,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 1470
+  },
+  "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9) + abs(u - v) / (u + v + 1e-9) + (u + v) / (a + b + 1e-9) - minimum(u, v) * minimum(a, b) / (free_cpu + free_ram + 1e-9) + minimum(u, v) * minimum(a, b) / (maximum(u, v) + 1e-9) / (maximum(a, b) + 1e-9))",
+  "coefficients": null,
+  "rationale": "Keeps the best current demand, balance, imbalance, and residual-product terms but adds a normalized residual-product reward: the job's smaller demand times the tighter residual, scaled by the larger demand and larger residual. This favors machines that are balanced in both demand and leftover capacity, improving packing without changing the dominant-demand penalty.",
+  "error": "Priority expression is too complex",
+  "seconds": 2.310384200000044
+}

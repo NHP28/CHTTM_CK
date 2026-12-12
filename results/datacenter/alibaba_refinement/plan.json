@@ -1,0 +1,1170 @@
+{
+  "original_study": "e3982091da6c96b6",
+  "configuration": {
+    "dataset": "alibaba2018",
+    "count": 2000,
+    "machines": 4,
+    "max_wait": 30,
+    "arrival_speedup": 1000.0
+  },
+  "source_sha256": "b12ce3643ba3f9eae60ba233ef27f2eb68ab898814883a26f8561fdd42a30e25",
+  "refinement_sha256": "1b71d9be78182be5895371cee23543bb18dda786462f9541541ae7c82482ec87",
+  "data_sha256": {
+    "train": "b604da24b4a2e6cb3123311dc24aaeb40c6740abdab2aebc08f24912f2633022",
+    "validation": "8c287b55b62ed4e0e4cffb876ac52368d0a7c463a3a6e53597526ff4259a0f16",
+    "test": "f7a16cd98eb389e7d420493595caa2ee2cfb16de4da128d3db6a795fc2a47cab"
+  },
+  "workloads": {
+    "train": [
+      {
+        "window": 2,
+        "sha256": "12dc7c5481333b876e2cd4b0585b10e7038f66b5b84a90820c193692d3a807da",
+        "tasks": 1962
+      },
+      {
+        "window": 7,
+        "sha256": "8d0d1b6e2407e020fa2c668ae6636bbcc41cb81be5211530653fdd83fd36212d",
+        "tasks": 2000
+      },
+      {
+        "window": 12,
+        "sha256": "23cfde7da60936f47a85593aa1f1cf5f71c12cc41e35744a83f3b53f3eca52b0",
+        "tasks": 1998
+      },
+      {
+        "window": 17,
+        "sha256": "bb17f6914280755e907b9e8c2262b6c953df771ae2ae923182b1d715ebad6ded",
+        "tasks": 1979
+      },
+      {
+        "window": 22,
+        "sha256": "9c65a36e05123d1d393e11c957a5cef3cba11987f3d46a955784eccc860dde3c",
+        "tasks": 1975
+      },
+      {
+        "window": 27,
+        "sha256": "e198c9afcf306bf9b87fce94cfe1b133f52af44c65a4e9695a2e6c8cea9bdf70",
+        "tasks": 1965
+      },
+      {
+        "window": 32,
+        "sha256": "4bd4f2330549f3ba2e9ac3109fe4a71608470410acfb5eb79ba14c9145841669",
+        "tasks": 1998
+      },
+      {
+        "window": 37,
+        "sha256": "de3473785217285a916f0c3fb1bc0786811e87fa237c759bd7f89d1c952dd146",
+        "tasks": 1999
+      },
+      {
+        "window": 42,
+        "sha256": "ac68af14a78fda47d8cbfb0da4aad0577d99a513c9596fc5e85d52ae443d1ca0",
+        "tasks": 2000
+      },
+      {
+        "window": 47,
+        "sha256": "0a97e325be6ee569172dbf7aafd20c53d8ee8fb9f290beb386fc89a7b457bce2",
+        "tasks": 2000
+      },
+      {
+        "window": 52,
+        "sha256": "95e9caeac5e4836d2f65d41d587b67c5b88755f732c0318cc32a7d4628e8b922",
+        "tasks": 1999
+      },
+      {
+        "window": 57,
+        "sha256": "d92f16e311a62874312396c80f21bc9654f2b4545baec4dc1dd9377bf4eed66b",
+        "tasks": 1977
+      }
+    ],
+    "validation": [
+      {
+        "window": 0,
+        "sha256": "5ea0a38ccc502aadbaea13209769eb76bd1039cbc120590e75ed5e0e342ef3ae",
+        "tasks": 1999
+      },
+      {
+        "window": 2,
+        "sha256": "8ba98147054f2443e91f4a9d452fb6c4301d587ea92ec8e4aee1ca7676bee6aa",
+        "tasks": 1998
+      },
+      {
+        "window": 4,
+        "sha256": "bd9245edc87cda081c170b84e46789b14acfceffdc7866c29774ea9c6b538151",
+        "tasks": 1999
+      },
+      {
+        "window": 6,
+        "sha256": "1170e35236c834eb205f213bebc2b6ffec5093e84ac610d7b362bc67034d7dee",
+        "tasks": 1953
+      },
+      {
+        "window": 8,
+        "sha256": "fa090fc48a9faf8b24910bbcb652143d04546ae232e6d81dcef347f829156751",
+        "tasks": 1998
+      },
+      {
+        "window": 10,
+        "sha256": "84d4ab715fbbfc73bfce6127505642e78976f4ea9509bb5d85c86a6816b1a183",
+        "tasks": 1998
+      },
+      {
+        "window": 12,
+        "sha256": "b671df9d78d024bb939b5b94ad6e4e7304640536f1b14eb5a33ca6cae7e02b36",
+        "tasks": 1999
+      },
+      {
+        "window": 14,
+        "sha256": "ec2a550ff7a0fcb9586bff133edb22bc1a70746e7ddff1f49c2335f634681d50",
+        "tasks": 1999
+      },
+      {
+        "window": 16,
+        "sha256": "105a911f7384fdf1bdbe5dbe6f70769ae7ba314f52dd16204075e54860cf4a0d",
+        "tasks": 1999
+      },
+      {
+        "window": 18,
+        "sha256": "1f9278ee0ddc947dc5f0123ab66fd76c67bdb2b29f05777e55a93cb811b2f930",
+        "tasks": 2000
+      },
+      {
+        "window": 20,
+        "sha256": "d8d01b64e1e1251b7d2eeeaa6cd7c5af100fee29872c43ead0103f99c5e05bc6",
+        "tasks": 143
+      }
+    ],
+    "test": [
+      {
+        "window": 10,
+        "sha256": "f5bf726b77b1c22113468c009725e87260fa1171710eb68e72bd9abd95fcff00",
+        "tasks": 1998
+      },
+      {
+        "window": 11,
+        "sha256": "c0e22af93ab75251c8409a2d09ee382c2c16f1f6511ebf81fb9d999af2c0cefc",
+        "tasks": 1988
+      },
+      {
+        "window": 12,
+        "sha256": "6cac7dfd4aa29a58c830535b756f10e7c22806bd7d3f0983dbba508c034be26c",
+        "tasks": 1939
+      },
+      {
+        "window": 13,
+        "sha256": "e0260ae9d54b4e60e9aae37c3e95e50f15821c6a11088f1aedad061c9a1df42d",
+        "tasks": 1992
+      },
+      {
+        "window": 14,
+        "sha256": "2f593b9b0021125dee410d0e52302d8f0a67ae4ddc8e2e2dcc8e375572f3e5bb",
+        "tasks": 1994
+      },
+      {
+        "window": 15,
+        "sha256": "765edcb0e8505648c3bd37d06f1f802bf279b3d456f89728f72d6f358077d753",
+        "tasks": 2000
+      },
+      {
+        "window": 16,
+        "sha256": "5440b6e698c44425d61e9f0efcec8daf4a11735578dd76bc5cd73e54b1bb21e6",
+        "tasks": 1980
+      },
+      {
+        "window": 17,
+        "sha256": "1ad39ee462ec11c862d67ff46a4555cd4cfad515bed94f4041eea60fafcfc3d1",
+        "tasks": 1998
+      },
+      {
+        "window": 18,
+        "sha256": "2af58a4835511c7287e1532f0b7ce603b4d1fbb3ecb088f47b5046ef98e46d69",
+        "tasks": 2000
+      },
+      {
+        "window": 19,
+        "sha256": "120c85b10a798f2edf5f86132175cddc7aa7adb24c9ad42cb22792bc22110463",
+        "tasks": 1999
+      },
+      {
+        "window": 20,
+        "sha256": "85f4afc11306496bb12b0ab094448d3f3922ce0e17afffdad09012123e5a2eb8",
+        "tasks": 255
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "expression": "-(a+b)",
+      "origin": {
+        "baseline": "best_fit"
+      }
+    },
+    {
+      "expression": "-(u + v + u/v + v/u)",
+      "origin": {
+        "baseline": "paper"
+      }
+    },
+    {
+      "expression": "-((a-b)*(a-b)+(a+b)*0.1)",
+      "origin": {
+        "baseline": "balanced"
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 1
+      }
+    },
+    {
+      "expression": "-(u + v + 2 * abs(u - v) + 0.5 * minimum(u, v) + 0.5 * (a / (b + 1e-9) + b / (a + 1e-9)))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 2
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 3
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 4
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.25 * (u / (v + 1e-9) + v / (u + 1e-9)))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 5
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.3 * (u * v) / ((u + v) * (u + v) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 6
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (a - b) / (a + b + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 7
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.35 * minimum(a, b) / (maximum(a, b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 8
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.6 * (u * v) / (u + v + 1e-9) + 0.3 * minimum(a, b) / (maximum(a, b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 9
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 10
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) + 0.3 * (a * b) / (cpu * ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 11
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) + 0.25 * minimum(a, b) / (maximum(a, b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 12
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.6 * minimum(u, v) + 0.8 * abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) + 0.3 * minimum(a, b) / (maximum(a, b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 13
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) + 0.35 * minimum(a, b) / (maximum(a, b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 14
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) - 0.3 * minimum(a, b) / (free_cpu + free_ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 15
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) - 0.2 * minimum(a, b) / (free_cpu + free_ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093248_a7f22fd2e3",
+        "proposal_id": 16
+      }
+    },
+    {
+      "expression": "-(u + v + u/v + v/u + 1/(a + 1) + 1/(b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 1
+      }
+    },
+    {
+      "expression": "-(u + v + u/v + v/u + (u+v)/maximum(a,b) + abs(u-v)/(u+v))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 2
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) + abs(u - v))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 3
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) * 0.5 + a * b / (free_cpu * free_ram + 1e-9) + (u + v) / 2)",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 4
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) + maximum(u, v) / (minimum(u, v) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 5
+      }
+    },
+    {
+      "expression": "-(u + v + u/v + v/u) + 0.5*(minimum(a,b)/(maximum(a,b)+1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 6
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) + 0.5 * (u/v + v/u) + 0.5 * (a/free_cpu + b/free_ram))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 7
+      }
+    },
+    {
+      "expression": "-(u + v + u/v + v/u + (a*b)/((a+1)*(b+1)))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 8
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(a, b) / (maximum(a, b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 9
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) + minimum(a, b) / (maximum(a, b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 10
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) * 0.5 + (u * v) / (u + v + 1e-9) + (a + b) / (maximum(a, b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 11
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) + abs(u - v) + (a + b)/(free_cpu + free_ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 12
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v) * 0.5)",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 13
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + u/v + v/u) + 0.5 * minimum(a, b) / (cpu + ram + 1e-9)",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 14
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) * (u + v) + abs(a - b) / (free_cpu + free_ram))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 15
+      }
+    },
+    {
+      "expression": "-(u + v + u*v + abs(a - b)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093440_e7eeb6a669",
+        "proposal_id": 16
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + abs(u - v) + u*v + (a + b)/(free_cpu + free_ram + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 1
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + abs(u - v) + u*v + 1/(a + b + 1) + (u + v)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 2
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + abs(u - v) + u*v + 1/(a + b + 1) + (u + v)/(a + b + 1) + (a - b)*(a - b)/((a + b + 1)*(a + b + 1)))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 3
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + abs(u - v) + u*v + (u + v)/(a + b + 1) + abs(a - b)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 4
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + abs(u - v) + u*v + (u + v)/(a + b + 1) + abs(a - b)/(a + b + 1) + 1/(free_cpu + free_ram + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 5
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + abs(u - v) + u*v + 1/(a + b + 1) + (u + v)/(a + b + 1) + abs(a - b)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 6
+      }
+    },
+    {
+      "expression": "-(minimum(u, v) + abs(u - v) + u*v + abs(a - b)/(a + b + 1) + 1/(free_cpu + free_ram + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 7
+      }
+    },
+    {
+      "expression": "-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 8
+      }
+    },
+    {
+      "expression": "-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(a + b + 1) + minimum(u, v)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 9
+      }
+    },
+    {
+      "expression": "-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(a + b + 1) + minimum(u, v)*abs(a - b)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 10
+      }
+    },
+    {
+      "expression": "-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(a + b + 1) + minimum(a, b)/(a + b + 1) - maximum(u, v)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 11
+      }
+    },
+    {
+      "expression": "-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(a + b + 1) + maximum(u, v)*abs(a - b)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 12
+      }
+    },
+    {
+      "expression": "-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(a + b + 1) + minimum(u, v)/(minimum(a, b) + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 13
+      }
+    },
+    {
+      "expression": "-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(minimum(a, b) + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 14
+      }
+    },
+    {
+      "expression": "-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(minimum(a, b) + 1) + minimum(u, v)/(minimum(a, b) + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 15
+      }
+    },
+    {
+      "expression": "-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(minimum(a, b) + 1) + minimum(u, v)/(minimum(a, b) + 1) + maximum(a, b)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093633_ca8b073915",
+        "proposal_id": 16
+      }
+    },
+    {
+      "expression": "-(maximum(u,v) + maximum(u/v, v/u) + 0.5*(u+v))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 1
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) + maximum(u, v)/minimum(u, v) + minimum(u, v)/maximum(u, v) + abs(u - v))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 2
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(a, b) / (abs(a - b) + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 3
+      }
+    },
+    {
+      "expression": "-(u + v + 2*u*v + 1/(a + 1) + 1/(b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 4
+      }
+    },
+    {
+      "expression": "-(u + v + abs(u - v) + maximum(u, v) / (minimum(a, b) + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 5
+      }
+    },
+    {
+      "expression": "-(u + v) - (a + b) / (free_cpu + free_ram + 1) + minimum(u, v) - maximum(u, v)",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 7
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 8
+      }
+    },
+    {
+      "expression": "-(u + v + abs(u - v) + 2*minimum(a, b)/(1 + a + b))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 9
+      }
+    },
+    {
+      "expression": "-(u + v) - abs(u - v) + minimum(a, b) - (a + b)",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 10
+      }
+    },
+    {
+      "expression": "-(u + v + minimum(u, v) + minimum(a, b)/(abs(a - b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 11
+      }
+    },
+    {
+      "expression": "-(u + v + u/v + v/u) + 0.5*minimum(a,b)/(abs(a-b)+1) - 0.3*minimum(u,v)",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 12
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + abs(u - v) + minimum(a, b))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 13
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + abs(u - v) + (u + v) / (minimum(a, b) + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 14
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) + maximum(u, v)/minimum(u, v) + minimum(u, v)/maximum(u, v))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 15
+      }
+    },
+    {
+      "expression": "-(minimum(a, b) + 0.5 * (u + v) + u * b + v * a)",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T093835_7c46778701",
+        "proposal_id": 16
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + maximum(a, b) / (maximum(free_cpu, free_ram) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 1
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 2
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + (u - v) * (u - v))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 3
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + (u - v) * (u - v) / (u + v + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 4
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + 1 / (minimum(a, b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 5
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(free_cpu, free_ram) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 6
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + (a + b) / (free_cpu + free_ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 7
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (cpu + ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 8
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) + abs(u - v) + minimum(a, b) / (minimum(free_cpu, free_ram) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 9
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + abs(u - v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (cpu + ram + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 10
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + minimum(a, b) / (cpu + ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 11
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (minimum(free_cpu, free_ram) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 13
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094019_1e04701ef1",
+        "proposal_id": 15
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + abs(u - v) + (cpu * ram) / (free_cpu * free_ram + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 1
+      }
+    },
+    {
+      "expression": "-(minimum(u, v) + maximum(u, v)/2 + abs(a - b)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 2
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) + abs(a - b) / (a + b + 1.0))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 3
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + u*v + abs(a - b)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 4
+      }
+    },
+    {
+      "expression": "-(maximum(u,v) + minimum(u,v) + maximum(u,v)/minimum(u,v) + minimum(u,v)/maximum(u,v) + abs(a-b)/(a+b+1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 5
+      }
+    },
+    {
+      "expression": "-(u + v + u/v + v/u + minimum(a,b)/(free_cpu+free_ram) + abs(a-b)/(free_cpu+free_ram))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 6
+      }
+    },
+    {
+      "expression": "-(u + v + u/v + v/u) + 0.5*(minimum(a,b) / (maximum(a,b) + 1e-9)) - 0.25*abs(u - v)",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 7
+      }
+    },
+    {
+      "expression": "-(u + v + minimum(u, v) + abs(a - b)/(a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 8
+      }
+    },
+    {
+      "expression": "-(u + v + u/v + v/u) + 0.5*(minimum(u, v) - maximum(u, v))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 9
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) * 0.5 + abs(a - b) / (a + b + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 10
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) / (u + v + 1e-9))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 11
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) * 0.5 + (u + v) / (a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 13
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) * (u + v) + abs(a - b) / (a + b + 1))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 14
+      }
+    },
+    {
+      "expression": "-(maximum(u,v) + (u+v)/2 + abs(u-v))",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 15
+      }
+    },
+    {
+      "expression": "-(maximum(u, v) + minimum(u, v) + abs(a - b) / (a + b + 1e-9) + u * v)",
+      "origin": {
+        "provider": "deepseek-flash",
+        "run_id": "20261212T094206_2f8080fd3b",
+        "proposal_id": 16
+      }
+    },
+    {
+      "expression": "-(u + v + 0.02 * (u/v + v/u))",
+      "origin": {
+        "family": "paper_weight",
+        "weight": 0.02
+      }
+    },
+    {
+      "expression": "-(u + v + 0.02 * abs(u-v))",
+      "origin": {
+        "family": "absolute_gap",
+        "weight": 0.02
+      }
+    },
+    {
+      "expression": "-(u + v + 0.02 * (a+b))",
+      "origin": {
+        "family": "residual_sum",
+        "weight": 0.02
+      }
+    },
+    {
+      "expression": "-(u + v + 0.02 * abs(u-v)/(u+v+0.000001))",
+      "origin": {
+        "family": "relative_gap",
+        "weight": 0.02
+      }
+    },
+    {
+      "expression": "-(u + v + 0.05 * (u/v + v/u))",
+      "origin": {
+        "family": "paper_weight",
+        "weight": 0.05
+      }
+    },
+    {
+      "expression": "-(u + v + 0.05 * abs(u-v))",
+      "origin": {
+        "family": "absolute_gap",
+        "weight": 0.05
+      }
+    },
+    {
+      "expression": "-(u + v + 0.05 * (a+b))",
+      "origin": {
+        "family": "residual_sum",
+        "weight": 0.05
+      }
+    },
+    {
+      "expression": "-(u + v + 0.05 * abs(u-v)/(u+v+0.000001))",
+      "origin": {
+        "family": "relative_gap",
+        "weight": 0.05
+      }
+    },
+    {
+      "expression": "-(u + v + 0.1 * (u/v + v/u))",
+      "origin": {
+        "family": "paper_weight",
+        "weight": 0.1
+      }
+    },
+    {
+      "expression": "-(u + v + 0.1 * abs(u-v))",
+      "origin": {
+        "family": "absolute_gap",
+        "weight": 0.1
+      }
+    },
+    {
+      "expression": "-(u + v + 0.1 * (a+b))",
+      "origin": {
+        "family": "residual_sum",
+        "weight": 0.1
+      }
+    },
+    {
+      "expression": "-(u + v + 0.1 * abs(u-v)/(u+v+0.000001))",
+      "origin": {
+        "family": "relative_gap",
+        "weight": 0.1
+      }
+    },
+    {
+      "expression": "-(u + v + 0.2 * (u/v + v/u))",
+      "origin": {
+        "family": "paper_weight",
+        "weight": 0.2
+      }
+    },
+    {
+      "expression": "-(u + v + 0.2 * abs(u-v))",
+      "origin": {
+        "family": "absolute_gap",
+        "weight": 0.2
+      }
+    },
+    {
+      "expression": "-(u + v + 0.2 * (a+b))",
+      "origin": {
+        "family": "residual_sum",
+        "weight": 0.2
+      }
+    },
+    {
+      "expression": "-(u + v + 0.2 * abs(u-v)/(u+v+0.000001))",
+      "origin": {
+        "family": "relative_gap",
+        "weight": 0.2
+      }
+    },
+    {
+      "expression": "-(u + v + 0.5 * (u/v + v/u))",
+      "origin": {
+        "family": "paper_weight",
+        "weight": 0.5
+      }
+    },
+    {
+      "expression": "-(u + v + 0.5 * abs(u-v))",
+      "origin": {
+        "family": "absolute_gap",
+        "weight": 0.5
+      }
+    },
+    {
+      "expression": "-(u + v + 0.5 * (a+b))",
+      "origin": {
+        "family": "residual_sum",
+        "weight": 0.5
+      }
+    },
+    {
+      "expression": "-(u + v + 0.5 * abs(u-v)/(u+v+0.000001))",
+      "origin": {
+        "family": "relative_gap",
+        "weight": 0.5
+      }
+    },
+    {
+      "expression": "-(u + v + 2 * (u/v + v/u))",
+      "origin": {
+        "family": "paper_weight",
+        "weight": 2
+      }
+    },
+    {
+      "expression": "-(u + v + 2 * abs(u-v))",
+      "origin": {
+        "family": "absolute_gap",
+        "weight": 2
+      }
+    },
+    {
+      "expression": "-(u + v + 2 * (a+b))",
+      "origin": {
+        "family": "residual_sum",
+        "weight": 2
+      }
+    },
+    {
+      "expression": "-(u + v + 2 * abs(u-v)/(u+v+0.000001))",
+      "origin": {
+        "family": "relative_gap",
+        "weight": 2
+      }
+    },
+    {
+      "expression": "-(u + v + 5 * (u/v + v/u))",
+      "origin": {
+        "family": "paper_weight",
+        "weight": 5
+      }
+    },
+    {
+      "expression": "-(u + v + 5 * abs(u-v))",
+      "origin": {
+        "family": "absolute_gap",
+        "weight": 5
+      }
+    },
+    {
+      "expression": "-(u + v + 5 * (a+b))",
+      "origin": {
+        "family": "residual_sum",
+        "weight": 5
+      }
+    },
+    {
+      "expression": "-(u + v + 5 * abs(u-v)/(u+v+0.000001))",
+      "origin": {
+        "family": "relative_gap",
+        "weight": 5
+      }
+    },
+    {
+      "expression": "-(u + v + 10 * (u/v + v/u))",
+      "origin": {
+        "family": "paper_weight",
+        "weight": 10
+      }
+    },
+    {
+      "expression": "-(u + v + 10 * abs(u-v))",
+      "origin": {
+        "family": "absolute_gap",
+        "weight": 10
+      }
+    },
+    {
+      "expression": "-(u + v + 10 * (a+b))",
+      "origin": {
+        "family": "residual_sum",
+        "weight": 10
+      }
+    },
+    {
+      "expression": "-(u + v + 10 * abs(u-v)/(u+v+0.000001))",
+      "origin": {
+        "family": "relative_gap",
+        "weight": 10
+      }
+    }
+  ],
+  "eligibility": "positive validation gain in both acceptance and utility versus paper",
+  "selection": "top 16 by train utility plus paper; rank by validation utility and then shorter expression",
+  "holdout_scope": "Remaining Alibaba windows disjoint by source job ID from recorded test and demos."
+}

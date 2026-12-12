@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v) - 0.5*minimum(a,b)/(1 + abs(a-b))\", \"rationale\": \"Balances normalized CPU and RAM demand while favoring machines with positive residual headroom in both dimensions; the minimum residual term rewards machines that can still absorb a job without exhausting either resource, and the abs difference denominator smooths the trade-off, improving admission near deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 84,
+    "total_tokens": 1232,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

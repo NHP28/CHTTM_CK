@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + abs(u - v))\", \"rationale\": \"Prioritize machines whose normalized CPU and RAM usage are balanced (small max and min) and whose imbalance abs(u-v) is small, favoring machines that keep both resources similarly loaded so residual capacity remains usable for future two-resource jobs.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 77,
+    "total_tokens": 1225,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + abs(u - v) + (a*b)/(a+b+1) + minimum(u,v))\", \"rationale\": \"Keeps the strong dominant-demand and imbalance penalties and the residual-product term from the best program, but adds minimum(u,v) so the score also rewards machines whose smaller normalized demand is low. This favors machines that are not just dominated by one tight resource but have both normalized demands comfortably small, improving packing and admission under two-resource contention.\"}",
+  "usage": {
+    "prompt_tokens": 2294,
+    "completion_tokens": 105,
+    "total_tokens": 2399,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 1142
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

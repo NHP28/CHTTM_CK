@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + u/v + v/u + (u+v)/maximum(a,b) + abs(u-v)/(u+v))\", \"rationale\": \"Adds a residual-density term (u+v)/max(a,b) that rewards machines whose leftover capacity is large relative to the tighter residual dimension, plus a relative imbalance penalty abs(u-v)/(u+v) to prefer machines where CPU and RAM utilization are balanced. This changes the ranking among feasible machines toward packing jobs where both resources are consumed proportionally and where residual headroom is not bottlenecked by one dimension, improving admission before deadlines while keeping the wait penalty small.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 131,
+    "total_tokens": 1254,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

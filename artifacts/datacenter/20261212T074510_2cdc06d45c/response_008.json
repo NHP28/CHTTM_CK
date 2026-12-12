@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + maximum(u, v)/minimum(u, v) + abs(a - b)/(a + b + 1))\", \"rationale\": \"Keeps the resource-balance and ratio terms that favor machines matching the job's shape, but replaces the residual-ratio term with a normalized residual asymmetry abs(a-b)/(a+b+1). This rewards machines whose post-placement leftover CPU and RAM are balanced, preserving future flexibility for both resource types and reducing fragmentation that causes later deadline misses, while the small denominator keeps the term bounded.\"}",
+  "usage": {
+    "prompt_tokens": 1855,
+    "completion_tokens": 117,
+    "total_tokens": 1972,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 575
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

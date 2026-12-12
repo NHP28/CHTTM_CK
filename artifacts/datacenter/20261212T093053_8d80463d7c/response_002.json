@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + u/v + v/u) + (minimum(a, b) - maximum(a, b)) / (abs(a) + abs(b) + 1) - 0.5 * abs(u - v) / (u + v + 1)\", \"rationale\": \"Adds a balance term that favors machines whose normalized CPU and RAM utilizations are similar (via u/v and v/u already present) and whose residual capacities are both positive, using smooth min/max and residual-product proxies to prefer machines that can absorb the job without leaving a scarce dimension bottlenecked. The residual imbalance term rewards balanced absolute headroom, improving admission near deadlines while keeping queued jobs from waiting on a machine that will strand one resource.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 157,
+    "total_tokens": 1305,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

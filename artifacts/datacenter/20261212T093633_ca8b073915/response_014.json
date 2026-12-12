@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(minimum(a, b) + 1))\", \"rationale\": \"Replaces the linear residual-skew term abs(a-b)/(a+b+1) with a normalized skew that divides by the smaller post-placement residual (plus 1). This changes the ranking: machines whose post-placement residuals are balanced relative to their scarcer remaining resource are favored, rather than merely those with small absolute skew. When one residual is tiny, the denominator stays small so imbalance is penalized sharply, steering jobs toward machines that keep both resources proportionally healthy and reducing future infeasibility from resource fragmentation.\"}",
+  "usage": {
+    "prompt_tokens": 2706,
+    "completion_tokens": 157,
+    "total_tokens": 2863,
+    "prompt_tokens_details": {
+      "cached_tokens": 1792
+    },
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 914
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

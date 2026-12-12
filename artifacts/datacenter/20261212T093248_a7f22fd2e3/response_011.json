@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) + 0.3 * (a * b) / (cpu * ram + 1e-9))\", \"rationale\": \"Adds a residual-to-job-size ratio term (a*b)/(cpu*ram): it is large only when both remaining CPU and RAM are large relative to the job's demands, so jobs prefer machines with ample absolute headroom on both resources, reducing future queueing while keeping the balanced-load and dominant-resource penalties.\"}",
+  "usage": {
+    "prompt_tokens": 3294,
+    "completion_tokens": 205,
+    "total_tokens": 3499,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3166
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

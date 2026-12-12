@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + minimum(u, v) + maximum(u, v) / (minimum(a, b) + 1))\", \"rationale\": \"Rewards balanced normalized utilization (u+v) while penalizing imbalance via min/max terms; dividing the larger ratio by the smaller residual (plus 1) prioritizes machines where both resources have slack, improving feasibility for future jobs and reducing deadline misses.\"}",
+  "usage": {
+    "prompt_tokens": 1262,
+    "completion_tokens": 89,
+    "total_tokens": 1351,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 238
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

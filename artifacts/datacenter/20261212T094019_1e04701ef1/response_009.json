@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + abs(u - v) + minimum(a, b) / (minimum(free_cpu, free_ram) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9))\", \"rationale\": \"Replaces the reciprocal residual term that dominated and caused imbalance with a smooth bottleneck-plus-imbalance score: maximum(u,v) captures the tighter normalized load, minimum(u,v) and abs(u-v) favor machines where both ratios are small and close, and minimum(a,b)/min(free_cpu,free_ram) lightly penalizes the tighter residual fraction so the next job is placed where it least constrains the scarcer resource, improving admission without over-penalizing wait.\"}",
+  "usage": {
+    "prompt_tokens": 2977,
+    "completion_tokens": 172,
+    "total_tokens": 3149,
+    "prompt_tokens_details": {
+      "cached_tokens": 2816
+    },
+    "prompt_cache_hit_tokens": 2816,
+    "prompt_cache_miss_tokens": 161
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

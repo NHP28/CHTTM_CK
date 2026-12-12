@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + abs(u - v) + (a*b)/(a+b+1) + (u*v)/(u+v+1) - (minimum(a,b)*minimum(a,b))/(maximum(a,b)+1))\", \"rationale\": \"Keeps the best program's dominant-demand, imbalance, residual-product, and normalized utilization-product terms, but adds a smooth reward for having both residuals large and balanced: the squared smaller residual divided by the larger residual. This changes the ranking among feasible machines by preferring hosts that leave ample headroom on both resources over hosts that are merely lightly loaded on one dimension.\"}",
+  "usage": {
+    "prompt_tokens": 2472,
+    "completion_tokens": 130,
+    "total_tokens": 2602,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 1448
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

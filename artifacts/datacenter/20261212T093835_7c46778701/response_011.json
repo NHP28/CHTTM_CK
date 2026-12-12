@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + minimum(u, v) + minimum(a, b)/(abs(a - b) + 1e-9))\", \"rationale\": \"The current score favors machines with small normalized loads u and v, but it treats CPU and RAM independently and ignores whether the two remaining capacities are balanced. Under heavy load, a machine with a large residual product or a balanced residual pair can accept a job with less risk of becoming a bottleneck. This expression keeps the load terms but adds a smooth min(u,v) term that rewards machines where both normalized demands are small, and a residual-balance term minimum(a,b)/(|a-b|+eps) that rewards machines whose leftover CPU and RAM are both positive and similar in size. The negative sign makes the scheduler prefer feasible machines with the smallest combined load, the most balanced normalized load, and the most balanced residual capacity, which should reduce queue buildup and mean wait while preserving admission rate.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 196,
+    "total_tokens": 1319,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

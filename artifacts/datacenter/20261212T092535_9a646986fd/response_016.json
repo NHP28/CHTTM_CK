@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(0.6 * maximum(u, v) + 0.4 * minimum(u, v) + 0.35 * abs(u - v) + 0.45 * (a * b) / (cpu * ram + 1e-9) - 0.4 * (minimum(a, b) / (maximum(a, b) + 1e-9)) + 0.25 * (minimum(a, b) / (free_cpu + free_ram + 1e-9)) - 0.2 * (abs(a - b) / (free_cpu + free_ram + 1e-9)))\", \"rationale\": \"Shifts weight from the dominant max(u,v) ratio toward the residual-balance reward and residual-product term, so machines with balanced remaining CPU/RAM after placement outrank machines that merely have low proportional utilization. This changes ranking among feasible machines with similar u/v by favoring those that preserve balanced residual capacity for future jobs, which should reduce queue buildup and improve accepted rate.\"}",
+  "usage": {
+    "prompt_tokens": 3697,
+    "completion_tokens": 222,
+    "total_tokens": 3919,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3697
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,122 @@
+{
+  "study_id": "e3982091da6c96b6",
+  "dataset": "alibaba2018",
+  "model": "deepseek-flash",
+  "protocol": "priority_search_v3",
+  "initial_policy": "paper",
+  "paper_role": "initial_and_evaluation",
+  "configuration": {
+    "dataset": "alibaba2018",
+    "seed": 42,
+    "scenario": "alibaba2018",
+    "count": 2000,
+    "machines": 4,
+    "horizon": null,
+    "max_wait": 30,
+    "rounds": 16,
+    "provider": "api",
+    "mode": "evolution",
+    "initial_policy": "paper",
+    "train_windows": 12,
+    "validation_windows": 6,
+    "test_windows": 8,
+    "arrival_speedup": 1000.0
+  },
+  "scope": "Exploratory comparison on the same public-trace simulator; not Google fleet resource recovery.",
+  "modes": [
+    {
+      "mode": "evolution",
+      "accepted_rate": 0.511424858759213,
+      "seed_sd": 0.0011643975977315305,
+      "paper_accepted_rate": 0.5145760778094052,
+      "acceptance_delta_percentage_points": -0.3151219050192222,
+      "mean_wait": 9.799630169752296,
+      "paper_mean_wait": 9.860966872133755,
+      "wait_delta_seconds": -0.06133670238145861
+    },
+    {
+      "mode": "no_evolution",
+      "accepted_rate": 0.5120248027632343,
+      "seed_sd": 0.00020771742256116347,
+      "paper_accepted_rate": 0.5145760778094052,
+      "acceptance_delta_percentage_points": -0.255127504617092,
+      "mean_wait": 9.819771279762435,
+      "paper_mean_wait": 9.860966872133755,
+      "wait_delta_seconds": -0.04119559237132009
+    }
+  ],
+  "runs": [
+    {
+      "seed": 7,
+      "mode": "evolution",
+      "run_id": "20261212T093248_a7f22fd2e3",
+      "selected_id": 3,
+      "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9))",
+      "acceptance_delta_percentage_points": -0.4256578564364344,
+      "wait_delta_seconds": -0.09231816147307725,
+      "valid_proposals": 16
+    },
+    {
+      "seed": 7,
+      "mode": "no_evolution",
+      "run_id": "20261212T093440_e7eeb6a669",
+      "selected_id": 13,
+      "expression": "-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v) * 0.5)",
+      "acceptance_delta_percentage_points": -0.23743556540483102,
+      "wait_delta_seconds": -0.03214594704243545,
+      "valid_proposals": 16
+    },
+    {
+      "seed": 19,
+      "mode": "evolution",
+      "run_id": "20261212T093633_ca8b073915",
+      "selected_id": 14,
+      "expression": "-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(minimum(a, b) + 1))",
+      "acceptance_delta_percentage_points": -0.32614548412150945,
+      "wait_delta_seconds": -0.07591612842550433,
+      "valid_proposals": 16
+    },
+    {
+      "seed": 19,
+      "mode": "no_evolution",
+      "run_id": "20261212T093835_7c46778701",
+      "selected_id": 5,
+      "expression": "-(u + v + abs(u - v) + maximum(u, v) / (minimum(a, b) + 1))",
+      "acceptance_delta_percentage_points": -0.2499480779173502,
+      "wait_delta_seconds": -0.03597780465381639,
+      "valid_proposals": 16
+    },
+    {
+      "seed": 42,
+      "mode": "evolution",
+      "run_id": "20261212T094019_1e04701ef1",
+      "selected_id": 5,
+      "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + 1 / (minimum(a, b) + 1e-9))",
+      "acceptance_delta_percentage_points": -0.1935623744997006,
+      "wait_delta_seconds": -0.015775817245792467,
+      "valid_proposals": 16
+    },
+    {
+      "seed": 42,
+      "mode": "no_evolution",
+      "run_id": "20261212T094206_2f8080fd3b",
+      "selected_id": 15,
+      "expression": "-(maximum(u,v) + (u+v)/2 + abs(u-v))",
+      "acceptance_delta_percentage_points": -0.2779988705290948,
+      "wait_delta_seconds": -0.055463025417706646,
+      "valid_proposals": 16
+    }
+  ],
+  "totals": {
+    "proposals": 96,
+    "valid_proposals": 96,
+    "api_calls": 96,
+    "http_attempts": 96,
+    "total_tokens": 189878,
+    "seconds": 651.992374200001
+  },
+  "audits": {
+    "entries": 276,
+    "all_valid": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v) - 0.3 * (minimum(a, b) / (maximum(a, b) + 1e-9)))\", \"rationale\": \"Keeps the strong balance term (max+min/2+deviation) but adds a normalized residual-balance bonus: minimum(a,b)/maximum(a,b) rewards machines where the leftover CPU and RAM after placement stay proportionally balanced, not just high. This changes the ranking among feasible machines with similar utilization by preferring those that preserve balanced residual capacity, which should reduce future fragmentation and improve admissions under bursty windows.\"}",
+  "usage": {
+    "prompt_tokens": 1698,
+    "completion_tokens": 144,
+    "total_tokens": 1842,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 546
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

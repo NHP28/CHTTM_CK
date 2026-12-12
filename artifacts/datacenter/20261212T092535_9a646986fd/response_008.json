@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v) + 0.5 * (a * b) / (cpu * ram + 1e-9) - 0.4 * (minimum(a, b) / (maximum(a, b) + 1e-9)) + 0.25 * (a * b) / (free_cpu * free_ram + 1e-9))\", \"rationale\": \"Keeps the proven balance-plus-residual-product core and the residual-balance reward, then adds a normalized residual-product term relative to total free capacity. This changes ranking among feasible machines: it favors machines where the post-placement remaining CPU and RAM are both relatively large and jointly balanced, improving headroom for future arrivals and reducing queue deadline misses, while the balance terms keep the job off already-strained dimensions.\"}",
+  "usage": {
+    "prompt_tokens": 2643,
+    "completion_tokens": 192,
+    "total_tokens": 2835,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2515
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

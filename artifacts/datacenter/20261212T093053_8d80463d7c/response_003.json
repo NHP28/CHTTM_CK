@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + abs(u - v) + 0.5 * (u + v))\", \"rationale\": \"Prioritizes machines that keep CPU and RAM utilization balanced (small |u-v|) and avoid any single resource becoming the bottleneck (penalize max(u,v)), while still preferring lower overall load. This smooth min/max trade-off should reduce head-of-line blocking from resource-imbalanced placements, admitting more jobs before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 100,
+    "total_tokens": 1248,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

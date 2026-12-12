@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + abs(u - v) + (a*b)/(a+b+1) + (u*v)/(u+v+1) - minimum(a,b)/(maximum(a,b)+1))\", \"rationale\": \"Keeps the dominant-demand and imbalance penalties plus the residual-product term, but replaces the redundant normalized product (u*v)/(max(u,v)+1) with a symmetric harmonic-style term (u*v)/(u+v+1) and adds a normalized residual-balance bonus minimum(a,b)/(maximum(a,b)+1). This changes the ranking: machines whose remaining headroom is balanced across CPU and RAM (large min residual, small max residual) are preferred, which should reduce fragmentation and admit more jobs before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 2449,
+    "completion_tokens": 155,
+    "total_tokens": 2604,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2449
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

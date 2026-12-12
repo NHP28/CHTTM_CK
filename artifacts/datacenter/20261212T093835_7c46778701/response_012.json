@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + u/v + v/u) + 0.5*minimum(a,b)/(abs(a-b)+1) - 0.3*minimum(u,v)\", \"rationale\": \"Adds a balance term favoring machines where the smaller residual (min(a,b)) is large relative to the residual imbalance, plus a smooth-min term rewarding spare capacity in both dimensions. This changes the ranking among feasible machines by preferring balanced residual headroom over merely low normalized ratios, which should reduce queue buildup and improve admission under bursty arrivals.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 115,
+    "total_tokens": 1238,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

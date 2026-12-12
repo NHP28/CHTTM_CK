@@ -26,6 +26,7 @@ class CleanProjectHTTPTests(unittest.TestCase):
                 try:
                     state=json.load(urllib.request.urlopen(base+'/api/lab/state'))
                     self.assertIsNone(state['training']);self.assertIsNone(state['comparison'])
+                    self.assertEqual(set(state['public_datasets']),{'google2011','google2011_extended','alibaba2018'})
                     for url in ['/','/index.html','/lab.js','/lab.css','/lab-readable.css']:
                         self.assertEqual(urllib.request.urlopen(base+url).status,200)
                     payload={'candidate':'paper','seed':42,'count':60,'machines':4,'horizon':30}

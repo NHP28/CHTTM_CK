@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + minimum(a, b) / (cpu + ram + 1e-9))\", \"rationale\": \"Replaces the reciprocal-of-min-residual term (which over-penalized tight machines and hurt admission) with a normalized tightness term minimum(a,b)/(cpu+ram): it softly penalizes machines whose smaller residual is small relative to the job's total demand, favoring machines that leave comfortable slack on both resources while keeping bottleneck, balance, and residual-product terms.\"}",
+  "usage": {
+    "prompt_tokens": 3071,
+    "completion_tokens": 170,
+    "total_tokens": 3241,
+    "prompt_tokens_details": {
+      "cached_tokens": 1536
+    },
+    "prompt_cache_hit_tokens": 1536,
+    "prompt_cache_miss_tokens": 1535
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

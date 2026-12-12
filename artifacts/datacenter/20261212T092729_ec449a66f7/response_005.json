@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + abs(u - v) + maximum(a / (free_cpu + 1e-9), b / (free_ram + 1e-9)))\", \"rationale\": \"Replace the ratio-sum term with a smooth balance score: penalize the dominant normalized demand (max of u,v), the imbalance abs(u-v), and the larger relative residual (a/free_cpu, b/free_ram). This favors machines where both resources are comparably loaded and where the tighter capacity has more headroom, improving admission before deadlines while keeping waits low.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 133,
+    "total_tokens": 1281,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

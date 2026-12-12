@@ -7,6 +7,7 @@ import re
 import time
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+import http.client
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -60,15 +61,24 @@ def settings():
     load_env()
     base=os.environ.get('ALPHA_LLM_BASE_URL','https://generativelanguage.googleapis.com/v1beta/openai').rstrip('/')
     model=os.environ.get('ALPHA_LLM_MODEL','').strip()
-    key=os.environ.get('ALPHA_LLM_API_KEY') or os.environ.get('GEMINI_API_KEY','')
     parsed=urllib.parse.urlparse(base)
     if parsed.scheme not in {'http','https'} or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
         raise ValueError('Invalid LLM base URL')
     if parsed.scheme!='https' and parsed.hostname not in {'localhost','127.0.0.1','::1'}:
         raise ValueError('Remote LLM endpoint must use HTTPS')
     local=parsed.hostname in {'localhost','127.0.0.1','::1'}
+    fallback='DEEPSEEK_API_KEY' if parsed.hostname=='api.deepseek.com' else 'GEMINI_API_KEY' if parsed.hostname=='generativelanguage.googleapis.com' else ''
+    key=os.environ.get('ALPHA_LLM_API_KEY') or os.environ.get(fallback,'')
     return {'base':base,'model':model,'key':key,'local':local,
             'configured':bool(model and (key or local))}
+
+
+def generation_parameters(cfg):
+    parameters={'temperature':.7,'max_tokens':1000,'stream':False}
+    if urllib.parse.urlparse(cfg['base']).hostname=='api.deepseek.com':
+        parameters.update({'max_tokens':1600,'thinking':{'type':'disabled'},
+                           'response_format':{'type':'json_object'}})
+    return parameters
 
 
 def public_settings():
@@ -83,7 +93,8 @@ def propose(messages):
     cfg=settings()
     if not cfg['configured']:
         raise ValueError('Chưa cấu hình ALPHA_LLM_MODEL và API key trong .env.local hoặc biến môi trường.')
-    body={'model':cfg['model'],'messages':messages,'temperature':.7,'max_tokens':1000,'stream':False}
+    parameters=generation_parameters(cfg)
+    body={'model':cfg['model'],'messages':messages,**parameters}
     headers={'Content-Type':'application/json'}
     if cfg['key']: headers['Authorization']='Bearer '+cfg['key']
     req=urllib.request.Request(cfg['base']+'/chat/completions',data=json.dumps(body).encode(),headers=headers)
@@ -101,14 +112,19 @@ def propose(messages):
             if status not in policy['retry_statuses'] or attempt==policy['max_http_attempts'] or delay is None:
                 raise LLMAPIError(status,attempt) from None
             delays.append(delay);time.sleep(delay)
-        except (urllib.error.URLError,TimeoutError):
+        except (urllib.error.URLError,TimeoutError,http.client.HTTPException):
             # A network failure may follow a successful server-side generation;
             # do not automatically submit a second potentially billable request.
             raise RuntimeError('Không kết nối được LLM API; kiểm tra endpoint và mạng.') from None
-    content=raw.get('choices',[{}])[0].get('message',{}).get('content')
-    if not isinstance(content,str): raise ValueError('LLM response has no text content')
+    choices=raw.get('choices')
+    if not isinstance(choices,list) or not choices or not isinstance(choices[0],dict):
+        raise ValueError('LLM response has no completion choice')
+    content=choices[0].get('message',{}).get('content')
+    if not isinstance(content,str) or not content.strip(): raise ValueError('LLM response has empty text content')
+    if choices[0].get('finish_reason')=='length':raise ValueError('LLM output truncated at token budget')
     return {'text':content,'usage':raw.get('usage',{}),'model':raw.get('model',cfg['model']),
-            'transport':{'http_attempts':attempt,'retry_delays_seconds':delays}}
+            'transport':{'http_attempts':attempt,'retry_delays_seconds':delays},
+            'generation_parameters':parameters,'finish_reason':choices[0].get('finish_reason')}
 
 
 def parse_proposal(text):

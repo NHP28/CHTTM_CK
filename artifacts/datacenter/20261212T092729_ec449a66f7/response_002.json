@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(a, b) / (maximum(a, b) + 1))\", \"rationale\": \"Rewards machines that keep both resource dimensions balanced by penalizing the larger normalized utilization (maximum(u,v)) while favoring machines with a large minimum residual relative to the maximum residual, which captures headroom on the tighter dimension. This smooth min/max trade-off prefers feasible machines that can absorb the job without becoming bottlenecked on either CPU or RAM, improving admission under deadlines versus the prior ratio-only score.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 114,
+    "total_tokens": 1262,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

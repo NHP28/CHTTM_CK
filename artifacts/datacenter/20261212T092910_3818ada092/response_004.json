@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + abs(u - v) + (u*v)/(u+v+1) + (a*b)/(a+b+1) - minimum(a,b)/(maximum(a,b)+1))\", \"rationale\": \"Adds a balanced-demand term (u*v)/(u+v+1) alongside the dominant-demand and imbalance penalties, while keeping the residual product and residual balance reward. This favors machines that are not only lightly loaded but also proportionally balanced across CPU and RAM, improving admission before deadlines without changing the overall ranking scale.\"}",
+  "usage": {
+    "prompt_tokens": 1865,
+    "completion_tokens": 116,
+    "total_tokens": 1981,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 585
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,26 @@
+{
+  "id": 16,
+  "parent": 4,
+  "valid": false,
+  "origin": "api",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3733,
+    "completion_tokens": 269,
+    "total_tokens": 4002,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 2581
+  },
+  "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9) + abs(u - v) / (u + v + 1e-9) + (u + v) / (a + b + 1e-9) - minimum(u, v) * minimum(a, b) / (free_cpu + free_ram + 1e-9) + minimum(u, v) * minimum(a, b) / (maximum(u, v) * maximum(a, b) + 1e-9))",
+  "coefficients": null,
+  "rationale": "Keeps the strongest base terms (dominant-demand penalty, min/max balance for demand and residual, demand-imbalance, demand-over-residual) and the residual-product reward, but replaces the weak slack-ratio add-on with a balanced-fit reward: the product of the smaller normalized demand and smaller residual, scaled by the larger demand and larger residual. This ranks machines where the job's tight resource and the machine's tight residual are both small relative to their maxima, favoring placements that fit snugly on both dimensions and preserve headroom for future jobs, improving admission before deadlines.",
+  "error": "Priority expression is too complex",
+  "seconds": 2.92395310000029
+}

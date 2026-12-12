@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9) + (u * v) / (maximum(a, b) + 1e-9))\", \"rationale\": \"Replaces the linear demand-over-residual term with a normalized product of the two demand ratios (u*v), which grows quadratically when a job stresses both CPU and RAM simultaneously. This better distinguishes machines where the job is balanced across both resources from those where only one resource is tight, while keeping the dominant-demand and residual-balance terms. The change ranks feasible machines by joint resource pressure rather than a constant-scaled sum.\"}",
+  "usage": {
+    "prompt_tokens": 1904,
+    "completion_tokens": 164,
+    "total_tokens": 2068,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1904
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

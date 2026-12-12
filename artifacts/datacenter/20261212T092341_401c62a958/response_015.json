@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + u/v + v/u + 1/(a + 1) + 1/(b + 1))\", \"rationale\": \"The current score already penalizes imbalance via u+v and u/v+v/u. Adding 1/(a+1)+1/(b+1) rewards machines with large absolute residual capacity in both dimensions, which helps keep room for future arrivals and reduces queue buildup. Using maximum+minimum instead of u+v keeps the same total but the extra residual terms change the ranking: machines that are balanced but nearly full are demoted relative to balanced machines with more absolute free capacity, improving admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 146,
+    "total_tokens": 1294,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

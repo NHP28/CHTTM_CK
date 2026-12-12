@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + abs(u - v))\", \"rationale\": \"Replaces the ratio terms with a balance-aware score: maximum(u,v) penalizes the most-loaded dimension, minimum(u,v) penalizes overuse of the scarcer dimension, and abs(u-v) penalizes imbalance between CPU and RAM. This prefers machines whose two normalized residuals are both small and evenly matched, improving feasibility for later jobs and reducing queue waits.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 102,
+    "total_tokens": 1225,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

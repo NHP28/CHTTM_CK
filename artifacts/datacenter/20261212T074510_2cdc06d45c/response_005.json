@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + maximum(u, v)/minimum(u, v) + abs(a - b)/(a + b + 1))\", \"rationale\": \"Balances two objectives: penalize the dominant normalized resource (max(u,v)) most heavily while giving the lighter one half weight, so jobs that fit tightly on both dimensions rank ahead of those that exhaust one. The ratio term still discourages extreme imbalance, but the new abs(a-b)/(a+b+1) term replaces the residual-min/max term with a smooth residual-balance penalty, favoring machines whose leftover CPU and RAM after placement are similar in relative size, which preserves flexibility for future jobs and reduces deadline misses.\"}",
+  "usage": {
+    "prompt_tokens": 1753,
+    "completion_tokens": 157,
+    "total_tokens": 1910,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1753
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

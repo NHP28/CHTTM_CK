@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + abs(u - v) + u*v + (u + v)/(a + b + 1) + abs(a - b)/(a + b + 1) + 1/(free_cpu + free_ram + 1))\", \"rationale\": \"Keeps the balance and residual-skew terms that worked, but adds a term rewarding machines with larger total remaining capacity (1/(free_cpu+free_ram+1)) so that jobs are steered toward machines that still have room to absorb future arrivals. This changes the ranking beyond scaling: among machines with similar normalized load and residual skew, the one with more absolute free capacity is now preferred, which should reduce queue overflow later in the window.\"}",
+  "usage": {
+    "prompt_tokens": 2241,
+    "completion_tokens": 158,
+    "total_tokens": 2399,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2113
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

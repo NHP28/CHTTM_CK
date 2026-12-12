@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(a + b + 1) + minimum(u, v)/(a + b + 1))\", \"rationale\": \"Builds on the best program (residual-product plus residual-skew) and adds a balanced-headroom term minimum(u,v)/(a+b+1), which rewards machines where the scarcer resource is lightly loaded relative to remaining capacity, improving packing decisions beyond pure utilization skew.\"}",
+  "usage": {
+    "prompt_tokens": 2678,
+    "completion_tokens": 118,
+    "total_tokens": 2796,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2550
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

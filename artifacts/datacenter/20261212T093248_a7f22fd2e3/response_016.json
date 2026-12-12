@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) - 0.2 * minimum(a, b) / (free_cpu + free_ram + 1e-9))\", \"rationale\": \"Keeps the best-performing load/balance terms but adds a small reward for machines with large absolute residual headroom (minimum remaining CPU/RAM relative to total free capacity). This shifts ranking toward machines that can absorb the job while still leaving room for future arrivals, rather than only minimizing normalized load.\"}",
+  "usage": {
+    "prompt_tokens": 3517,
+    "completion_tokens": 204,
+    "total_tokens": 3721,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3389
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

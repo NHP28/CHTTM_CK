@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + maximum(u, v) / (minimum(u, v) + 1e-9) + abs(u - v))\", \"rationale\": \"Shifts ranking from pure ratio imbalance to a smooth max/min trade-off: penalize machines whose worse-dimension utilization is high, add a mild ratio penalty, and explicitly penalize the CPU/RAM utilization gap. This favors machines with balanced low utilization, improving packing and reducing queue stalls versus the original u+v+u/v+v/u score.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 118,
+    "total_tokens": 1266,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

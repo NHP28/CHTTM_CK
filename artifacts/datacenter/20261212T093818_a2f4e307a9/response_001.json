@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v) + 0.5 * (u * v) + 0.5 * (a * b))\", \"rationale\": \"Prioritize machines with balanced normalized load (low max(u,v) and low imbalance abs(u-v)), while penalizing high absolute residual products (a*b) and combined utilization (u*v) to avoid overcommitting tight resources; the min(u,v) term gently favors machines where the lighter resource is also used, improving packing and admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 127,
+    "total_tokens": 1250,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

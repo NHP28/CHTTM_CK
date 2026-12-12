@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(minimum(a, b) + 0.5 * (u + v) + u * b + v * a)\", \"rationale\": \"Prioritize machines with large residual headroom in both dimensions (smooth min of a,b) while penalizing imbalance via cross terms u*b and v*a, which favor placements where the demanded resource is abundant relative to the other. This changes the ranking shape from pure ratio-sum to a residual-aware balance score, improving admission under tight deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 105,
+    "total_tokens": 1228,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

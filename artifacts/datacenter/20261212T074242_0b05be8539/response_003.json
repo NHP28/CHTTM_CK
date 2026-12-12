@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + abs(u - v) * 0.5 + (a * b) / (free_cpu + free_ram + 1e-9))\", \"rationale\": \"Prioritize machines with low worst-case normalized utilization (maximum(u,v)) to protect the tighter resource, while adding a light balance term (abs(u-v)) and a residual-product term (a*b)/capacity so that machines leaving large absolute headroom in both dimensions are favored. This shifts ranking toward balanced, high-headroom machines rather than pure ratio sums, improving admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1582,
+    "completion_tokens": 133,
+    "total_tokens": 1715,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 302
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

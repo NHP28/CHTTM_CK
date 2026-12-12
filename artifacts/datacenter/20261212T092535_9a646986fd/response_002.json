@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v) + (a * b) / (free_cpu * free_ram + 1e-9) * 0.5)\", \"rationale\": \"Adds a normalized residual-product term (a*b)/(free_cpu*free_ram) to the existing balance score. This prefers machines where both CPU and RAM will retain proportional slack after placement, reducing the chance that a machine becomes bottlenecked on one resource and forces later jobs to wait or fail. The 0.5 weight keeps balance dominant while letting residual headroom break ties among similarly balanced machines.\"}",
+  "usage": {
+    "prompt_tokens": 1457,
+    "completion_tokens": 143,
+    "total_tokens": 1600,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1457
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

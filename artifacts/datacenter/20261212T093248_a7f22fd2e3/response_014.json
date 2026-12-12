@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) + 0.35 * minimum(a, b) / (maximum(a, b) + 1e-9))\", \"rationale\": \"Adds a residual-balance ratio term minimum(a,b)/maximum(a,b) that is large only when both remaining CPU and RAM are plentiful and comparable, steering jobs toward machines with balanced free capacity so neither resource becomes the bottleneck; this changes the ranking among feasible machines beyond scaling the existing score.\"}",
+  "usage": {
+    "prompt_tokens": 3458,
+    "completion_tokens": 202,
+    "total_tokens": 3660,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 1410
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

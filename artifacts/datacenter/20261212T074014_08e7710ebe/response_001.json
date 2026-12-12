@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * (1 + abs(u - v)))\", \"rationale\": \"Rewards machines where both normalized demands are small and balanced. Using maximum(u,v) penalizes any overloaded dimension, while the min times imbalance term adds a smooth penalty for skew between CPU and RAM, steering jobs toward machines with proportional headroom rather than the original ratio-heavy u/v and v/u terms.\"}",
+  "usage": {
+    "prompt_tokens": 1306,
+    "completion_tokens": 94,
+    "total_tokens": 1400,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1306
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + minimum(u, v) + abs(a - b)/(a + b + 1))\", \"rationale\": \"Prioritize machines that keep both resource dimensions balanced: penalize high normalized usage u and v, add a smooth min(u,v) term so a machine with one tight dimension is disfavored, and add a residual-balance term abs(a-b)/(a+b+1) so the machine whose leftover CPU and RAM are proportional is preferred. This changes the ranking beyond the original u+v+u/v+v/u by rewarding proportional residual slack rather than pure ratio extremes.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 128,
+    "total_tokens": 1251,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

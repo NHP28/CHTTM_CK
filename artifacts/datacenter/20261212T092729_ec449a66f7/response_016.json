@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v))\", \"rationale\": \"Rank feasible machines by minimizing the dominant normalized load (max(u,v)) plus the secondary load (min(u,v)), which balances CPU and RAM utilization and avoids the ratio blow-up of the current u/v + v/u terms. Machines with more balanced residual capacity are preferred, improving admission before deadlines under tight 0.5/0.4995 capacity.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 94,
+    "total_tokens": 1242,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

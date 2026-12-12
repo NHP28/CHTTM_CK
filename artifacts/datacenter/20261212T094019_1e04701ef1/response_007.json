@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + (a + b) / (free_cpu + free_ram + 1e-9))\", \"rationale\": \"Replaces the 1/min(a,b) term, which explodes when one resource is nearly exhausted and can dominate ranking, with a bounded normalized residual-pressure term (a+b)/(free_cpu+free_ram). This keeps the balanced-load and residual-product structure while preferring machines with the most total slack relative to capacity, avoiding a single bottleneck resource.\"}",
+  "usage": {
+    "prompt_tokens": 2699,
+    "completion_tokens": 172,
+    "total_tokens": 2871,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2571
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

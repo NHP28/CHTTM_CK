@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.3 * (u * v) / ((u + v) * (u + v) + 1e-9))\", \"rationale\": \"Adds a squared-harmonic balance term (u*v)/(u+v)^2 that is large only when both normalized loads are moderate and near equal, favoring machines whose CPU and RAM are jointly balanced rather than just individually low; this changes ranking among feasible machines while keeping the dominant-resource and residual-product penalties from the best prior score.\"}",
+  "usage": {
+    "prompt_tokens": 2584,
+    "completion_tokens": 184,
+    "total_tokens": 2768,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2456
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

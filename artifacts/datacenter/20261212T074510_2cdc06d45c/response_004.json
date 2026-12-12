@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + (u + v) / (a + b + 1) + abs(u - v))\", \"rationale\": \"Ranks feasible machines by a smooth balance-aware score: the dominant normalized load (max of u,v) plus half the minor load, plus a residual-pressure term (u+v)/(a+b+1) that favors machines with more remaining capacity after placement, plus an imbalance penalty abs(u-v). This changes the ranking from the prior ratio-heavy score toward preferring machines that are both lightly loaded and balanced, improving admission before deadlines while keeping waits low.\"}",
+  "usage": {
+    "prompt_tokens": 1635,
+    "completion_tokens": 138,
+    "total_tokens": 1773,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 355
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

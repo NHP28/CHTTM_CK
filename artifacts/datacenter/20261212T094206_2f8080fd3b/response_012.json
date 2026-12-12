@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + u*v + abs(a - b)/(a + b + 1))\", \"rationale\": \"Replaces the symmetric ratio sum with a balance-aware score: penalize the worse normalized utilization (maximum(u,v)) to avoid overloading either resource, add the product u*v to favor machines where both resources are jointly tight (packing), and add a normalized residual imbalance term abs(a-b)/(a+b+1) so that machines with lopsided free capacity rank lower. This changes the ranking across feasible machines toward balanced joint utilization, improving admission before deadlines while keeping waits low.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 130,
+    "total_tokens": 1253,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

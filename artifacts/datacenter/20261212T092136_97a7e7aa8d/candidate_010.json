@@ -1,0 +1,26 @@
+{
+  "id": 10,
+  "parent": 6,
+  "valid": false,
+  "origin": "api",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3443,
+    "completion_tokens": 234,
+    "total_tokens": 3677,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 2035
+  },
+  "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9) + abs(u - v) / (u + v + 1e-9) + (u + v) / (a + b + 1e-9) - minimum(u, v) * minimum(a, b) / (free_cpu + free_ram + 1e-9) + minimum(u, v) * minimum(a, b) / (maximum(a, b) + 1e-9) / (maximum(u, v) + 1e-9))",
+  "coefficients": null,
+  "rationale": "Keeps the best current terms but sharpens the residual-product reward: instead of scaling the smaller demand by the smaller residual, it scales it by the residual-balance ratio min(a,b)/max(a,b), so machines that are both lightly loaded and balanced across CPU/RAM get a stronger boost. This changes ranking toward balanced spare capacity rather than raw residual magnitude.",
+  "error": "Priority expression is too complex",
+  "seconds": 2.20062820000021
+}

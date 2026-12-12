@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + (u + v) / (maximum(a, b) + 1) + abs(u - v))\", \"rationale\": \"Rewards machines with large residual headroom relative to the job's normalized demand (u+v) while penalizing imbalance via abs(u-v). The (u+v)/(max(a,b)+1) term prefers machines whose bottleneck residual is large compared to the job's total demand, improving packing and admission under tight deadlines; abs(u-v) breaks ties toward balanced fits, reducing fragmentation.\"}",
+  "usage": {
+    "prompt_tokens": 1526,
+    "completion_tokens": 114,
+    "total_tokens": 1640,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 246
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

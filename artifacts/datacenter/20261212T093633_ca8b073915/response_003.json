@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + abs(u - v) + u*v + 1/(a + b + 1) + (u + v)/(a + b + 1) + (a - b)*(a - b)/((a + b + 1)*(a + b + 1)))\", \"rationale\": \"Adds a squared residual-balance penalty so machines whose post-placement residual CPU and RAM are close are preferred over ones with a skewed leftover, while retaining the existing load-balance, packing, and residual-capacity terms. This changes the ranking among feasible machines by favoring balanced residuals that can fit future two-resource jobs.\"}",
+  "usage": {
+    "prompt_tokens": 1706,
+    "completion_tokens": 140,
+    "total_tokens": 1846,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1706
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

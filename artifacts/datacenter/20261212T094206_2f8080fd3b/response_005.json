@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + minimum(u,v) + maximum(u,v)/minimum(u,v) + minimum(u,v)/maximum(u,v) + abs(a-b)/(a+b+1))\", \"rationale\": \"Replaces raw ratio sum with a balance-aware score: penalizes the dominant normalized resource via max(u,v), rewards balanced usage via min/max ratio terms, and adds a residual-balance term abs(a-b)/(a+b+1) so machines whose leftover CPU and RAM are similarly tight are preferred. This spreads load across both resources, reducing the chance a machine becomes CPU- or RAM-saturated and lowering queue waits and deadline misses.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 137,
+    "total_tokens": 1260,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

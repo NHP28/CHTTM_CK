@@ -1,0 +1,137 @@
+{
+  "dataset": "google2011_extended",
+  "integrity_valid": true,
+  "test_performance_evaluated": false,
+  "processed_tasks": {
+    "train": 180000,
+    "validation": 60000,
+    "test": 60000
+  },
+  "available_windows": {
+    "train": 143,
+    "validation": 55,
+    "test": 50
+  },
+  "default_search_windows": {
+    "train": 12,
+    "validation": 6,
+    "test": 8
+  },
+  "default_search_tasks": {
+    "train": 13431,
+    "validation": 5430,
+    "test": 12674
+  },
+  "target_tasks_per_window": 1200,
+  "arrival_speedup": 1.0,
+  "train_replay_window_sha256": "f5ac7feab1ad1320d3d6d7184a904c868e6e5a5ab1484b560b07e60f3a33dc04",
+  "train_only_replay_audits": {
+    "first_fit": {
+      "valid": true,
+      "metrics": {
+        "jobs": 1187,
+        "accepted": 847,
+        "completed": 847,
+        "rejected": 340,
+        "accepted_rate": 0.7135636057287279,
+        "mean_wait": 55.80813253010626,
+        "p95_wait": 210.58930659999996,
+        "mean_cpu": 0.48113070594796,
+        "mean_ram": 0.5548175961576183,
+        "valid": true,
+        "decisions": 847,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7133781966505548
+      }
+    },
+    "best_fit": {
+      "valid": true,
+      "metrics": {
+        "jobs": 1187,
+        "accepted": 845,
+        "completed": 845,
+        "rejected": 342,
+        "accepted_rate": 0.7118786857624263,
+        "mean_wait": 55.94743864852071,
+        "p95_wait": 210.8283654000001,
+        "mean_cpu": 0.4811458480228557,
+        "mean_ram": 0.5548319063296695,
+        "valid": true,
+        "decisions": 845,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7116928138732286
+      }
+    },
+    "paper": {
+      "valid": true,
+      "metrics": {
+        "jobs": 1187,
+        "accepted": 866,
+        "completed": 866,
+        "rejected": 321,
+        "accepted_rate": 0.7295703454085931,
+        "mean_wait": 53.27104393071594,
+        "p95_wait": 215.28329574999995,
+        "mean_cpu": 0.48092886603711016,
+        "mean_ram": 0.5552020850324115,
+        "valid": true,
+        "decisions": 866,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7293933651961987
+      }
+    },
+    "balanced": {
+      "valid": true,
+      "metrics": {
+        "jobs": 1187,
+        "accepted": 870,
+        "completed": 870,
+        "rejected": 317,
+        "accepted_rate": 0.7329401853411963,
+        "mean_wait": 55.789034727586206,
+        "p95_wait": 221.29423254999986,
+        "mean_cpu": 0.48111571769127787,
+        "mean_ram": 0.5552485723772903,
+        "valid": true,
+        "decisions": 870,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7327548397108721
+      }
+    }
+  },
+  "arrival_semantics": "Observed SUBMIT time; service duration FINISH minus SCHEDULE.",
+  "files": {
+    "train": {
+      "path": "datasets/processed/google2011_extended/train.json",
+      "tasks": 180000,
+      "jobs": 8486,
+      "sha256": "4213fb550f0471c443d68ccd1c554a40c0704acccbbec3af2d2a7ae18ccc0be2",
+      "first_submit_us": 604046280,
+      "last_submit_us": 62058072302
+    },
+    "validation": {
+      "path": "datasets/processed/google2011_extended/validation.json",
+      "tasks": 60000,
+      "jobs": 882,
+      "sha256": "243215af4cdfc245c53f7da83059aebea15c98655e0e10bbfe04e680dec43d8a",
+      "first_submit_us": 116869321185,
+      "last_submit_us": 122317867602
+    },
+    "test": {
+      "path": "datasets/processed/google2011_extended/test.json",
+      "tasks": 60000,
+      "jobs": 923,
+      "sha256": "7662d066ae2ae15d7f4f1eebb68204a0a274f6436e85f0c01584900d3d25e911",
+      "first_submit_us": 131777639036,
+      "last_submit_us": 137053757780
+    }
+  }
+}

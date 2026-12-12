@@ -1,0 +1,97 @@
+{
+  "protocol": "priority_search_v3",
+  "configuration": {
+    "dataset": "alibaba2018",
+    "seed": 42,
+    "scenario": "alibaba2018",
+    "count": 2000,
+    "machines": 4,
+    "horizon": null,
+    "max_wait": 30,
+    "rounds": 16,
+    "provider": "api",
+    "mode": "evolution",
+    "initial_policy": "paper",
+    "train_windows": 12,
+    "validation_windows": 6,
+    "test_windows": 8,
+    "arrival_speedup": 1000.0
+  },
+  "search_seeds": [
+    7,
+    19,
+    42
+  ],
+  "modes": [
+    "evolution",
+    "no_evolution"
+  ],
+  "source_sha256": "66c85d76cf2c29a056991c9d1a174078b71c2e3f917d3435d2f5708d04c69551",
+  "provider_endpoint": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "maximum_candidate_api_calls": 96,
+  "transport_policy": {
+    "max_http_attempts": 3,
+    "retry_statuses": [
+      429,
+      503
+    ],
+    "backoff_seconds": 20,
+    "max_retry_delay_seconds": 60
+  },
+  "maximum_http_attempts": 288,
+  "initial_policy": "paper",
+  "initial_expression": "-(u + v + u/v + v/u)",
+  "paper_role": "initial_and_evaluation",
+  "dataset_hashes": {
+    "train": [
+      "e7091c91ce2c0d2d9bc6881111162177a62d74f74377071541f431d578f1265f",
+      "c6d176212c734f4ee3fd976d4467395f962b06d91a15c25489491fde7a5fa7ab",
+      "12dc7c5481333b876e2cd4b0585b10e7038f66b5b84a90820c193692d3a807da",
+      "908b7dfaa334a80188944d8a1042890c9207d1bf3075799e5656eaebb6cadc03",
+      "226245db6106aaa954b5bf01962b7df28313ac5b25ce08c498781c8803e86af8",
+      "c4d0d5968ac2b6f6a11c3307e90377ac3ca2d9e55a7271a56d52c261a77887b8",
+      "17e68469bfbee3c359a58b786c0b3569e9318b9710995fb53d5ad32854230957",
+      "8d0d1b6e2407e020fa2c668ae6636bbcc41cb81be5211530653fdd83fd36212d",
+      "fd85b44f9ed5e515dc981504047a1242e8720659864b0ec83c21a87953f7a385",
+      "5579e1b5370ad580e7f6baaa8632ce13da1bf5bef6703a356a76adeb090adb0e",
+      "d35673f8d5fd5da3b9646538b3944e1ecdd06eb4e19fb485e30e708b2e9d1761",
+      "c01a46d2ff4de2e7b9daa5a96f190698171c040b2c13ca6e25aa1b5ecce3ccd7"
+    ],
+    "validation": [
+      "5ea0a38ccc502aadbaea13209769eb76bd1039cbc120590e75ed5e0e342ef3ae",
+      "2cd458049fff0cf5fc7ee9ac2cbb31b17f8fc3039c39b48ac2c1f8b599c1213a",
+      "8ba98147054f2443e91f4a9d452fb6c4301d587ea92ec8e4aee1ca7676bee6aa",
+      "b97e06a02e2a41f8da1ae0be3ea61c5352d3f0de6f3b1dac639a8c7bcb07b428",
+      "bd9245edc87cda081c170b84e46789b14acfceffdc7866c29774ea9c6b538151",
+      "608bef1f8c1a3ddce6324563eb71ffc6e18e74c64e2a9081e3b2a4c369622766"
+    ],
+    "test": [
+      "86312cec9b7ec7ea378414cb383a6ecf78efefea22b929a012702cd1c3ad3c35",
+      "08aefceb7afb2d408c9bc224421c9fb9232c07547ad4c0c56a40e7a65104501b",
+      "6b88ee8d66b252759d14a2c5c94531fa52c665af8f1cd4636df058ddc9841c59",
+      "4b6dbdf285621378fc2cb493b194b783a1f318ef47f617267fa76402d3b9060e",
+      "ba1cce88e45e0f7c78ffcfee39bf2caa68e61abbd8506e31e74fe50a4fa684b8",
+      "a019a1f9fcd990711581e76c4ee3f2323137693708b8c01df05db1c8142908d4",
+      "abbf4a33dce57796a27670ccee1ffb01eb1d2be87c97e84a750c8588cee390ba",
+      "7a1b2c9d7176e56826126b0a826dfc1c628875184bf9034a3fdcedbcd125777a"
+    ]
+  },
+  "evaluation_status": "exploratory_public_trace_replication",
+  "limitations": [
+    "Legacy google2011 test was inspected in development. Track test access separately for other profiles.",
+    "Search seeds do not resample the public dataset.",
+    "Admission rate is not the paper fleet resource recovery metric."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u*v + abs(u - v) + (a + b)/(free_cpu + free_ram + 1) + abs(a - b)/(minimum(a, b) + 1) + minimum(u, v)/(minimum(a, b) + 1))\", \"rationale\": \"Adds a term that penalizes high utilization of the scarcer resource relative to the smaller post-placement residual, so feasible machines with balanced headroom and a large limiting residual are preferred. This changes the ranking by combining normalized utilization balance with residual slack rather than only scaling the existing score.\"}",
+  "usage": {
+    "prompt_tokens": 2701,
+    "completion_tokens": 125,
+    "total_tokens": 2826,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2573
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

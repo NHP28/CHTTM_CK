@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v) + 0.5 * (a * b) / (cpu * ram + 1e-9))\", \"rationale\": \"Keeps the strongest balance term (max + min/2 + deviation) that performed best, but swaps the normalized residual-product denominator from machine capacity (free_cpu*free_ram) to the job's own demand (cpu*ram). This re-ranks machines by how well the job's residual footprint fits: a large residual product relative to the job's size signals the machine will still hold slack after placement, reducing future queueing, while the balance term avoids over-packing one dimension.\"}",
+  "usage": {
+    "prompt_tokens": 2160,
+    "completion_tokens": 158,
+    "total_tokens": 2318,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 1008
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,22 @@
+{
+  "selected": {
+    "expression": "-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9))",
+    "origin": {
+      "provider": "deepseek-flash",
+      "run_id": "20261212T093248_a7f22fd2e3",
+      "proposal_id": 4
+    },
+    "score": 0.6535567262619931,
+    "accepted_rate": 0.6537115032140045,
+    "mean_wait": 4.798085512351196
+  },
+  "validation_paper": {
+    "expression": "-(u + v + u/v + v/u)",
+    "origin": {
+      "baseline": "paper"
+    },
+    "score": 0.6506490611762588,
+    "accepted_rate": 0.6508021178633986,
+    "mean_wait": 4.744757301330416
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + maximum(u, v) / (minimum(u, v) + 1e-9))\", \"rationale\": \"Replace the symmetric ratio sum with a bottleneck-aware score: penalize the larger normalized demand (max(u,v)) heavily, add the smaller one with low weight, and add the imbalance ratio max/min so machines are ranked by their worst resource pressure rather than total pressure. This favors feasible machines whose tightest resource is least loaded, improving admission under bursty two-resource contention while keeping waits low.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 122,
+    "total_tokens": 1245,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

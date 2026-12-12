@@ -8,22 +8,27 @@ import hashlib
 import json
 from pathlib import Path
 import urllib.request
+import shutil
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://storage.googleapis.com/clusterdata-2011-2/'
 
 
-def fetch(parts=6,max_mb=64):
-    if not 1<=parts<=30 or not 1<=max_mb<=512:
-        raise ValueError('Use 1–30 task shards and a 1–512 MiB download budget')
-    raw=ROOT/'datasets'/'raw'/'google2011'
-    manifest_path=ROOT/'datasets'/'manifests'/'google2011_download.json'
+def fetch(parts=6,max_mb=64,dataset='google2011'):
+    if dataset not in {'google2011','google2011_extended'}:raise ValueError('Unknown Google dataset version')
+    if not 1<=parts<=60 or not 1<=max_mb<=512:
+        raise ValueError('Use 1-60 task shards and a 1-512 MiB download budget')
+    raw=ROOT/'datasets'/'raw'/dataset
+    manifest_path=ROOT/'datasets'/'manifests'/f'{dataset}_download.json'
     manifest_path.parent.mkdir(parents=True,exist_ok=True)
     prior=json.loads(manifest_path.read_text(encoding='utf-8')) if manifest_path.exists() else {}
     known={entry['object']:entry for entry in prior.get('files',[])}
+    legacy_path=ROOT/'datasets/manifests/google2011_download.json'
+    legacy=json.loads(legacy_path.read_text(encoding='utf-8')) if dataset!='google2011' and legacy_path.exists() else {}
+    reusable={entry['object']:entry for entry in legacy.get('files',[])}
     objects=['schema.csv','machine_events/part-00000-of-00001.csv.gz']+[
         f'task_events/part-{index:05d}-of-00500.csv.gz' for index in range(parts)]
-    manifest={'dataset':'Google Cluster Data 2011 version 2.1','source':BASE,
+    manifest={'dataset':'Google Cluster Data 2011 version 2.1','dataset_id':dataset,'source':BASE,
         'documentation':'https://github.com/google/cluster-data/blob/master/ClusterData2011_2.md',
         'license':'CC-BY; attribution to Google, John Wilkes and Charles Reiss',
         'retrieved_at_utc':datetime.now(timezone.utc).isoformat(),'task_shards_requested':parts,
@@ -32,6 +37,12 @@ def fetch(parts=6,max_mb=64):
     for name in objects:
         destination=raw/name
         previous=known.get(name)
+        if previous is None and name in reusable:
+            entry=reusable[name];cached=ROOT/entry['local_path']
+            if cached.exists() and hashlib.sha256(cached.read_bytes()).hexdigest()==entry['sha256']:
+                destination.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(cached,destination)
+                previous={**entry,'local_path':destination.relative_to(ROOT).as_posix()}
         if previous and destination.exists() and hashlib.sha256(destination.read_bytes()).hexdigest()==previous['sha256']:
             total+=destination.stat().st_size
             if total>manifest['budget_bytes']:raise ValueError('Selected local shards exceed budget')
@@ -66,4 +77,5 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--parts',type=int,default=6)
     parser.add_argument('--max-mb',type=int,default=64)
-    args=parser.parse_args();fetch(args.parts,args.max_mb)
+    parser.add_argument('--dataset',choices=['google2011','google2011_extended'],default='google2011')
+    args=parser.parse_args();fetch(args.parts,args.max_mb,args.dataset)

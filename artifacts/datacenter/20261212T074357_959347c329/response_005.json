@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + u/v + v/u)\", \"rationale\": \"Use a smooth max/min blend of the normalized CPU and RAM ratios: penalize the dominant (bottleneck) dimension fully and the smaller dimension at half weight, while still keeping the u/v and v/u imbalance terms. This ranks machines by their worst-case normalized load rather than a simple sum, improving balance and admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1262,
+    "completion_tokens": 101,
+    "total_tokens": 1363,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 238
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

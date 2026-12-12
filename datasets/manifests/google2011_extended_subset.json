@@ -1,0 +1,99 @@
+{
+  "dataset": "Google Cluster Data 2011, extended subset",
+  "dataset_id": "google2011_extended",
+  "synthetic": false,
+  "source": "https://github.com/google/cluster-data/blob/master/ClusterData2011_2.md",
+  "schema_url": "https://storage.googleapis.com/clusterdata-2011-2/schema.csv",
+  "license": "CC-BY; credit Google, Charles Reiss and John Wilkes",
+  "download_manifest": "datasets/manifests/google2011_extended_download.json",
+  "raw_audit": {
+    "event_rows": 16599081,
+    "task_identities": 1821780,
+    "retained_simple_complete_tasks": 916269,
+    "excluded_invalid_or_complex_tasks": 873463,
+    "excluded_incomplete_lifecycles": 32048,
+    "reader": "compact_single_lifecycle_v1"
+  },
+  "raw_time_range": {
+    "first_positive_event_us": 600026913,
+    "last_event_us": 150935647533,
+    "shards": 30
+  },
+  "schema_positions": {
+    "time": 0,
+    "missing info": 1,
+    "job ID": 2,
+    "task index": 3,
+    "machine ID": 4,
+    "event type": 5,
+    "user": 6,
+    "scheduling class": 7,
+    "priority": 8,
+    "CPU request": 9,
+    "memory request": 10,
+    "disk space request": 11,
+    "different machines restriction": 12
+  },
+  "chronological_boundaries_us": [
+    116868523890,
+    131755978192
+  ],
+  "excluded_tasks_in_jobs_crossing_split_boundaries": 1015,
+  "excluded_test_tasks_with_legacy_job_ids": 0,
+  "legacy_last_observed_event_us": 30666441808,
+  "arrival_semantics": "Observed SUBMIT time; service duration FINISH minus SCHEDULE.",
+  "excluded_by_per_split_task_budget": {
+    "train": 369725,
+    "validation": 123118,
+    "test": 122411
+  },
+  "files": {
+    "train": {
+      "path": "datasets/processed/google2011_extended/train.json",
+      "tasks": 180000,
+      "jobs": 8486,
+      "sha256": "4213fb550f0471c443d68ccd1c554a40c0704acccbbec3af2d2a7ae18ccc0be2",
+      "first_submit_us": 604046280,
+      "last_submit_us": 62058072302
+    },
+    "validation": {
+      "path": "datasets/processed/google2011_extended/validation.json",
+      "tasks": 60000,
+      "jobs": 882,
+      "sha256": "243215af4cdfc245c53f7da83059aebea15c98655e0e10bbfe04e680dec43d8a",
+      "first_submit_us": 116869321185,
+      "last_submit_us": 122317867602
+    },
+    "test": {
+      "path": "datasets/processed/google2011_extended/test.json",
+      "tasks": 60000,
+      "jobs": 923,
+      "sha256": "7662d066ae2ae15d7f4f1eebb68204a0a274f6436e85f0c01584900d3d25e911",
+      "first_submit_us": 131777639036,
+      "last_submit_us": 137053757780
+    }
+  },
+  "machine_capacity": [
+    0.5,
+    0.4995
+  ],
+  "machine_profile_frequency": 6672,
+  "normalization": "Keep original CPU/memory units; each virtual machine uses the most frequent initial hardware capacity profile. No min-max fit on test.",
+  "rules": [
+    "Keep exactly one SUBMIT(0), SCHEDULE(1), FINISH(4), positive submission time and positive running duration.",
+    "Exclude missing-info records, resource updates, restarts, eviction, failure, kill, incomplete lifetimes and spread constraints.",
+    "Use CPU and memory REQUEST at submission; do not substitute observed usage.",
+    "Arrival is SUBMIT time. Service duration is FINISH minus SCHEDULE, not FINISH minus SUBMIT.",
+    "Use microseconds from source; replay converts to seconds without rounding to ticks.",
+    "Partition chronologically at 60/80 percent submission quantiles; exclude whole jobs spanning a boundary.",
+    "Retain whole observed eligible-job groups within per-split task budgets in chronological order."
+  ],
+  "limitations": [
+    "Only first 30 shards, not a representative sample of all 29 days.",
+    "Completed simple lifetimes are selected; right-censoring and workload filtering introduce selection bias.",
+    "A retained job may have other tasks excluded by lifecycle filtering; full job dependency semantics are not reconstructed.",
+    "CPU/RAM only; placement constraints, priorities, disk, failures and performance interference are not modeled.",
+    "Logged runtime is assumed invariant under simulated placement. Its future value is never exposed to the priority function.",
+    "Queue deadlines and virtual machine count are experiment settings, not SLAs supplied by the trace."
+  ]
+}

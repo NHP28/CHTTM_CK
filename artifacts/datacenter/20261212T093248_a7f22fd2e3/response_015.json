@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) - 0.3 * minimum(a, b) / (free_cpu + free_ram + 1e-9))\", \"rationale\": \"Keeps the best-performing base (dominant load, balance, residual product, harmonic load, normalized total load) but replaces the absolute-minimum residual term with a normalized residual reward minimum(a,b)/(free_cpu+free_ram). This ranks machines by how much headroom remains on the tighter resource relative to total free capacity, so a machine with ample proportional slack on its bottleneck is preferred over one with large but lopsided residuals, improving admission under bursty two-resource demand.\"}",
+  "usage": {
+    "prompt_tokens": 3375,
+    "completion_tokens": 244,
+    "total_tokens": 3619,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 2351
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

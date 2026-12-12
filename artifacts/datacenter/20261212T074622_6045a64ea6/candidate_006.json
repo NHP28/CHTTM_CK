@@ -1,0 +1,106 @@
+{
+  "id": 6,
+  "parent": 0,
+  "valid": true,
+  "origin": "api",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1262,
+    "completion_tokens": 104,
+    "total_tokens": 1366,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 238
+  },
+  "expression": "-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v))",
+  "coefficients": null,
+  "rationale": "Favors machines where the larger normalized demand (max of u,v) is small, while penalizing imbalance via abs(u-v) and giving partial weight to the smaller ratio. This smooth min/max trade-off avoids overloading one resource dimension and reduces the chance of stranding capacity, improving admission before deadlines compared to the ratio-heavy symmetric score.",
+  "train": {
+    "score": 0.8709066138445132,
+    "accepted_rate": 0.8711961460110014,
+    "mean_wait": 87.14918211297046,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 863,
+        "completed": 863,
+        "rejected": 324,
+        "accepted_rate": 0.7270429654591407,
+        "mean_wait": 51.164931631517966,
+        "p95_wait": 211.89539380000008,
+        "mean_cpu": 0.4818026228310517,
+        "mean_ram": 0.555011264965363,
+        "valid": true,
+        "decisions": 863,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7268729822975742
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.93150168349862,
+        "p95_wait": 261.3681792,
+        "mean_cpu": 0.2554545069619662,
+        "mean_ram": 0.09435188455853312,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.9731962175236263
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 20.819435009677417,
+        "p95_wait": 153.7812422,
+        "mean_cpu": 0.1538276164250797,
+        "mean_ram": 0.06982545946322996,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.9999308324418283
+      },
+      {
+        "jobs": 1093,
+        "accepted": 857,
+        "completed": 857,
+        "rejected": 236,
+        "accepted_rate": 0.7840805123513266,
+        "mean_wait": 136.68086012718786,
+        "p95_wait": 280.3148358,
+        "mean_cpu": 0.4007612977810335,
+        "mean_ram": 0.12143566360173118,
+        "valid": true,
+        "decisions": 857,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.7836264231150236
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 4.6440732999999454
+}

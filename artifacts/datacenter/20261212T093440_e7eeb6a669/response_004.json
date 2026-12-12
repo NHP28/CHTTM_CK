@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + a * b / (free_cpu * free_ram + 1e-9) + (u + v) / 2)\", \"rationale\": \"Replaces the pure ratio sum with a balance-aware score: maximum(u,v) penalizes near-saturated dimensions, minimum(u,v)*0.5 keeps some preference for fitting tightly, and a*b/(free_cpu*free_ram) is a normalized residual product that favors machines whose leftover CPU and RAM are jointly small, improving packing without starving either resource. This shifts ranking toward machines that reduce future fragmentation, which should admit more jobs before deadlines while keeping waits moderate.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 152,
+    "total_tokens": 1275,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.25 * (u / (v + 1e-9) + v / (u + 1e-9)))\", \"rationale\": \"Adds a symmetric ratio term u/v + v/u to the best prior score, so machines whose normalized CPU and RAM loads are balanced are additionally favored beyond the abs(u-v) and harmonic-mean terms. This smooth min/max trade-off should admit more jobs before deadlines while keeping the residual-product and harmonic penalties that already worked well.\"}",
+  "usage": {
+    "prompt_tokens": 2273,
+    "completion_tokens": 185,
+    "total_tokens": 2458,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2273
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

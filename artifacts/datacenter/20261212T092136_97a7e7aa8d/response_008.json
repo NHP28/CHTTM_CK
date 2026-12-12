@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9) + abs(u - v) / (u + v + 1e-9) + (u + v) / (a + b + 1e-9) - minimum(u, v) * minimum(a, b) / (free_cpu + free_ram + 1e-9) - minimum(a, b) / (maximum(u, v) + minimum(a, b) + 1e-9))\", \"rationale\": \"Keeps the best current score's terms but adds a residual-headroom reward normalized by the job's dominant demand: machines with ample smaller-resource slack relative to the job's larger demand are favored, which should let more queued jobs fit before deadlines while slightly reducing waits.\"}",
+  "usage": {
+    "prompt_tokens": 3151,
+    "completion_tokens": 202,
+    "total_tokens": 3353,
+    "prompt_tokens_details": {
+      "cached_tokens": 2944
+    },
+    "prompt_cache_hit_tokens": 2944,
+    "prompt_cache_miss_tokens": 207
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

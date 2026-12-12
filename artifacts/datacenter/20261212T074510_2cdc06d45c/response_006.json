@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + maximum(u, v)/minimum(u, v) + minimum(a, b)/maximum(a, b) + abs(u - v))\", \"rationale\": \"Adds an imbalance term abs(u-v) to the current score so machines whose normalized CPU and RAM demands are close (balanced fit) rank higher. This preserves the existing ratio and residual terms but breaks ties toward machines where both resources are consumed evenly, improving packing and admission under two-resource contention.\"}",
+  "usage": {
+    "prompt_tokens": 1833,
+    "completion_tokens": 103,
+    "total_tokens": 1936,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 553
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

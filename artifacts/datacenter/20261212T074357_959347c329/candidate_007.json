@@ -1,0 +1,106 @@
+{
+  "id": 7,
+  "parent": 0,
+  "valid": true,
+  "origin": "api",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1262,
+    "completion_tokens": 106,
+    "total_tokens": 1368,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 238
+  },
+  "expression": "-(u + v + u/v + v/u + abs(u - v) + abs(a - b)/(a + b + 1))",
+  "coefficients": null,
+  "rationale": "Adds a balance term: abs(u-v) penalizes imbalance in normalized demand, and abs(a-b)/(a+b+1) penalizes imbalance in remaining capacity after placement. This favors machines where the job fits without leaving a lopsided residual, improving packing and reducing future rejections versus the pure u/v ratio score.",
+  "train": {
+    "score": 0.8696049393318099,
+    "accepted_rate": 0.869896229486222,
+    "mean_wait": 87.6783364780448,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 859,
+        "completed": 859,
+        "rejected": 328,
+        "accepted_rate": 0.7236731255265375,
+        "mean_wait": 52.190631682188595,
+        "p95_wait": 211.89628210000004,
+        "mean_cpu": 0.4818638193647003,
+        "mean_ram": 0.5551576232971268,
+        "valid": true,
+        "decisions": 859,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7234997347236066
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.8642639918846,
+        "p95_wait": 261.3681792,
+        "mean_cpu": 0.25545450696196614,
+        "mean_ram": 0.09435188455853284,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.9731964409046615
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 21.872763698924732,
+        "p95_wait": 153.78188849999998,
+        "mean_cpu": 0.1538276164250802,
+        "mean_ram": 0.06982545946323006,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.999927333010967
+      },
+      {
+        "jobs": 1093,
+        "accepted": 855,
+        "completed": 855,
+        "rejected": 238,
+        "accepted_rate": 0.7822506861848124,
+        "mean_wait": 136.78568653918128,
+        "p95_wait": 280.73726509999995,
+        "mean_cpu": 0.39992578445993854,
+        "mean_ram": 0.12118615038635351,
+        "valid": true,
+        "decisions": 855,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.7817962486880045
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 4.917130799999541
+}

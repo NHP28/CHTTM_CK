@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + abs(u - v) / (u + v + 1e-9) + (u + v) / (a + b + 1e-9) - minimum(u, v) * minimum(a, b) / (free_cpu + free_ram + 1e-9) + minimum(a, b) / (maximum(u, v) + minimum(a, b) + 1e-9))\", \"rationale\": \"Drops the redundant min/max residual-balance term (which duplicated the demand-balance signal) and instead rewards machines whose tighter residual headroom is large relative to the job's dominant normalized demand. This changes the ranking among feasible machines toward hosts that can absorb the job while preserving slack for future arrivals, favoring admission before deadlines over marginally lower wait.\"}",
+  "usage": {
+    "prompt_tokens": 3780,
+    "completion_tokens": 197,
+    "total_tokens": 3977,
+    "prompt_tokens_details": {
+      "cached_tokens": 1920
+    },
+    "prompt_cache_hit_tokens": 1920,
+    "prompt_cache_miss_tokens": 1860
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

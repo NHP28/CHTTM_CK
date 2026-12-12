@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + maximum(a, b) / (minimum(a, b) + 1))\", \"rationale\": \"Replaces pure ratio sum with a balance-aware score: maximum(u,v) penalizes over-allocating the scarcer resource dimension, minimum(u,v) rewards fit on both dimensions, and the residual max/min term favors machines whose leftover capacity is balanced, reducing fragmentation and improving admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 99,
+    "total_tokens": 1247,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

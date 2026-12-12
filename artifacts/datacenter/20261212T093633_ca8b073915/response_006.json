@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + abs(u - v) + u*v + 1/(a + b + 1) + (u + v)/(a + b + 1) + abs(a - b)/(a + b + 1))\", \"rationale\": \"Keeps the strong baseline balance terms (max, skew, product) and residual-size rewards, but adds a normalized post-placement residual skew abs(a-b)/(a+b+1). This prefers machines that stay balanced in leftover CPU and RAM after placing the job, which should reduce future fragmentation and admit more jobs before deadlines without increasing waiting much.\"}",
+  "usage": {
+    "prompt_tokens": 2361,
+    "completion_tokens": 132,
+    "total_tokens": 2493,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 1337
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

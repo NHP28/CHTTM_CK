@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + abs(u - v) + (a*b)/(a+b+1) + 0.5*(u*v)/(u+v+1))\", \"rationale\": \"Keeps the best program's dominant-demand, imbalance, and residual-product terms but halves the normalized utilization-product term. This changes the ranking rather than just shifting it: machines with moderate balanced utilization are penalized less relative to the dominant-demand and residual terms, so the scheduler favors machines that leave more balanced residual capacity while still avoiding high peak demand.\"}",
+  "usage": {
+    "prompt_tokens": 2492,
+    "completion_tokens": 115,
+    "total_tokens": 2607,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2364
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

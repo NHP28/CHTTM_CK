@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + abs(u - v) + (a*b)/(a+b+1) + (u*v)/(u+v+1) + minimum(u,v)/(maximum(u,v)+1))\", \"rationale\": \"Adds a smooth balanced-load term minimum(u,v)/(maximum(u,v)+1) to the best program. This changes ranking among feasible machines: it favors hosts where both normalized demands are comparable and moderate, reducing the chance that one resource saturates and blocks future jobs, while keeping the dominant-demand, imbalance, and residual-product penalties intact.\"}",
+  "usage": {
+    "prompt_tokens": 2486,
+    "completion_tokens": 122,
+    "total_tokens": 2608,
+    "prompt_tokens_details": {
+      "cached_tokens": 1536
+    },
+    "prompt_cache_hit_tokens": 1536,
+    "prompt_cache_miss_tokens": 950
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

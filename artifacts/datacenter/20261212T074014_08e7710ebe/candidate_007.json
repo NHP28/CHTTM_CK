@@ -1,0 +1,106 @@
+{
+  "id": 7,
+  "parent": 0,
+  "valid": true,
+  "origin": "api",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1913,
+    "completion_tokens": 136,
+    "total_tokens": 2049,
+    "prompt_tokens_details": {
+      "cached_tokens": 1664
+    },
+    "prompt_cache_hit_tokens": 1664,
+    "prompt_cache_miss_tokens": 249
+  },
+  "expression": "-(u + v + 2 * minimum(u, v) / (maximum(u, v) + 1) + 0.5 * abs(a - b) / (a + b + 1))",
+  "coefficients": null,
+  "rationale": "Keeps the baseline utilization cost but replaces the sharp u/v and v/u ratio terms with a smooth balance penalty 2*min/max that rewards machines where CPU and RAM fractions are both small and comparable. This reduces the tendency to over-prefer a machine with one tiny dimension, and the residual-difference term gently favors machines whose leftover CPU and RAM are similar, improving packing and admission before deadlines.",
+  "train": {
+    "score": 0.8706598713195953,
+    "accepted_rate": 0.8709493044651605,
+    "mean_wait": 87.11937681512981,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 864,
+        "completed": 864,
+        "rejected": 323,
+        "accepted_rate": 0.7278854254422915,
+        "mean_wait": 51.24287171759259,
+        "p95_wait": 210.8283700500001,
+        "mean_cpu": 0.48182020932204994,
+        "mean_ram": 0.5550202219289461,
+        "valid": true,
+        "decisions": 864,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.727715183343562
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.86239130387736,
+        "p95_wait": 261.3681792,
+        "mean_cpu": 0.2554545069619664,
+        "mean_ram": 0.09435188455853297,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.9731964471262163
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 20.86980675483871,
+        "p95_wait": 153.78167265000005,
+        "mean_cpu": 0.15382761642507975,
+        "mean_ram": 0.06982545946323003,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.9999306650938378
+      },
+      {
+        "jobs": 1093,
+        "accepted": 855,
+        "completed": 855,
+        "rejected": 238,
+        "accepted_rate": 0.7822506861848124,
+        "mean_wait": 136.50243748421053,
+        "p95_wait": 279.6773391,
+        "mean_cpu": 0.3999257844599385,
+        "mean_ram": 0.12118615038635358,
+        "valid": true,
+        "decisions": 855,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.7817971897147652
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 4.808005299999422
+}

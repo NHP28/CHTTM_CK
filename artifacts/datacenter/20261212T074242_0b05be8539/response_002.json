@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + (u * v) / (u + v + 1e-9) + abs(u - v) * 0.5)\", \"rationale\": \"Replaces the u/v + v/u imbalance term with the harmonic-mean-style product (u*v)/(u+v), which rewards placing jobs on machines where both resource ratios are jointly small rather than penalizing only the dominant ratio. Adding half the absolute ratio gap keeps a smooth balance preference so a machine with one near-full resource is avoided, improving admission before deadlines while keeping waits low.\"}",
+  "usage": {
+    "prompt_tokens": 1461,
+    "completion_tokens": 121,
+    "total_tokens": 1582,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 181
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

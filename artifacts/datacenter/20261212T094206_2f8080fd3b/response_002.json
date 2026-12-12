@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(minimum(u, v) + maximum(u, v)/2 + abs(a - b)/(a + b + 1))\", \"rationale\": \"Prioritizes machines whose more-scarce resource has the most relative headroom (minimum of normalized ratios), lightly penalizes the larger ratio, and breaks ties by residual balance via abs(a-b)/(a+b+1). This favors machines that can absorb the job without becoming bottlenecked on either CPU or RAM, improving admission before deadlines while keeping waits low.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 109,
+    "total_tokens": 1232,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

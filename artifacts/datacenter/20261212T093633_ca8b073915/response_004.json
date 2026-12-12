@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + abs(u - v) + u*v + (u + v)/(a + b + 1) + abs(a - b)/(a + b + 1))\", \"rationale\": \"Replaces the reciprocal residual term with a normalized residual-skew penalty abs(a-b)/(a+b+1), so machines whose leftover CPU and RAM remain balanced after placement are favored, while keeping max/abs balance and u*v packing terms to avoid overloading either resource and preserving headroom for future jobs.\"}",
+  "usage": {
+    "prompt_tokens": 1970,
+    "completion_tokens": 113,
+    "total_tokens": 2083,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 818
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

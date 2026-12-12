@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(free_cpu, free_ram) + 1e-9))\", \"rationale\": \"Keeps the bottleneck-load and residual-product terms but replaces the reciprocal residual penalty with a normalized smooth-min residual term minimum(a,b)/max(free_cpu,free_ram). This rewards machines with a larger worst-case slack relative to their capacity, ranking by headroom rather than by raw residual magnitude, which should admit more jobs before deadlines while keeping waits low.\"}",
+  "usage": {
+    "prompt_tokens": 2529,
+    "completion_tokens": 177,
+    "total_tokens": 2706,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2401
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

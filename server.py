@@ -40,7 +40,8 @@ class Handler(SimpleHTTPRequestHandler):
             path=engine.RESULTS/'latest.json'
             return self.reply({'training':engine.latest_training(),
                 'comparison':json.loads(path.read_text(encoding='utf-8')) if path.exists() else None,
-                'api':public_settings(),'public_dataset':engine.public_data.metadata()})
+                'api':public_settings(),'public_dataset':engine.public_data.metadata(),
+                'public_datasets':engine.public_data.catalog()})
         if self.path.startswith('/api/lab/artifact/'):
             run_id=self.path.rsplit('/',1)[-1]
             if not re.fullmatch(r'\d{8}T\d{6}_[a-f0-9]{10}',run_id):

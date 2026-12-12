@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (cpu + ram + 1e-9))\", \"rationale\": \"Replaces the blow-up-prone 1/min(a,b) residual term with a bounded normalized residual minimum: minimum(a,b)/(cpu+ram), which measures how much slack the tighter resource has relative to the job size. This keeps the balanced-ratio and residual-product preferences but penalizes machines whose tighter residual is small compared to the job, avoiding extreme scores that previously distorted ranking and hurt acceptance.\"}",
+  "usage": {
+    "prompt_tokens": 2840,
+    "completion_tokens": 176,
+    "total_tokens": 3016,
+    "prompt_tokens_details": {
+      "cached_tokens": 2688
+    },
+    "prompt_cache_hit_tokens": 2688,
+    "prompt_cache_miss_tokens": 152
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

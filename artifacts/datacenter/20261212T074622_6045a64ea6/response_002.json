@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + u/v + v/u) + 0.5*(minimum(a,b)/(abs(a-b)+1e-9))\", \"rationale\": \"Adds a term favoring machines where the residual CPU and RAM (a, b) are balanced relative to their imbalance, promoting placements that keep both resources jointly available for future jobs and thus reduce later rejections, while retaining the original ratio penalty.\"}",
+  "usage": {
+    "prompt_tokens": 1262,
+    "completion_tokens": 90,
+    "total_tokens": 1352,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 238
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

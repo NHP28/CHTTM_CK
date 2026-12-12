@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9) + (u + v) / (a + b + 1e-9))\", \"rationale\": \"Keeps the dominant-demand penalty and the min/max balance reward for normalized demand and residual headroom, but replaces the residual-product term with a demand-to-residual ratio (u+v)/(a+b). This favors machines whose total normalized demand is small relative to their combined absolute free headroom, improving packing on two-resource machines and reducing queue buildup, while the smooth min/max terms break ties toward balanced residuals.\"}",
+  "usage": {
+    "prompt_tokens": 1533,
+    "completion_tokens": 159,
+    "total_tokens": 1692,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 381
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

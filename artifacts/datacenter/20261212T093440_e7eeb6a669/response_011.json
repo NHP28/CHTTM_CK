@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + (u * v) / (u + v + 1e-9) + (a + b) / (maximum(a, b) + 1e-9))\", \"rationale\": \"Replaces the symmetric u+v+u/v+v/u with a balance-aware score: penalize the dominant normalized dimension (max), reward the smaller dimension less, add a harmonic residual term (u*v/(u+v)) to favor machines where both CPU and RAM remain proportionally free, and include a normalized residual-ratio (a+b)/(max(a,b)+eps) so that machines with balanced absolute headroom rank higher. This changes ranking, not just scale, and should reduce queue buildup by avoiding machines that are tight on one resource.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 174,
+    "total_tokens": 1297,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

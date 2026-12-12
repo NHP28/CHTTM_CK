@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(minimum(u, v) + maximum(u, v) / (minimum(u, v) + 1e-9) + (a + b) / (free_cpu + free_ram + 1e-9))\", \"rationale\": \"Rewards machines where both normalized demands are small and balanced (min term), penalizes imbalance via max/min ratio, and adds a residual-fraction term so machines with ample absolute slack are preferred, improving packing and admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1262,
+    "completion_tokens": 105,
+    "total_tokens": 1367,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 238
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

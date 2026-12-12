@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + 0.5 * (u/v + v/u) + 0.5 * (a/free_cpu + b/free_ram))\", \"rationale\": \"Replaces simple sum with a smooth max/min balance term: penalize machines where one resource is highly utilized (maximum) and reward those with balanced low utilization (minimum), while residual ratios a/free_cpu and b/free_ram add headroom pressure. This shifts ranking toward machines that keep both CPU and RAM free, reducing rejection under bursts.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 126,
+    "total_tokens": 1249,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

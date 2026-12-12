@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + u/v + v/u + 0.5 * abs(u - v) / (u + v + 1))\", \"rationale\": \"Keeps the strong current ratio-based balance term (u/v+v/u) that penalizes imbalanced normalized usage, but adds a mild smooth balance penalty on the normalized ratios so machines with similar u and v are preferred. This changes ranking among machines with comparable total load by favoring machines whose cpu and ram fractions are close, which should reduce fragmentation and admit more jobs before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1847,
+    "completion_tokens": 116,
+    "total_tokens": 1963,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 567
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

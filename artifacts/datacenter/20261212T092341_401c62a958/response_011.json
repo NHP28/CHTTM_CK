@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v) - maximum(u, v) - minimum(a / (free_cpu + 1e-9), b / (free_ram + 1e-9))\", \"rationale\": \"Prioritizes machines with balanced low normalized usage (u+v), penalizes the dominant dimension via max(u,v), and rewards packing onto machines whose residual fractions in both dimensions are small and even via min(a/free_cpu, b/free_ram). This favors machines that can absorb the job without leaving a large leftover skew, improving admission throughput while keeping waits low.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 125,
+    "total_tokens": 1273,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

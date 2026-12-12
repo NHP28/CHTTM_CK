@@ -1,0 +1,30 @@
+{
+  "dataset": "Alibaba Cluster Trace 2018",
+  "dataset_id": "alibaba2018",
+  "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2018Traces/",
+  "documentation": "https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/trace_2018.md",
+  "schema": "https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/schema.txt",
+  "retrieved_at_utc": "2026-12-12T08:37:33.731201+00:00",
+  "budget_bytes": 167772160,
+  "files": [
+    {
+      "object": "machine_meta.tar.gz",
+      "url": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2018Traces/machine_meta.tar.gz",
+      "bytes": 92432,
+      "sha256": "b5b1b786b22cd413a3674b8f2ebfb2f02fac991c95df537f363ef2797c8f6d55",
+      "etag": "\"B2742FD5C0B46307E930AFB2076889DA\"",
+      "last_modified": "Wed, 15 Feb 2023 04:11:21 GMT",
+      "local_path": "datasets/raw/alibaba2018/machine_meta.tar.gz"
+    },
+    {
+      "object": "batch_task.tar.gz",
+      "url": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2018Traces/batch_task.tar.gz",
+      "bytes": 130310549,
+      "sha256": "7c4b32361bd1ec2083647a8f52a6854a03bc125ca5c202652316c499fbf978c6",
+      "etag": "\"785BBE67CFF4743AF171C8A3FC166FD5-13\"",
+      "last_modified": "Wed, 15 Feb 2023 04:11:19 GMT",
+      "local_path": "datasets/raw/alibaba2018/batch_task.tar.gz"
+    }
+  ],
+  "downloaded_bytes": 130402981
+}

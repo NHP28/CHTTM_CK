@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + abs(u - v) * 0.5 + (u * v) / (u + v + 1e-9))\", \"rationale\": \"Prioritizes machines with balanced normalized load (harmonic-like uv/(u+v) term) while penalizing the dominant resource via max(u,v) and imbalance via abs(u-v). This favors placements that keep both CPU and RAM headroom, improving future feasibility and reducing queue rejections compared to pure sum/ratio scoring.\"}",
+  "usage": {
+    "prompt_tokens": 1727,
+    "completion_tokens": 116,
+    "total_tokens": 1843,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 447
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

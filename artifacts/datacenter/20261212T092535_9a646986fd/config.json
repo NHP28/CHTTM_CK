@@ -1,0 +1,26 @@
+{
+  "protocol": "priority_search_v3",
+  "configuration": {
+    "dataset": "google2011_extended",
+    "seed": 19,
+    "scenario": "google2011_extended",
+    "count": 1200,
+    "machines": 12,
+    "horizon": null,
+    "max_wait": 300,
+    "rounds": 16,
+    "provider": "api",
+    "mode": "evolution",
+    "initial_policy": "paper",
+    "train_windows": 12,
+    "validation_windows": 6,
+    "test_windows": 8,
+    "arrival_speedup": 1.0
+  },
+  "created_at_utc": "2026-12-12T09:25:35.041820+00:00",
+  "source_sha256": "66c85d76cf2c29a056991c9d1a174078b71c2e3f917d3435d2f5708d04c69551",
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.4"
+  }
+}

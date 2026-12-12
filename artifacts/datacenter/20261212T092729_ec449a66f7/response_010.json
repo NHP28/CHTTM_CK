@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) + u/v + v/u) + 0.5*(minimum(a, b)/(maximum(a, b) + 1))\", \"rationale\": \"Rewards machines that leave a balanced residual (large smooth min of remaining cpu/ram relative to the max) so the next job still fits on either dimension, while penalizing imbalance of current normalized demands via max/min and cross ratios. This changes ranking toward machines preserving two-resource feasibility, reducing future rejections and waits.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 115,
+    "total_tokens": 1263,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

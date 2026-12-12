@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + u*v + abs(a - b)/(a + b + 1))\", \"rationale\": \"Replaces the ratio-heavy score with a balance-aware one: u*v penalizes jobs that are heavy on both resources, while abs(a-b)/(a+b+1) prefers machines whose remaining CPU and RAM are balanced after placement, reducing fragmentation so more queued jobs fit before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 88,
+    "total_tokens": 1211,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + abs(u - v) + (a*b)/(a+b+1) + (u*v)/(u+v+1))\", \"rationale\": \"Replaces the residual min/max ratio with a normalized product of the two utilization ratios. This changes the ranking: machines with balanced moderate load on both CPU and RAM are favored over machines that are lopsided or heavily loaded on one resource, improving admission before deadlines while keeping the residual-product term for headroom.\"}",
+  "usage": {
+    "prompt_tokens": 2484,
+    "completion_tokens": 105,
+    "total_tokens": 2589,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2484
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9) + abs(u - v) / (maximum(u, v) + 1e-9) + 1 / (minimum(a, b) + 1e-9))\", \"rationale\": \"Restore the best-performing prior ranking: bottleneck normalized load plus residual-product and relative-imbalance terms, plus a reciprocal of the minimum residual so machines with the least slack on either resource are strongly deprioritized. This shifts machine choice toward hosts with balanced load and ample residual on both CPU and RAM, improving admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 3058,
+    "completion_tokens": 162,
+    "total_tokens": 3220,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 2034
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

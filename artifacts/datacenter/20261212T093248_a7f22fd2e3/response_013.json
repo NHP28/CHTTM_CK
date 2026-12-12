@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.6 * minimum(u, v) + 0.8 * abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9) + 0.4 * (u + v) / (maximum(u, v) + minimum(u, v) + 1e-9) + 0.3 * minimum(a, b) / (maximum(a, b) + 1e-9))\", \"rationale\": \"Rebalances the trade-off between the dominant-load penalty and the residual-product term by raising the minimum-load weight to 0.6 and the imbalance term to 0.8, while adding a residual-balance term minimum(a,b)/maximum(a,b). This favors machines that are not only lightly loaded in the dominant resource but also retain balanced absolute CPU and RAM headroom, which should admit more queued jobs before their deadlines during overloaded windows.\"}",
+  "usage": {
+    "prompt_tokens": 3427,
+    "completion_tokens": 239,
+    "total_tokens": 3666,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 1379
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

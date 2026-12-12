@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + abs(u - v) + u*v + (a + b)/(free_cpu + free_ram + 1))\", \"rationale\": \"Penalizes imbalanced load via max(u,v)+|u-v|, discourages packing both resources heavily with u*v, and rewards machines with larger absolute residual (a+b) normalized by total free capacity, so jobs prefer machines that keep more headroom and stay balanced, reducing future deadline misses.\"}",
+  "usage": {
+    "prompt_tokens": 1222,
+    "completion_tokens": 104,
+    "total_tokens": 1326,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 198
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

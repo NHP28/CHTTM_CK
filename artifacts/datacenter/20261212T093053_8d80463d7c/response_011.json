@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + u/v + v/u) + 0.5*(minimum(a,b)/(abs(a)+abs(b)+1e-9)) - 0.3*(abs(a-b)/(a+b+1e-9))\", \"rationale\": \"The current score penalizes high normalized utilization and imbalance. This variant keeps that base but explicitly rewards machines where the smaller absolute residual is large relative to total residual (smooth min/max balance) and penalizes residual asymmetry. A job is thus placed where both CPU and RAM have enough slack, avoiding machines that look free on one resource but nearly full on the other, which should reduce queue build-up and missed deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 145,
+    "total_tokens": 1293,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

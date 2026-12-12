@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.6 * minimum(u, v) + 0.4 * abs(u - v) + 0.5 * (a * b) / (free_cpu * free_ram + 1e-9))\", \"rationale\": \"Ranks feasible machines by a smooth min/max trade-off: penalize the larger normalized utilization (maximum) to keep headroom, lightly penalize the smaller one, add imbalance (abs(u-v)) so balanced machines win, and add a residual-product term (a*b)/(free_cpu*free_ram) that favors machines leaving both CPU and RAM slack after placement. This shifts ranking toward balanced, lower-residual hosts rather than just rescaling the current score.\"}",
+  "usage": {
+    "prompt_tokens": 2100,
+    "completion_tokens": 161,
+    "total_tokens": 2261,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2100
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,26 @@
+{
+  "id": 12,
+  "parent": 6,
+  "valid": false,
+  "origin": "api",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3592,
+    "completion_tokens": 213,
+    "total_tokens": 3805,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 1544
+  },
+  "expression": "-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9) + abs(u - v) / (u + v + 1e-9) + (u + v) / (a + b + 1e-9) - minimum(u, v) * minimum(a, b) / (free_cpu + free_ram + 1e-9) + minimum(u, v) * minimum(a, b) / (maximum(u, v) + 1e-9) / (maximum(a, b) + 1e-9))",
+  "coefficients": null,
+  "rationale": "Keeps the best-known terms but adds a balanced-fit reward: when both the job's smaller normalized demand and the machine's smaller residual are large, the product rewards machines that can absorb the tighter dimension of both job and host, improving future packing and admission.",
+  "error": "Priority expression is too complex",
+  "seconds": 2.5082764999988285
+}

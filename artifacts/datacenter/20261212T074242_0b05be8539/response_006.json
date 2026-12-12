@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + 0.3 * abs(u - v) + 0.4 * (u * v) / (u + v + 1e-9) - 0.15 * (a * b) / (free_cpu * free_ram + 1e-9))\", \"rationale\": \"Adds a residual-product term (a*b)/(free_cpu*free_ram) with a negative sign so machines leaving larger absolute spare capacity in both dimensions are preferred, while keeping the normalized load balance terms. This shifts ranking toward machines that free up both resources simultaneously, improving admission under tight deadlines without just rescaling the old score.\"}",
+  "usage": {
+    "prompt_tokens": 1990,
+    "completion_tokens": 157,
+    "total_tokens": 2147,
+    "prompt_tokens_details": {
+      "cached_tokens": 1792
+    },
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 198
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

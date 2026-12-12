@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + maximum(u, v)/minimum(u, v) + minimum(a, b)/maximum(a, b))\", \"rationale\": \"Penalizes imbalance in both normalized demand (u,v) and absolute residual headroom (a,b). Using min/max ratios instead of raw u/v and v/u keeps the score bounded and rewards machines whose leftover CPU and RAM are proportionally matched, which should reduce cases where one resource saturates while the other is idle, improving admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1419,
+    "completion_tokens": 109,
+    "total_tokens": 1528,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 139
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

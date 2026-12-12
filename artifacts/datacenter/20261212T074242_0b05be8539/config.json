@@ -1,0 +1,22 @@
+{
+  "protocol": "priority_search_v3",
+  "configuration": {
+    "dataset": "google2011",
+    "seed": 19,
+    "scenario": "google2011",
+    "count": 1200,
+    "machines": 12,
+    "horizon": null,
+    "max_wait": 300,
+    "rounds": 8,
+    "provider": "api",
+    "mode": "evolution",
+    "initial_policy": "paper"
+  },
+  "created_at_utc": "2026-12-12T07:42:42.385874+00:00",
+  "source_sha256": "9880b3b1531f1d3adf6c28b5ca506698919039e1c6fe3c4534eb2c8160fb7332",
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.4"
+  }
+}

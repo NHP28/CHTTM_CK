@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + abs(u - v) + 2*minimum(a, b)/(1 + a + b))\", \"rationale\": \"Rewards balanced normalized loads (u,v close) and prefers machines with larger residual headroom via the smooth min(a,b) term, while penalizing imbalance with abs(u-v). This changes ranking: a machine with one highly loaded dimension is demoted even if total utilization is similar, and machines with more balanced free capacity in both dimensions are preferred, improving admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 111,
+    "total_tokens": 1234,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

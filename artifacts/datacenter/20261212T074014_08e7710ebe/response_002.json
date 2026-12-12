@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * (1 + 0.5 * abs(u - v)) + 0.25 * abs(a - b) / (a + b + 1))\", \"rationale\": \"Rewards balanced utilization of both CPU and RAM by penalizing the dominant normalized ratio (max) and, to a lesser degree, the mismatched ratio (min scaled by ratio gap). Adds a term on the residual product difference normalized by total residual, so machines whose remaining CPU and RAM are more evenly matched after placement are preferred. This shifts ranking toward machines that avoid leaving one resource bottlenecked, improving future admission chances and reducing queueing.\"}",
+  "usage": {
+    "prompt_tokens": 1423,
+    "completion_tokens": 145,
+    "total_tokens": 1568,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1423
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

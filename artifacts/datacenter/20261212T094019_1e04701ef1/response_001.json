@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + maximum(a, b) / (maximum(free_cpu, free_ram) + 1e-9))\", \"rationale\": \"Rewards machines whose bottleneck resource ratio is small (balanced load), penalizes the larger normalized ratio, and adds a residual-pressure term based on the larger post-placement headroom relative to total free capacity. This shifts ranking toward machines that stay balanced after placement rather than merely minimizing summed ratios.\"}",
+  "usage": {
+    "prompt_tokens": 1222,
+    "completion_tokens": 120,
+    "total_tokens": 1342,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 198
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

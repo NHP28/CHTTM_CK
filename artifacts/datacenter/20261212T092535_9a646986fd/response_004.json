@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + abs(u - v) * 0.5 + minimum(u, v) * 0.25 + (a * b) / (free_cpu * free_ram + 1e-9))\", \"rationale\": \"Replaces the flat min/2 term with a softer min*0.25 and adds a normalized residual-product penalty (a*b)/(free_cpu*free_ram). This changes the ranking, not just the offset: machines whose leftover CPU and RAM stay proportionally balanced after placement are favored, so jobs land where both resources remain usable for future arrivals, improving sustained admission under tight 0.5/0.4995 capacities.\"}",
+  "usage": {
+    "prompt_tokens": 1940,
+    "completion_tokens": 149,
+    "total_tokens": 2089,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 660
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

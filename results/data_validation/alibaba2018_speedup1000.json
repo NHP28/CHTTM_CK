@@ -1,0 +1,137 @@
+{
+  "dataset": "alibaba2018",
+  "integrity_valid": true,
+  "test_performance_evaluated": false,
+  "processed_tasks": {
+    "train": 120000,
+    "validation": 40000,
+    "test": 40000
+  },
+  "available_windows": {
+    "train": 101,
+    "validation": 34,
+    "test": 34
+  },
+  "default_search_windows": {
+    "train": 12,
+    "validation": 6,
+    "test": 8
+  },
+  "default_search_tasks": {
+    "train": 14229,
+    "validation": 7138,
+    "test": 9530
+  },
+  "target_tasks_per_window": 1200,
+  "arrival_speedup": 1000,
+  "train_replay_window_sha256": "2101b6650cef1a62c924b88deb0201c4e5652d3188aaca4d3d0a9cca7d03ef81",
+  "train_only_replay_audits": {
+    "first_fit": {
+      "valid": true,
+      "metrics": {
+        "jobs": 1200,
+        "accepted": 1200,
+        "completed": 1200,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 0.0,
+        "p95_wait": 0.0,
+        "mean_cpu": 0.0016991106339534273,
+        "mean_ram": 0.0003886797542938058,
+        "valid": true,
+        "decisions": 1200,
+        "ticks": 49161.059001,
+        "event_steps": 1408,
+        "time_unit": "seconds",
+        "utility": 1.0
+      }
+    },
+    "best_fit": {
+      "valid": true,
+      "metrics": {
+        "jobs": 1200,
+        "accepted": 1200,
+        "completed": 1200,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 0.0,
+        "p95_wait": 0.0,
+        "mean_cpu": 0.0016991106339534273,
+        "mean_ram": 0.0003886797542938058,
+        "valid": true,
+        "decisions": 1200,
+        "ticks": 49161.059001,
+        "event_steps": 1408,
+        "time_unit": "seconds",
+        "utility": 1.0
+      }
+    },
+    "paper": {
+      "valid": true,
+      "metrics": {
+        "jobs": 1200,
+        "accepted": 1200,
+        "completed": 1200,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 0.0,
+        "p95_wait": 0.0,
+        "mean_cpu": 0.001699110633953209,
+        "mean_ram": 0.0003886797542938058,
+        "valid": true,
+        "decisions": 1200,
+        "ticks": 49161.059001,
+        "event_steps": 1408,
+        "time_unit": "seconds",
+        "utility": 1.0
+      }
+    },
+    "balanced": {
+      "valid": true,
+      "metrics": {
+        "jobs": 1200,
+        "accepted": 1200,
+        "completed": 1200,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 0.0,
+        "p95_wait": 0.0,
+        "mean_cpu": 0.001699110633953209,
+        "mean_ram": 0.0003886797542938058,
+        "valid": true,
+        "decisions": 1200,
+        "ticks": 49161.059001,
+        "event_steps": 1408,
+        "time_unit": "seconds",
+        "utility": 1.0
+      }
+    }
+  },
+  "arrival_semantics": "Recorded task start_time is used as a release-time proxy; original submission times are unavailable.",
+  "files": {
+    "train": {
+      "path": "datasets/processed/alibaba2018/train.json",
+      "tasks": 120000,
+      "jobs": 40171,
+      "sha256": "b604da24b4a2e6cb3123311dc24aaeb40c6740abdab2aebc08f24912f2633022",
+      "first_submit_us": 22796000000,
+      "last_submit_us": 162427000000
+    },
+    "validation": {
+      "path": "datasets/processed/alibaba2018/validation.json",
+      "tasks": 40000,
+      "jobs": 12202,
+      "sha256": "8c287b55b62ed4e0e4cffb876ac52368d0a7c463a3a6e53597526ff4259a0f16",
+      "first_submit_us": 495586000000,
+      "last_submit_us": 510429000000
+    },
+    "test": {
+      "path": "datasets/processed/alibaba2018/test.json",
+      "tasks": 40000,
+      "jobs": 10725,
+      "sha256": "f7a16cd98eb389e7d420493595caa2ee2cfb16de4da128d3db6a795fc2a47cab",
+      "first_submit_us": 594661000000,
+      "last_submit_us": 605192000000
+    }
+  }
+}

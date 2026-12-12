@@ -1,0 +1,301 @@
+{
+  "dataset": "Google Cluster Data 2011 version 2.1",
+  "dataset_id": "google2011_extended",
+  "source": "https://storage.googleapis.com/clusterdata-2011-2/",
+  "documentation": "https://github.com/google/cluster-data/blob/master/ClusterData2011_2.md",
+  "license": "CC-BY; attribution to Google, John Wilkes and Charles Reiss",
+  "retrieved_at_utc": "2026-12-12T08:39:41.017658+00:00",
+  "task_shards_requested": 30,
+  "budget_bytes": 201326592,
+  "files": [
+    {
+      "object": "schema.csv",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/schema.csv",
+      "bytes": 3963,
+      "sha256": "b3490ab5ad8806ef30eb5bdf432b662bc4e280abdec549bb3c3edb4b1ab6baeb",
+      "etag": "\"a63e0b1d584b6899d406bde9523d970a\"",
+      "last_modified": "Tue, 18 Nov 2014 09:39:04 GMT",
+      "local_path": "datasets/raw/google2011_extended/schema.csv"
+    },
+    {
+      "object": "machine_events/part-00000-of-00001.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/machine_events/part-00000-of-00001.csv.gz",
+      "bytes": 347211,
+      "sha256": "fc44b8d2b33a96a261382488789855be7a0ce338888c99930ff45cb592249664",
+      "etag": "\"f2db36613e6480e653eaa25b9e23eebf\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:38 GMT",
+      "local_path": "datasets/raw/google2011_extended/machine_events/part-00000-of-00001.csv.gz"
+    },
+    {
+      "object": "task_events/part-00000-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00000-of-00500.csv.gz",
+      "bytes": 4139742,
+      "sha256": "eae977d521bc6ed5d8deef56f1e06009d41844d4eb9a7e308e610d68e1b10f18",
+      "etag": "\"8bf959e4cb5ff232ab1ac8f4bc2857ad\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:49 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00000-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00001-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00001-of-00500.csv.gz",
+      "bytes": 924634,
+      "sha256": "c122f250cf1f9817dc722a5b7457eb5caf122619accfada078de66d40f311501",
+      "etag": "\"1f4ce6476cb11b08744a038b2bfe1d45\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:37 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00001-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00002-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00002-of-00500.csv.gz",
+      "bytes": 1821031,
+      "sha256": "3534b71a7c6a3952f192485c4726119ff8d904fc2d7b828b8d96987db4aab767",
+      "etag": "\"e4b950db238df98b2e16b759eca25c8a\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:40 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00002-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00003-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00003-of-00500.csv.gz",
+      "bytes": 1335641,
+      "sha256": "23b3df1b0e6c06d56c0cb28359635931bd0bbb7e584423537e23104580c56740",
+      "etag": "\"58e5ad259d59190f79d421a89ae4121f\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:22 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00003-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00004-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00004-of-00500.csv.gz",
+      "bytes": 1367039,
+      "sha256": "84f2198e7a083021294ce9c764ba4dcbed6baad30746f257b3580874f802e88e",
+      "etag": "\"5ab37a4eff0c88307a2d51d8d235f332\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:55 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00004-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00005-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00005-of-00500.csv.gz",
+      "bytes": 1849244,
+      "sha256": "44dc8e710448bc35a1cb51bbb0b34a8cdf58284606b6038d6e4a016aeee03cfa",
+      "etag": "\"eb7a5ad339de4fc6d5aa9ee127ba7142\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:13 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00005-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00006-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00006-of-00500.csv.gz",
+      "bytes": 1798429,
+      "sha256": "39de1a6b85a1f6709b254f94aa46b3c9c2e06c0c6400ec33ce58a66877932cb3",
+      "etag": "\"6a6db42be301ef56d41eab90d1f8c572\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:43 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00006-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00007-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00007-of-00500.csv.gz",
+      "bytes": 2229020,
+      "sha256": "cb64ab984d45ed03f79acca56acfa86f9e0c9a65d145c360187870e0431c8707",
+      "etag": "\"c9bd217c3849efbdf2b9f1dcd2db4444\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:04 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00007-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00008-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00008-of-00500.csv.gz",
+      "bytes": 1717774,
+      "sha256": "a053ab15fb99bd756659214c524e797095465be22193ab552ac6fefb67013733",
+      "etag": "\"f79256e351e7eb0fd59054302c3d1a52\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:23 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00008-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00009-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00009-of-00500.csv.gz",
+      "bytes": 3044219,
+      "sha256": "76641e0bb26bcc102e97b3831f3e2af848c3972eea9b7817d52fef7b5e2c0fa6",
+      "etag": "\"c853e0a3c0b860de24ad9bd672957973\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:31 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00009-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00010-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00010-of-00500.csv.gz",
+      "bytes": 2598263,
+      "sha256": "36349d2955c59aca87d15e720d0b65f86215125d8dfba43621ed8c5490b571c1",
+      "etag": "\"98ac36ca90d3b2737a9ce198532ecce1\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:38 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00010-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00011-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00011-of-00500.csv.gz",
+      "bytes": 1874673,
+      "sha256": "bc212ae79591d733255edc3dd729d66a2ae0294eb4d84e4ee0cc7fcef3f026eb",
+      "etag": "\"bd6b36d964629f3979f3479d72bfad07\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:39 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00011-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00012-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00012-of-00500.csv.gz",
+      "bytes": 2577639,
+      "sha256": "456adb8ebb712f0d9fc02e419e6deb4cf91202123707ba6c9c8c3af048dc8186",
+      "etag": "\"867c7d52756c47dae05222fc63a82d50\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:48 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00012-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00013-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00013-of-00500.csv.gz",
+      "bytes": 2223929,
+      "sha256": "927f9e9b1d8bd9fa1a7739169d8db6353454a7475a741adacb2462e8de93d02d",
+      "etag": "\"df113bde106ef781e47abaee202f7db5\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:05 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00013-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00014-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00014-of-00500.csv.gz",
+      "bytes": 4314323,
+      "sha256": "17db7d3d47f2eda4ad37b63bb7c30584f926948aa416eb2cdeca63bae7068f53",
+      "etag": "\"89aa90b98f4404dbb86711136c5fa51b\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:40 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00014-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00015-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00015-of-00500.csv.gz",
+      "bytes": 2442632,
+      "sha256": "9f8884e6e3d241bc09647ad40dc80c48adf5b0eeed906a69a3f96b82d1d0256d",
+      "etag": "\"3f9411fffb6f5c6476c462f0c9c6b4a2\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:30 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00015-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00016-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00016-of-00500.csv.gz",
+      "bytes": 3039438,
+      "sha256": "32a2ee8f898bbf0340482bd1e1cced52919a458357952a8113bcff24dff8d10c",
+      "etag": "\"d947aff46dd2f0ea6548c62151306837\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:45 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00016-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00017-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00017-of-00500.csv.gz",
+      "bytes": 3953236,
+      "sha256": "815668eefd1b5fb71427542f8f26d73f19e7f56aeeae8db0c0a90200dda81dcb",
+      "etag": "\"7437076f874b6e5d45383db107d50653\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:38 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00017-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00018-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00018-of-00500.csv.gz",
+      "bytes": 11262686,
+      "sha256": "07c3ddb466c2c3b17713a8b0a31d80dfb3e980d023b158539d2a760b07f8a8b8",
+      "etag": "\"333147d8e468a4a3e85c587d8e058196\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:05 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00018-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00019-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00019-of-00500.csv.gz",
+      "bytes": 23753158,
+      "sha256": "7159c55af43fdcc9c94f768e14e1fa1d2ce2b0f25643aa5a5bdf5c3f8f3badca",
+      "etag": "\"081c36d940566ef4294c6a50ae9aef22\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:51 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00019-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00020-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00020-of-00500.csv.gz",
+      "bytes": 26445082,
+      "sha256": "7ff8a164b48f6ff78cf18fa4c6f48feb8b21f0fc2798b0da5f060199a1f74a84",
+      "etag": "\"c624a6a38de65e1cedd563d69fa64a7a\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:47 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00020-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00021-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00021-of-00500.csv.gz",
+      "bytes": 27640970,
+      "sha256": "9dcc730e04b8223da88b1979deb7bcbe7b535db341cc0737dc0fab93716a2cd2",
+      "etag": "\"f2ab5ca4a6d088424e6f47dc5969c5b8\"",
+      "last_modified": "Mon, 17 Nov 2014 23:28:24 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00021-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00022-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00022-of-00500.csv.gz",
+      "bytes": 15241218,
+      "sha256": "5e767b90a65977e9e08e1213e8dfb3e9a1b517b13e900147e8a04aa5615a72c2",
+      "etag": "\"d54de6ff22d00c62ba0b1004fb7e55ea\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:27 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00022-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00023-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00023-of-00500.csv.gz",
+      "bytes": 4225406,
+      "sha256": "e82ddf6cfba6d72bd468825b728b666f59487494e7bef9953544e5af656a113e",
+      "etag": "\"340e4aaebc7970c64a16959b6bd5cb85\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:57 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00023-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00024-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00024-of-00500.csv.gz",
+      "bytes": 5009120,
+      "sha256": "2a5220e1296607e8e010e8c0fda7947c3532bbcd22ad3c1534f2e00734994d12",
+      "etag": "\"6acc3c72ad97359e38205212860ae455\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:14 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00024-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00025-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00025-of-00500.csv.gz",
+      "bytes": 4700597,
+      "sha256": "ccf5d22fe72d18aef0b2d394b325242161f6f7a488a8534361b68d61ad2d1a1b",
+      "etag": "\"49012883e750c2fff9d1d78dd716f20e\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:56 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00025-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00026-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00026-of-00500.csv.gz",
+      "bytes": 5480505,
+      "sha256": "4ee9c1ad8a79a3ef927c876758d675fabe89619215b2df4d48c2af385b7cb8bb",
+      "etag": "\"da64fc8f4d2e75a7e3efaa1184c77023\"",
+      "last_modified": "Mon, 17 Nov 2014 23:27:10 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00026-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00027-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00027-of-00500.csv.gz",
+      "bytes": 4000159,
+      "sha256": "9fa9e6a76154da299e249644cf79d5aa1db0c6250da3fc89badfcd1a1507d6fd",
+      "etag": "\"7667354f942128fb8332fc3a5cababd3\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:40 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00027-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00028-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00028-of-00500.csv.gz",
+      "bytes": 3135830,
+      "sha256": "14137d7a5914f980854825698fd64b70c93bad9351aec2e31fff65417dfaa12c",
+      "etag": "\"5f640824ec70d08a3ea5ae0bb165bd46\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:46 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00028-of-00500.csv.gz"
+    },
+    {
+      "object": "task_events/part-00029-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00029-of-00500.csv.gz",
+      "bytes": 3065586,
+      "sha256": "75935cadf10de95fa107323d3e085207ed1d2d5077954ee753136e35314504b7",
+      "etag": "\"a9f8f085168593a7abf98bbb71301910\"",
+      "last_modified": "Mon, 17 Nov 2014 23:26:55 GMT",
+      "local_path": "datasets/raw/google2011_extended/task_events/part-00029-of-00500.csv.gz"
+    }
+  ],
+  "downloaded_bytes": 177562397
+}

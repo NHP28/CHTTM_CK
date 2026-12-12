@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u,v) + minimum(u,v)/maximum(u,v) + abs(a-b)/(abs(a)+abs(b)+1e-9))\", \"rationale\": \"Replace pure ratio-sum with a smooth min/max balance: penalize the larger normalized demand (maximum(u,v)), add a mild imbalance term (min/max) to reward machines where both resources are comparably loaded, and penalize asymmetry in residual headroom abs(a-b)/(abs(a)+abs(b)). This changes the ranking to prefer machines with balanced residual slack rather than merely low sum of ratios, which should reduce rejections from one-resource exhaustion while keeping waits modest.\"}",
+  "usage": {
+    "prompt_tokens": 1262,
+    "completion_tokens": 137,
+    "total_tokens": 1399,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 238
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

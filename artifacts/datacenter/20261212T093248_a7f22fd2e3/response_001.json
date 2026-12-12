@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v))\", \"rationale\": \"Penalizes the dominant normalized resource (maximum of u,v) most heavily while still charging half for the lighter one, and adds abs(u-v) to break ties toward balanced machines. This smooth min/max trade-off should place jobs on machines that keep both CPU and RAM headroom, improving admission before deadlines compared with the symmetric u/v ratio form.\"}",
+  "usage": {
+    "prompt_tokens": 1222,
+    "completion_tokens": 105,
+    "total_tokens": 1327,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1094
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,723 @@
+{
+  "dataset": "alibaba2018",
+  "source_sha256": "3bc3fed837d2425b93d49c626cf59df6dee189f82d4cb852f3c4eceab346c4cc",
+  "split": "train",
+  "windows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "test_performance_evaluated": false,
+  "note": "Train-only load inspection. No LLM calls or model selection. Higher speedup compresses arrivals only.",
+  "configurations": [
+    {
+      "target_tasks": 1200,
+      "machines": 12,
+      "arrival_speedup": 1,
+      "max_wait": 300,
+      "policies": {
+        "best_fit": [
+          {
+            "trace_sha256": "6e498838611792309f7e166f5f1602e41ddabe2358bc6956eff4018932fd8684",
+            "metrics": {
+              "jobs": 1200,
+              "accepted": 1200,
+              "completed": 1200,
+              "rejected": 0,
+              "accepted_rate": 1.0,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.0007381851437331291,
+              "mean_ram": 0.00016886341275021286,
+              "valid": true,
+              "decisions": 1200,
+              "ticks": 113156.00000100001,
+              "event_steps": 819,
+              "time_unit": "seconds",
+              "utility": 1.0
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                0.8505208333333379,
+                0.25699999999999923
+              ],
+              "jobs_accounted": 1200
+            }
+          },
+          {
+            "trace_sha256": "48f64f72da6155520041f55c60c34d918be00f95d17316e6f53112c7c70f46d3",
+            "metrics": {
+              "jobs": 1200,
+              "accepted": 1200,
+              "completed": 1200,
+              "rejected": 0,
+              "accepted_rate": 1.0,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.016953551377171333,
+              "mean_ram": 0.00521402919128126,
+              "valid": true,
+              "decisions": 1200,
+              "ticks": 2158.000001,
+              "event_steps": 704,
+              "time_unit": "seconds",
+              "utility": 1.0
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                0.8171875000000024,
+                0.24189999999999917
+              ],
+              "jobs_accounted": 1200
+            }
+          },
+          {
+            "trace_sha256": "20a126c9bbe791cb7f1ccb9e74949ce3def45f53e9e9e387ea224452199e9725",
+            "metrics": {
+              "jobs": 1199,
+              "accepted": 1199,
+              "completed": 1199,
+              "rejected": 0,
+              "accepted_rate": 1.0,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.021855768163971147,
+              "mean_ram": 0.00740244198663185,
+              "valid": true,
+              "decisions": 1199,
+              "ticks": 2399.000001,
+              "event_steps": 788,
+              "time_unit": "seconds",
+              "utility": 1.0
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                0.9999999999999996,
+                0.4127999999999999
+              ],
+              "jobs_accounted": 1199
+            }
+          },
+          {
+            "trace_sha256": "89548c6cfbd2f5ef7755b5db05113de96a6b087db05bcce98af0cca884156bcc",
+            "metrics": {
+              "jobs": 1143,
+              "accepted": 1143,
+              "completed": 1143,
+              "rejected": 0,
+              "accepted_rate": 1.0,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.01920299527353882,
+              "mean_ram": 0.006279300605438598,
+              "valid": true,
+              "decisions": 1143,
+              "ticks": 2302.000001,
+              "event_steps": 708,
+              "time_unit": "seconds",
+              "utility": 1.0
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                0.9999999999999996,
+                0.4127999999999999
+              ],
+              "jobs_accounted": 1143
+            }
+          }
+        ],
+        "paper": [
+          {
+            "trace_sha256": "6e498838611792309f7e166f5f1602e41ddabe2358bc6956eff4018932fd8684",
+            "metrics": {
+              "jobs": 1200,
+              "accepted": 1200,
+              "completed": 1200,
+              "rejected": 0,
+              "accepted_rate": 1.0,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.0007381851437330943,
+              "mean_ram": 0.00016886341275021286,
+              "valid": true,
+              "decisions": 1200,
+              "ticks": 113156.00000100001,
+              "event_steps": 819,
+              "time_unit": "seconds",
+              "utility": 1.0
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                0.09062499999999998,
+                0.038900000000000025
+              ],
+              "jobs_accounted": 1200
+            }
+          },
+          {
+            "trace_sha256": "48f64f72da6155520041f55c60c34d918be00f95d17316e6f53112c7c70f46d3",
+            "metrics": {
+              "jobs": 1200,
+              "accepted": 1200,
+              "completed": 1200,
+              "rejected": 0,
+              "accepted_rate": 1.0,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.016953551377171198,
+              "mean_ram": 0.00521402919128126,
+              "valid": true,
+              "decisions": 1200,
+              "ticks": 2158.000001,
+              "event_steps": 704,
+              "time_unit": "seconds",
+              "utility": 1.0
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                0.08645833333333335,
+                0.03770000000000002
+              ],
+              "jobs_accounted": 1200
+            }
+          },
+          {
+            "trace_sha256": "20a126c9bbe791cb7f1ccb9e74949ce3def45f53e9e9e387ea224452199e9725",
+            "metrics": {
+              "jobs": 1199,
+              "accepted": 1199,
+              "completed": 1199,
+              "rejected": 0,
+              "accepted_rate": 1.0,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.02185576816397106,
+              "mean_ram": 0.00740244198663185,
+              "valid": true,
+              "decisions": 1199,
+              "ticks": 2399.000001,
+              "event_steps": 788,
+              "time_unit": "seconds",
+              "utility": 1.0
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                0.30312500000000003,
+                0.12239999999999998
+              ],
+              "jobs_accounted": 1199
+            }
+          },
+          {
+            "trace_sha256": "89548c6cfbd2f5ef7755b5db05113de96a6b087db05bcce98af0cca884156bcc",
+            "metrics": {
+              "jobs": 1143,
+              "accepted": 1143,
+              "completed": 1143,
+              "rejected": 0,
+              "accepted_rate": 1.0,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.019202995273538692,
+              "mean_ram": 0.006279300605438598,
+              "valid": true,
+              "decisions": 1143,
+              "ticks": 2302.000001,
+              "event_steps": 708,
+              "time_unit": "seconds",
+              "utility": 1.0
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                0.3114583333333333,
+                0.12530000000000002
+              ],
+              "jobs_accounted": 1143
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target_tasks": 2000,
+      "machines": 4,
+      "arrival_speedup": 1000,
+      "max_wait": 30,
+      "policies": {
+        "best_fit": [
+          {
+            "trace_sha256": "c565459ea6ffa17f975e30c805ad62942a50c2da3a45e5f956ba7ff4a505a5ce",
+            "metrics": {
+              "jobs": 1999,
+              "accepted": 1999,
+              "completed": 1999,
+              "rejected": 0,
+              "accepted_rate": 1.0,
+              "mean_wait": 0.03701100550275138,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.006405889870953414,
+              "mean_ram": 0.001571842080159181,
+              "valid": true,
+              "decisions": 1999,
+              "ticks": 48891.346001,
+              "event_steps": 2331,
+              "time_unit": "seconds",
+              "utility": 0.9999988060965966
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000067,
+                0.39370000000000116
+              ],
+              "jobs_accounted": 1999
+            }
+          },
+          {
+            "trace_sha256": "db92db66f610794a0537df89281efe87b5bcef6cb115699c657156733eaae952",
+            "metrics": {
+              "jobs": 2000,
+              "accepted": 1933,
+              "completed": 1933,
+              "rejected": 67,
+              "accepted_rate": 0.9665,
+              "mean_wait": 1.7569141231246765,
+              "p95_wait": 7.1945999999999986,
+              "mean_cpu": 0.15334910244096406,
+              "mean_ram": 0.04862753488683787,
+              "valid": true,
+              "decisions": 1933,
+              "ticks": 1468.143001,
+              "event_steps": 2238,
+              "time_unit": "seconds",
+              "utility": 0.966443325350867
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000062,
+                0.4133000000000002
+              ],
+              "jobs_accounted": 2000
+            }
+          },
+          {
+            "trace_sha256": "ea74a48165daf198d50767d309d99835b72801200aa842c9c369c0139501ac19",
+            "metrics": {
+              "jobs": 1962,
+              "accepted": 1247,
+              "completed": 1247,
+              "rejected": 715,
+              "accepted_rate": 0.6355759429153924,
+              "mean_wait": 3.6846455493183647,
+              "p95_wait": 18.642100000000003,
+              "mean_cpu": 0.10598501611807597,
+              "mean_ram": 0.03440548484566073,
+              "valid": true,
+              "decisions": 1247,
+              "ticks": 1454.000001,
+              "event_steps": 1724,
+              "time_unit": "seconds",
+              "utility": 0.6354570833815435
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000053,
+                0.4127999999999999
+              ],
+              "jobs_accounted": 1962
+            }
+          },
+          {
+            "trace_sha256": "39c5f052bd5f44d4922fc9a05a4a44a5abccff25030b3458472c4003ef71c165",
+            "metrics": {
+              "jobs": 1946,
+              "accepted": 729,
+              "completed": 729,
+              "rejected": 1217,
+              "accepted_rate": 0.37461459403905445,
+              "mean_wait": 0.8849108367626888,
+              "p95_wait": 5.244400000000012,
+              "mean_cpu": 0.10219091681442051,
+              "mean_ram": 0.036052765957445054,
+              "valid": true,
+              "decisions": 729,
+              "ticks": 1410.0,
+              "event_steps": 946,
+              "time_unit": "seconds",
+              "utility": 0.37458604852819116
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000038,
+                0.4159999999999999
+              ],
+              "jobs_accounted": 1946
+            }
+          }
+        ],
+        "paper": [
+          {
+            "trace_sha256": "c565459ea6ffa17f975e30c805ad62942a50c2da3a45e5f956ba7ff4a505a5ce",
+            "metrics": {
+              "jobs": 1999,
+              "accepted": 1999,
+              "completed": 1999,
+              "rejected": 0,
+              "accepted_rate": 1.0,
+              "mean_wait": 0.029241620810405208,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.006405889870952697,
+              "mean_ram": 0.001571842080159181,
+              "valid": true,
+              "decisions": 1999,
+              "ticks": 48891.346001,
+              "event_steps": 2328,
+              "time_unit": "seconds",
+              "utility": 0.9999990567219094
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000056,
+                0.3490000000000005
+              ],
+              "jobs_accounted": 1999
+            }
+          },
+          {
+            "trace_sha256": "db92db66f610794a0537df89281efe87b5bcef6cb115699c657156733eaae952",
+            "metrics": {
+              "jobs": 2000,
+              "accepted": 1931,
+              "completed": 1931,
+              "rejected": 69,
+              "accepted_rate": 0.9655,
+              "mean_wait": 1.5985893319523563,
+              "p95_wait": 6.548,
+              "mean_cpu": 0.1529801556378957,
+              "mean_ram": 0.04847523364653113,
+              "valid": true,
+              "decisions": 1931,
+              "ticks": 1468.143001,
+              "event_steps": 2248,
+              "time_unit": "seconds",
+              "utility": 0.9654484326021952
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000036,
+                0.38040000000000035
+              ],
+              "jobs_accounted": 2000
+            }
+          },
+          {
+            "trace_sha256": "ea74a48165daf198d50767d309d99835b72801200aa842c9c369c0139501ac19",
+            "metrics": {
+              "jobs": 1962,
+              "accepted": 1280,
+              "completed": 1280,
+              "rejected": 682,
+              "accepted_rate": 0.6523955147808359,
+              "mean_wait": 3.4058984374999994,
+              "p95_wait": 17.511699999999998,
+              "mean_cpu": 0.10878986839147965,
+              "mean_ram": 0.03559124825612443,
+              "valid": true,
+              "decisions": 1280,
+              "ticks": 1454.000001,
+              "event_steps": 1764,
+              "time_unit": "seconds",
+              "utility": 0.6522856470893037
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0,
+                0.3890000000000003
+              ],
+              "jobs_accounted": 1962
+            }
+          },
+          {
+            "trace_sha256": "39c5f052bd5f44d4922fc9a05a4a44a5abccff25030b3458472c4003ef71c165",
+            "metrics": {
+              "jobs": 1946,
+              "accepted": 728,
+              "completed": 728,
+              "rejected": 1218,
+              "accepted_rate": 0.37410071942446044,
+              "mean_wait": 0.682782967032967,
+              "p95_wait": 3.61995,
+              "mean_cpu": 0.10201361184988007,
+              "mean_ram": 0.036003971631203904,
+              "valid": true,
+              "decisions": 728,
+              "ticks": 1410.0,
+              "event_steps": 939,
+              "time_unit": "seconds",
+              "utility": 0.37407869416745937
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000033,
+                0.4045000000000008
+              ],
+              "jobs_accounted": 1946
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target_tasks": 2000,
+      "machines": 4,
+      "arrival_speedup": 10000,
+      "max_wait": 0,
+      "policies": {
+        "best_fit": [
+          {
+            "trace_sha256": "b6cf40647e1080e4b8b02b1397f6383166d859b5264715471eb065dacb3a882d",
+            "metrics": {
+              "jobs": 1999,
+              "accepted": 1882,
+              "completed": 1882,
+              "rejected": 117,
+              "accepted_rate": 0.9414707353676839,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.00615953862843233,
+              "mean_ram": 0.0014995163885144858,
+              "valid": true,
+              "decisions": 1882,
+              "ticks": 48803.434601,
+              "event_steps": 2222,
+              "time_unit": "seconds",
+              "utility": 0.9414707353676839
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000062,
+                0.38760000000000144
+              ],
+              "jobs_accounted": 1999
+            }
+          },
+          {
+            "trace_sha256": "091325e2f824357c64a0ca713f66bff0c96f5339f5de0100b7dfe6bf6f68772b",
+            "metrics": {
+              "jobs": 2000,
+              "accepted": 1260,
+              "completed": 1260,
+              "rejected": 740,
+              "accepted_rate": 0.63,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.09888716243625542,
+              "mean_ram": 0.030703598748258905,
+              "valid": true,
+              "decisions": 1260,
+              "ticks": 1438.0,
+              "event_steps": 1629,
+              "time_unit": "seconds",
+              "utility": 0.63
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.000000000000006,
+                0.39890000000000003
+              ],
+              "jobs_accounted": 2000
+            }
+          },
+          {
+            "trace_sha256": "f0062c6ed27d304cd8a0cccc3cbc0e2078c2e85722809ecb1cf7e4c0cb287e84",
+            "metrics": {
+              "jobs": 1962,
+              "accepted": 682,
+              "completed": 682,
+              "rejected": 1280,
+              "accepted_rate": 0.3476044852191641,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.05479091687149011,
+              "mean_ram": 0.01848999297752698,
+              "valid": true,
+              "decisions": 682,
+              "ticks": 1424.0,
+              "event_steps": 1030,
+              "time_unit": "seconds",
+              "utility": 0.3476044852191641
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000038,
+                0.4127999999999999
+              ],
+              "jobs_accounted": 1962
+            }
+          },
+          {
+            "trace_sha256": "e7419aeadf1bef39fa71f6e43a2c001f09e133c86921b224222875fcd85a528d",
+            "metrics": {
+              "jobs": 1946,
+              "accepted": 582,
+              "completed": 582,
+              "rejected": 1364,
+              "accepted_rate": 0.29907502569373073,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.0880134737318842,
+              "mean_ram": 0.031184148550723295,
+              "valid": true,
+              "decisions": 582,
+              "ticks": 1380.0,
+              "event_steps": 747,
+              "time_unit": "seconds",
+              "utility": 0.29907502569373073
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.000000000000003,
+                0.4159999999999999
+              ],
+              "jobs_accounted": 1946
+            }
+          }
+        ],
+        "paper": [
+          {
+            "trace_sha256": "b6cf40647e1080e4b8b02b1397f6383166d859b5264715471eb065dacb3a882d",
+            "metrics": {
+              "jobs": 1999,
+              "accepted": 1892,
+              "completed": 1892,
+              "rejected": 107,
+              "accepted_rate": 0.9464732366183092,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.006187790247461549,
+              "mean_ram": 0.0015104756581718914,
+              "valid": true,
+              "decisions": 1892,
+              "ticks": 48803.434601,
+              "event_steps": 2232,
+              "time_unit": "seconds",
+              "utility": 0.9464732366183092
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000056,
+                0.32780000000000015
+              ],
+              "jobs_accounted": 1999
+            }
+          },
+          {
+            "trace_sha256": "091325e2f824357c64a0ca713f66bff0c96f5339f5de0100b7dfe6bf6f68772b",
+            "metrics": {
+              "jobs": 2000,
+              "accepted": 1289,
+              "completed": 1289,
+              "rejected": 711,
+              "accepted_rate": 0.6445,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.10115150165160153,
+              "mean_ram": 0.031475347705143396,
+              "valid": true,
+              "decisions": 1289,
+              "ticks": 1438.0,
+              "event_steps": 1656,
+              "time_unit": "seconds",
+              "utility": 0.6445
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.000000000000003,
+                0.35199999999999976
+              ],
+              "jobs_accounted": 2000
+            }
+          },
+          {
+            "trace_sha256": "f0062c6ed27d304cd8a0cccc3cbc0e2078c2e85722809ecb1cf7e4c0cb287e84",
+            "metrics": {
+              "jobs": 1962,
+              "accepted": 714,
+              "completed": 714,
+              "rejected": 1248,
+              "accepted_rate": 0.363914373088685,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.056860351562502374,
+              "mean_ram": 0.019150719803369597,
+              "valid": true,
+              "decisions": 714,
+              "ticks": 1424.0,
+              "event_steps": 1062,
+              "time_unit": "seconds",
+              "utility": 0.363914373088685
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0,
+                0.3870999999999999
+              ],
+              "jobs_accounted": 1962
+            }
+          },
+          {
+            "trace_sha256": "e7419aeadf1bef39fa71f6e43a2c001f09e133c86921b224222875fcd85a528d",
+            "metrics": {
+              "jobs": 1946,
+              "accepted": 608,
+              "completed": 608,
+              "rejected": 1338,
+              "accepted_rate": 0.31243576567317577,
+              "mean_wait": 0.0,
+              "p95_wait": 0.0,
+              "mean_cpu": 0.09006085824275217,
+              "mean_ram": 0.03183608695652029,
+              "valid": true,
+              "decisions": 608,
+              "ticks": 1380.0,
+              "event_steps": 773,
+              "time_unit": "seconds",
+              "utility": 0.31243576567317577
+            },
+            "audit": {
+              "valid": true,
+              "peak_normalized_load": [
+                1.0000000000000033,
+                0.39640000000000075
+              ],
+              "jobs_accounted": 1946
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

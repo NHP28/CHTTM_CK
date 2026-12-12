@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v) - (a + b) / (free_cpu + free_ram + 1) + minimum(u, v) - maximum(u, v)\", \"rationale\": \"Replace pure ratio penalty with a balance-aware score: penalize aggregate utilization (u+v) while rewarding the smaller normalized dimension (min(u,v)) so jobs prefer machines that stay balanced across CPU and RAM; subtract max(u,v) to discourage over-fitting one resource, and use normalized residual (a+b)/(free_cpu+free_ram+1) to favor machines with more absolute slack relative to capacity. This reorders feasible machines by balance and residual slack rather than just reciprocal-ratio scale.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 146,
+    "total_tokens": 1269,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

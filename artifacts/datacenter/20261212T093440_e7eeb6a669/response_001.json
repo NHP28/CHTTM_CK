@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + u/v + v/u + 1/(a + 1) + 1/(b + 1))\", \"rationale\": \"Adds residual-pressure terms 1/(a+1) and 1/(b+1) so machines with small remaining CPU or RAM are penalized beyond the existing normalized ratios. This ranking favors feasible machines that leave more absolute headroom on both resources, reducing the chance of blocking future jobs and lowering queue waits while preserving the original balance incentive.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 109,
+    "total_tokens": 1232,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

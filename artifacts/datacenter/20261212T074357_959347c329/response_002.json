@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v) - maximum(u, v) + minimum(a, b) / (free_cpu + free_ram + 1e-9)\", \"rationale\": \"Rewards balanced normalized usage (u+v) while penalizing the worse dimension via maximum(u,v), and adds a residual-balance term preferring machines whose tightest remaining resource (minimum(a,b)) is large relative to total free capacity. This changes ranking toward machines with headroom in both dimensions, reducing rejections from resource fragmentation.\"}",
+  "usage": {
+    "prompt_tokens": 1262,
+    "completion_tokens": 109,
+    "total_tokens": 1371,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 238
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

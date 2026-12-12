@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9) + 0.5 * (u * v) / (u + v + 1e-9))\", \"rationale\": \"Adds a harmonic-mean load term (u*v)/(u+v) that is small only when both normalized loads are small, strongly discouraging machines that are simultaneously moderately loaded on CPU and RAM. This complements the existing dominant/light-load and residual-product terms, shifting ranking toward genuinely idle machines and reducing queue buildup.\"}",
+  "usage": {
+    "prompt_tokens": 1981,
+    "completion_tokens": 151,
+    "total_tokens": 2132,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1981
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

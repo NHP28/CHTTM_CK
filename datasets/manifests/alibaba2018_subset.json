@@ -1,0 +1,82 @@
+{
+  "dataset": "Alibaba Cluster Trace 2018, independent single-instance subset",
+  "dataset_id": "alibaba2018",
+  "synthetic": false,
+  "files": {
+    "train": {
+      "path": "datasets/processed/alibaba2018/train.json",
+      "tasks": 120000,
+      "jobs": 40171,
+      "sha256": "b604da24b4a2e6cb3123311dc24aaeb40c6740abdab2aebc08f24912f2633022",
+      "first_submit_us": 22796000000,
+      "last_submit_us": 162427000000
+    },
+    "validation": {
+      "path": "datasets/processed/alibaba2018/validation.json",
+      "tasks": 40000,
+      "jobs": 12202,
+      "sha256": "8c287b55b62ed4e0e4cffb876ac52368d0a7c463a3a6e53597526ff4259a0f16",
+      "first_submit_us": 495586000000,
+      "last_submit_us": 510429000000
+    },
+    "test": {
+      "path": "datasets/processed/alibaba2018/test.json",
+      "tasks": 40000,
+      "jobs": 10725,
+      "sha256": "f7a16cd98eb389e7d420493595caa2ee2cfb16de4da128d3db6a795fc2a47cab",
+      "first_submit_us": 594661000000,
+      "last_submit_us": 605192000000
+    }
+  },
+  "source": "https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/trace_2018.md",
+  "schema_url": "https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/schema.txt",
+  "download_manifest": "datasets/manifests/alibaba2018_download.json",
+  "attribution": "Alibaba Open Cluster Trace Program. See upstream README for research-use terms.",
+  "raw_audit": {
+    "task_rows": 14295731,
+    "jobs_excluded_dag_or_unsupported_task_name": 3370756,
+    "jobs_excluded_unfinished_or_failed_status": 74650,
+    "jobs_excluded_multiple_instances": 293467,
+    "jobs_excluded_invalid_time_or_requests": 123,
+    "excluded_jobs": 3738996,
+    "eligible_jobs": 462018,
+    "eligible_tasks": 1369667
+  },
+  "chronological_boundaries_us": [
+    495586000000,
+    594661000000
+  ],
+  "excluded_tasks_in_jobs_crossing_split_boundaries": 587,
+  "machine_capacity": [
+    1.0,
+    1.0
+  ],
+  "hardware": {
+    "reference_cpu_cores": 96.0,
+    "modal_cpu_cores": 96.0,
+    "modal_memory_percent": 100.0,
+    "machine_capacity": [
+      1.0,
+      1.0
+    ],
+    "machine_count": 4033,
+    "profile_frequency": 4033
+  },
+  "arrival_semantics": "Recorded task start_time is used as a release-time proxy; original submission times are unavailable.",
+  "normalization": "CPU request = plan_cpu / (100 * maximum observed hardware CPU cores); memory request = plan_mem / 100. Hardware defines the units; no test min-max fit.",
+  "rules": [
+    "Keep whole observed jobs containing only task_ names, exactly one instance per task, Terminated status and valid positive duration/requests.",
+    "Exclude an entire job if any observed row has a DAG name, multiple instances, failed status, invalid values or a duplicate task identity.",
+    "Do not expand instances or substitute measured CPU/memory usage for requested resources.",
+    "Replay duration=end_time-start_time; observed start_time is the common release-time proxy for all policies.",
+    "Split chronologically 60/20/20; exclude jobs crossing boundaries; retain whole jobs within task budgets."
+  ],
+  "limitations": [
+    "Original queue arrival times and waiting times are unavailable, so this is trace-derived counterfactual replay, not exact production queue reproduction.",
+    "Only independent single-instance jobs survive; this subset does not represent all Alibaba batch jobs or DAG scheduling.",
+    "Task requests and task lifetime stand for a single task instance; no per-instance trace was downloaded.",
+    "Homogeneous virtual machines, empty initial clusters and fixed runtime/queue deadlines are experimental assumptions.",
+    "Reported wait is simulation wait after the release proxy, not observed historical waiting.",
+    "CPU/RAM requests are normalized from documented hardware units; resource interference, online containers, failures and priorities are not modeled."
+  ]
+}

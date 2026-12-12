@@ -92,8 +92,34 @@ class ProviderTransportTests(unittest.TestCase):
         os.environ['ALPHA_LLM_BASE_URL']='http://example.org/v1'
         with self.assertRaises(ValueError):providers.settings()
 
+    def test_deepseek_requests_json_with_thinking_disabled(self):
+        cfg={'base':'https://api.deepseek.com','model':'deepseek-flash','key':'private-test-key','configured':True}
+        payload={'model':'deepseek-flash','choices':[{'message':{'content':'{"expression":"-(a+b)","rationale":"test"}'},'finish_reason':'stop'}]}
+        with patch.object(providers,'settings',return_value=cfg),patch.object(providers.urllib.request,'urlopen') as transport:
+            transport.return_value.__enter__.return_value.read.return_value=json.dumps(payload).encode()
+            result=providers.propose([{'role':'user','content':'Return JSON.'}])
+        request=transport.call_args.args[0]
+        sent=json.loads(request.data)
+        self.assertEqual(request.full_url,'https://api.deepseek.com/chat/completions')
+        self.assertEqual(sent['response_format'],{'type':'json_object'})
+        self.assertEqual(sent['thinking'],{'type':'disabled'})
+        self.assertEqual(result['generation_parameters']['max_tokens'],1600)
+
+    def test_empty_or_truncated_completion_is_rejected(self):
+        for choices in [[],[{'message':{'content':'   '}}],[{'message':{'content':'{"expression":'},'finish_reason':'length'}]]:
+            with self.subTest(choices=choices),patch.object(providers.urllib.request,'urlopen') as transport:
+                transport.return_value.__enter__.return_value.read.return_value=json.dumps({'choices':choices}).encode()
+                with self.assertRaises(ValueError):providers.propose([{'role':'user','content':'test'}])
+
 
 class EnvLoadingTests(unittest.TestCase):
+    def test_deepseek_never_uses_gemini_fallback_key(self):
+        with patch.dict(os.environ,{'ALPHA_LLM_BASE_URL':'https://api.deepseek.com','ALPHA_LLM_MODEL':'deepseek-flash',
+                                   'GEMINI_API_KEY':'old-gemini-key'},clear=True),patch.object(providers,'load_env'):
+            self.assertFalse(providers.settings()['configured'])
+            os.environ['DEEPSEEK_API_KEY']='deepseek-test-key'
+            self.assertEqual(providers.settings()['key'],'deepseek-test-key')
+
     def test_private_settings_override_defaults_but_not_external_environment(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)

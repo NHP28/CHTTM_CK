@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + 0.5 * minimum(u, v) + abs(u - v) + 0.5 * (a * b) / ((a + b) * (a + b) + 1e-9))\", \"rationale\": \"Keeps the current dominant-resource penalty but adds a residual-balance term that rewards machines where both remaining CPU a and RAM b are large relative to their sum, i.e. where the post-placement residual is more balanced and less likely to strand one resource. This changes the ranking among feasible machines toward those with healthier joint residual capacity, which should reduce future queueing and improve admitted fraction.\"}",
+  "usage": {
+    "prompt_tokens": 1678,
+    "completion_tokens": 143,
+    "total_tokens": 1821,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1678
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

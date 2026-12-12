@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v + u/v + v/u + 1/(a + 1) + 1/(b + 1))\", \"rationale\": \"Adds residual-aware terms 1/(a+1) and 1/(b+1) so machines with more absolute free CPU and RAM are preferred, while keeping the original balance ratios. This changes ranking by penalizing machines whose residual capacity is small in either dimension, reducing future fragmentation and improving admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 1123,
+    "completion_tokens": 103,
+    "total_tokens": 1226,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 227
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -64,6 +64,48 @@ class SimulatorTests(unittest.TestCase):
 
 
 class EvolutionTests(unittest.TestCase):
+    def test_paper_warm_start_is_explicit_and_feedback_excludes_test(self):
+        prompts=[]
+        def fake(messages):
+            prompts.append(json.loads(messages[-1]['content']))
+            expression='mean_wait + a' if len(prompts)==1 else PAPER_EXPRESSION
+            return {'text':json.dumps({'expression':expression,'rationale':'fixture'})}
+        with tempfile.TemporaryDirectory() as tmp,patch.object(engine,'STORE',Path(tmp)):
+            result=engine.train({'provider':'api','initial_policy':'paper','count':60,'machines':4,'horizon':30,'rounds':2},api_proposer=fake)
+            protocol=json.loads((Path(tmp)/result['run_id']/'protocol.json').read_text())
+        self.assertEqual(result['initial_expression'],PAPER_EXPRESSION)
+        self.assertEqual(result['paper_role'],'initial_and_evaluation')
+        self.assertEqual(protocol['initial_policy'],'paper')
+        self.assertEqual(prompts[0]['current_program'],PAPER_EXPRESSION)
+        self.assertEqual(prompts[1]['recent_feedback'][0]['error'],'Unknown priority variable')
+        for prompt in prompts:
+            self.assertNotIn('test',prompt)
+            self.assertNotIn('validation',prompt)
+
+    def test_duplicate_proposals_reuse_evaluation_without_extra_requests(self):
+        calls=[]
+        def fake(messages):
+            calls.append(messages)
+            return {'text':'{"expression":"-(a + b)","rationale":"duplicate"}'}
+        with tempfile.TemporaryDirectory() as tmp,patch.object(engine,'STORE',Path(tmp)),patch.object(engine,'evaluate',wraps=engine.evaluate) as evaluate:
+            result=engine.train({'provider':'api','count':60,'machines':4,'horizon':30,'rounds':2},api_proposer=fake)
+        self.assertEqual(len(calls),2)
+        self.assertEqual(result['duplicate_candidates'],2)
+        self.assertEqual(result['unique_candidates'],1)
+        self.assertEqual(evaluate.call_count,2)  # Initial train plus final validation.
+        self.assertEqual(result['selected']['id'],0)
+
+    def test_paper_no_evolution_keeps_initial_parent_without_feedback(self):
+        prompts=[]
+        def fake(messages):
+            prompts.append(json.loads(messages[-1]['content']))
+            return {'text':json.dumps({'expression':PAPER_EXPRESSION,'rationale':'fixture'})}
+        with tempfile.TemporaryDirectory() as tmp,patch.object(engine,'STORE',Path(tmp)):
+            engine.train({'provider':'api','initial_policy':'paper','mode':'no_evolution','count':60,'machines':4,'horizon':30,'rounds':2},api_proposer=fake)
+        self.assertEqual(prompts[0],prompts[1])
+        self.assertNotIn('recent_feedback',prompts[0])
+        self.assertEqual(prompts[0]['current_program'],PAPER_EXPRESSION)
+
     def test_api_programs_logged_without_test_leakage(self):
         prompts=[]
         def fake(messages):
@@ -78,6 +120,7 @@ class EvolutionTests(unittest.TestCase):
             self.assertEqual(result['evidence_kind'],'injected_test_provider')
             self.assertEqual(result['api_calls'],2)
             self.assertEqual(result['api_responses'],2)
+            self.assertEqual(result['usage']['total_tokens'],24)
             self.assertNotIn(PAPER_EXPRESSION,json.dumps(prompts))
             self.assertEqual(json.loads(prompts[0][-1]['content'])['current_program'],BEST_FIT_EXPRESSION)
             selection=json.loads((Path(tmp)/result['run_id']/'selection.json').read_text())

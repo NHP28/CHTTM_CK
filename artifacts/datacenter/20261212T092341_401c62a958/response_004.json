@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(u + v) - 2*minimum(a/free_cpu, b/free_ram) + maximum(u, v)\", \"rationale\": \"Rewards machines whose post-placement residual fractions in both dimensions are balanced and large, using smooth min/max trade-offs instead of the symmetric ratio penalty. This favors placements that keep both CPU and RAM headroom, reducing future infeasibility while still preferring low normalized load, which should raise accepted rate with modest waiting.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 102,
+    "total_tokens": 1250,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

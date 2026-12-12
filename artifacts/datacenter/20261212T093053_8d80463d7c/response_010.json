@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + u/v + v/u)\", \"rationale\": \"The current score penalizes both normalized ratios equally, which can over-penalize a machine with one tight resource but ample other capacity. By weighting the maximum normalized ratio more heavily and scaling down the minimum ratio, the scheduler favors machines where the bottleneck resource is relatively free while still considering the secondary resource. The u/v and v/u terms remain to discourage extreme imbalance. This ranking change should admit more jobs before deadlines by better matching jobs to machines with complementary capacity, reducing queue buildup and mean wait.\"}",
+  "usage": {
+    "prompt_tokens": 1148,
+    "completion_tokens": 133,
+    "total_tokens": 1281,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 252
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

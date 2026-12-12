@@ -39,31 +39,45 @@ class Priority:
                     raise ValueError('Only abs(x), minimum(x,y), maximum(x,y) are allowed')
             if isinstance(node, ast.Constant) and (type(node.value) not in (int,float) or not np.isfinite(node.value) or abs(node.value)>1e6):
                 raise ValueError('Invalid numeric constant')
+        self._fn = self._compile(self.tree)
 
-    def _walk(self, node, env):
-        if isinstance(node, ast.Expression): return self._walk(node.body, env)
-        if isinstance(node, ast.Constant): return float(node.value)
+    def _compile(self, node):
+        if isinstance(node, ast.Expression): return self._compile(node.body)
+        if isinstance(node, ast.Constant):
+            val = float(node.value)
+            return lambda env: val
         if isinstance(node, ast.Name):
-            if node.id not in env: raise ValueError('Function name cannot be used as a variable')
-            return env[node.id]
+            name = node.id
+            if name in {'abs','minimum','maximum'}:
+                raise ValueError('Function name cannot be used as a variable')
+            return lambda env: env[name]
         if isinstance(node, ast.UnaryOp):
-            value=self._walk(node.operand,env)
-            return -value if isinstance(node.op,ast.USub) else value
+            operand = self._compile(node.operand)
+            return (lambda env: -operand(env)) if isinstance(node.op, ast.USub) else operand
         if isinstance(node, ast.Call):
-            values=[self._walk(v,env) for v in node.args]
-            return {'abs':np.abs,'minimum':np.minimum,'maximum':np.maximum}[node.func.id](*values)
-        left,right=self._walk(node.left,env),self._walk(node.right,env)
-        if isinstance(node.op,ast.Add): return left+right
-        if isinstance(node.op,ast.Sub): return left-right
-        if isinstance(node.op,ast.Mult): return left*right
-        denominator=np.where(np.abs(right)<1e-9,np.where(np.asarray(right)<0,-1e-9,1e-9),right)
-        return left/denominator
+            fn = {'abs':np.abs,'minimum':np.minimum,'maximum':np.maximum}[node.func.id]
+            args = [self._compile(v) for v in node.args]
+            if len(args) == 1:
+                a0 = args[0]
+                return lambda env: fn(a0(env))
+            a0, a1 = args
+            return lambda env: fn(a0(env), a1(env))
+        left, right = self._compile(node.left), self._compile(node.right)
+        if isinstance(node.op, ast.Add): return lambda env: left(env) + right(env)
+        if isinstance(node.op, ast.Sub): return lambda env: left(env) - right(env)
+        if isinstance(node.op, ast.Mult): return lambda env: left(env) * right(env)
+        def _div(env):
+            r = right(env)
+            denom = np.where(np.abs(r)<1e-9, np.where(np.asarray(r)<0, -1e-9, 1e-9), r)
+            return left(env) / denom
+        return _div
 
     def scores(self, cpu, ram, free):
+        fc = free[:,0]; fr = free[:,1]
         with np.errstate(all='ignore'):
-            values=self._walk(self.tree, {'u':cpu/free[:,0],'v':ram/free[:,1],
-                'a':free[:,0]-cpu,'b':free[:,1]-ram,'cpu':cpu,'ram':ram,
-                'free_cpu':free[:,0],'free_ram':free[:,1]})
+            values=self._fn({'u':cpu/fc,'v':ram/fr,
+                'a':fc-cpu,'b':fr-ram,'cpu':cpu,'ram':ram,
+                'free_cpu':fc,'free_ram':fr})
             values=np.broadcast_to(np.asarray(values,dtype=float),(len(free),)).copy()
         if not np.all(np.isfinite(values)):
             raise ValueError('Priority produced non-finite scores')
@@ -113,7 +127,7 @@ def validate_trace(trace):
 
 
 def simulate(trace, expression=None, machines=16, max_wait=12, record=False):
-    if trace.get('source')=='google2011':
+    if trace.get('source') in {'google2011','google2011_extended','alibaba2018'}:
         from .event_simulator import simulate_events
         return simulate_events(trace,expression,machines,max_wait,record)
     validate_trace(trace)
@@ -189,7 +203,7 @@ def simulate(trace, expression=None, machines=16, max_wait=12, record=False):
 
 def audit_schedule(trace, result):
     """Independent reconstruction from the assignments, not the simulator's counters."""
-    if trace.get('source')=='google2011':
+    if trace.get('source') in {'google2011','google2011_extended','alibaba2018'}:
         from .event_simulator import audit_events
         return audit_events(trace,result)
     count=result['machines']; horizon=result['metrics']['ticks']

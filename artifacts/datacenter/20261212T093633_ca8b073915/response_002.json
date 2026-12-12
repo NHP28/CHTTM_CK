@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + abs(u - v) + u*v + 1/(a + b + 1) + (u + v)/(a + b + 1))\", \"rationale\": \"Adds residual-aware terms 1/(a+b+1) and (u+v)/(a+b+1) so machines with larger absolute free capacity after placement are preferred, while retaining balance and packing penalties; this changes ranking among feasible machines by favoring placements that leave more slack for future jobs, aiming to reduce deadline misses and mean wait.\"}",
+  "usage": {
+    "prompt_tokens": 1470,
+    "completion_tokens": 118,
+    "total_tokens": 1588,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1470
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

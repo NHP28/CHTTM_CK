@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + (a * b) / (free_cpu * free_ram + 1e-9))\", \"rationale\": \"Replaces the residual-pressure term with a normalized product of remaining capacities after placement. This directly rewards machines that keep both residual dimensions large (balanced residual headroom), rather than just penalizing the larger absolute residual. The bottleneck ratio and balance terms stay, so ranking changes toward machines that preserve future feasibility for both resources.\"}",
+  "usage": {
+    "prompt_tokens": 1539,
+    "completion_tokens": 122,
+    "total_tokens": 1661,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1411
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

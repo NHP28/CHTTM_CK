@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) / (maximum(u, v) + 1e-9) + minimum(a, b) / (maximum(a, b) + 1e-9) + abs(u - v) / (u + v + 1e-9) + (u + v) / (a + b + 1e-9) - minimum(u, v) * minimum(a, b) / (free_cpu + free_ram + 1e-9) + minimum(u, v) * minimum(a, b) / (maximum(u, v) * maximum(a, b) + 1e-9))\", \"rationale\": \"Keeps the strongest current demand penalty, balance rewards, and residual-product term, but adds a bounded reward for machines where both the job's normalized demands and the machine's residual headroom are jointly large (product of smaller components over product of larger components). This favors balanced machines that can absorb the job without creating a tight bottleneck, which should reduce queueing and improve admission before deadlines.\"}",
+  "usage": {
+    "prompt_tokens": 3696,
+    "completion_tokens": 230,
+    "total_tokens": 3926,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 2544
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

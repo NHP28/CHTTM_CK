@@ -1,0 +1,30 @@
+{
+  "text": "{\"expression\": \"-(maximum(u, v) + minimum(u, v) * 0.5 + abs(u - v) + 0.5 * (a * b) / (cpu * ram + 1e-9) - 0.4 * (minimum(a, b) / (maximum(a, b) + 1e-9)) + 0.35 * (minimum(a, b) / (free_cpu * free_ram + 1e-9)))\", \"rationale\": \"Keeps the proven balance-plus-residual-product core but replaces the residual-min ratio with a residual-min normalized by the product of total free CPU and RAM. This changes machine ranking by favoring machines whose smaller remaining resource is large relative to total free capacity, which better preserves room for future two-resource jobs and reduces queue buildup.\"}",
+  "usage": {
+    "prompt_tokens": 3130,
+    "completion_tokens": 176,
+    "total_tokens": 3306,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 1850
+  },
+  "model": "deepseek-flash",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "finish_reason": "stop"
+}

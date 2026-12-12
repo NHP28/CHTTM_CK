@@ -1,0 +1,106 @@
+{
+  "id": 8,
+  "parent": 2,
+  "valid": true,
+  "origin": "api",
+  "transport": {
+    "http_attempts": 1,
+    "retry_delays_seconds": []
+  },
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2100,
+    "completion_tokens": 161,
+    "total_tokens": 2261,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2100
+  },
+  "expression": "-(maximum(u, v) + 0.6 * minimum(u, v) + 0.4 * abs(u - v) + 0.5 * (a * b) / (free_cpu * free_ram + 1e-9))",
+  "coefficients": null,
+  "rationale": "Ranks feasible machines by a smooth min/max trade-off: penalize the larger normalized utilization (maximum) to keep headroom, lightly penalize the smaller one, add imbalance (abs(u-v)) so balanced machines win, and add a residual-product term (a*b)/(free_cpu*free_ram) that favors machines leaving both CPU and RAM slack after placement. This shifts ranking toward balanced, lower-residual hosts rather than just rescaling the current score.",
+  "train": {
+    "score": 0.8697811828555596,
+    "accepted_rate": 0.8700706179319566,
+    "mean_wait": 87.11995799548245,
+    "per_trace": [
+      {
+        "jobs": 1187,
+        "accepted": 862,
+        "completed": 862,
+        "rejected": 325,
+        "accepted_rate": 0.7262005054759899,
+        "mean_wait": 51.8317147436195,
+        "p95_wait": 211.89683564999993,
+        "mean_cpu": 0.4817765657052895,
+        "mean_ram": 0.5549924053487021,
+        "valid": true,
+        "decisions": 862,
+        "ticks": 24212.915105,
+        "event_steps": 2373,
+        "time_unit": "seconds",
+        "utility": 0.7260283070881374
+      },
+      {
+        "jobs": 1139,
+        "accepted": 1109,
+        "completed": 1109,
+        "rejected": 30,
+        "accepted_rate": 0.9736611062335382,
+        "mean_wait": 139.92366266816953,
+        "p95_wait": 261.3681792,
+        "mean_cpu": 0.2554545069619664,
+        "mean_ram": 0.09435188455853293,
+        "valid": true,
+        "decisions": 1109,
+        "ticks": 5492.055327,
+        "event_steps": 2277,
+        "time_unit": "seconds",
+        "utility": 0.9731962435668665
+      },
+      {
+        "jobs": 930,
+        "accepted": 930,
+        "completed": 930,
+        "rejected": 0,
+        "accepted_rate": 1.0,
+        "mean_wait": 20.97512682688172,
+        "p95_wait": 153.78167065000005,
+        "mean_cpu": 0.15382761642507983,
+        "mean_ram": 0.06982545946322996,
+        "valid": true,
+        "decisions": 930,
+        "ticks": 12037.251821999998,
+        "event_steps": 1858,
+        "time_unit": "seconds",
+        "utility": 0.9999303151932661
+      },
+      {
+        "jobs": 1093,
+        "accepted": 853,
+        "completed": 853,
+        "rejected": 240,
+        "accepted_rate": 0.7804208600182982,
+        "mean_wait": 135.7493277432591,
+        "p95_wait": 280.32735660000003,
+        "mean_cpu": 0.3997161410970297,
+        "mean_ram": 0.1210923650201941,
+        "valid": true,
+        "decisions": 853,
+        "ticks": 14720.171323,
+        "event_steps": 2185,
+        "time_unit": "seconds",
+        "utility": 0.7799698655739685
+      }
+    ],
+    "trace_hashes": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ]
+  },
+  "seconds": 4.512297600000238
+}

@@ -1,0 +1,78 @@
+{
+  "protocol": "priority_search_v3",
+  "configuration": {
+    "dataset": "google2011",
+    "seed": 42,
+    "scenario": "google2011",
+    "count": 1200,
+    "machines": 12,
+    "horizon": null,
+    "max_wait": 300,
+    "rounds": 8,
+    "provider": "api",
+    "mode": "evolution",
+    "initial_policy": "paper"
+  },
+  "search_seeds": [
+    7,
+    19,
+    42
+  ],
+  "modes": [
+    "evolution",
+    "no_evolution"
+  ],
+  "source_sha256": "9880b3b1531f1d3adf6c28b5ca506698919039e1c6fe3c4534eb2c8160fb7332",
+  "provider_endpoint": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "generation_parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1600,
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "maximum_candidate_api_calls": 48,
+  "transport_policy": {
+    "max_http_attempts": 3,
+    "retry_statuses": [
+      429,
+      503
+    ],
+    "backoff_seconds": 20,
+    "max_retry_delay_seconds": 60
+  },
+  "maximum_http_attempts": 144,
+  "initial_policy": "paper",
+  "initial_expression": "-(u + v + u/v + v/u)",
+  "paper_role": "initial_and_evaluation",
+  "dataset_hashes": {
+    "train": [
+      "c07d3034817b89b5f84314ae21c592b63b50ed27a365ca21ab574b57b3f5305c",
+      "a85a82a6e8b4e24a18065d1905f281d4ab338a17babee2e42a80e2f5981b9808",
+      "007cf129c895d49f97a7d862f968188fcd038fabcf2ec6e34d3348fb1e118bb0",
+      "458b4442bc14a56cc932a91eb22091abee1e9a3ee6b92d3b7d6302dca85b5262"
+    ],
+    "validation": [
+      "6fd4df15694d4c8a6652911924856063041e1e09c94e87b462bad8851ed37108",
+      "efb0beb331c7996dfec3b403aa63af6603900df54439d5a180837f080eb3488f"
+    ],
+    "test": [
+      "c547d0b6ee38a9e2b2fb842d3f608a7ef2f9ea27ecd3ff5c64edbf7da6fd4b69",
+      "87d8674941e1e0411389788022c291f3d4a01a41adc80a1cb2a44cbb33fc0ea3",
+      "b2e605a9b9010df11788b641e6f532338add859ccfdfa24c707e8f1a807cc01d",
+      "4e1451d98f2237dab950b57b6b7e5397eb385f57a5502b1d9e589bae1cf2cfe0",
+      "3a0667acc60eff236786bd2002c5cab5061863c32990a71ea500bec349b7791e"
+    ]
+  },
+  "evaluation_status": "exploratory_public_trace_replication",
+  "limitations": [
+    "Fixed public test subset has already been inspected in development.",
+    "Search seeds do not resample the public dataset.",
+    "Admission rate is not the paper fleet resource recovery metric."
+  ]
+}
