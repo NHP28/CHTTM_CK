@@ -1,0 +1,8 @@
+{
+  "id": 22,
+  "parent": 0,
+  "valid": false,
+  "score": 0.0,
+  "error": "with time_budget=1s: runtime error:     g[2*n + i] = -1.0 |     ~^^^^^^^^^ | IndexError: index 78 is out of bounds for axis 0 with size 78",
+  "construction": null
+}

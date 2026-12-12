@@ -1,0 +1,25 @@
+{
+  "configuration": {
+    "mode": "full",
+    "seed": 1,
+    "n": 26,
+    "iterations": 60,
+    "time_budget": 10.0,
+    "islands": 3,
+    "migration_interval": 10,
+    "strong_probability": 0.0,
+    "temperature": 0.8
+  },
+  "llm": {
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "fast_model": "gemini-3.5-flash-lite",
+    "strong_model": null,
+    "strong_probability": 0.0,
+    "temperature": 0.8,
+    "max_tokens": 16000,
+    "min_interval_seconds": 5.0
+  },
+  "source_sha256": "b7bc89e1239b65d1cef32ac9ec091687228b3996810abd3fdcffc3c65da55b0c",
+  "problem": "B.12 circle packing in the unit square, maximise the sum of radii",
+  "created_at_utc": "2026-12-11T16:28:42.081236+00:00"
+}

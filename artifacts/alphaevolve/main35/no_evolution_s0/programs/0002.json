@@ -1,0 +1,8 @@
+{
+  "id": 2,
+  "parent": 0,
+  "valid": false,
+  "score": 0.0,
+  "error": "with time_budget=1s: runtime error:     if np.any(c - r < -1e-8) or np.any(c + r > 1 + 1e-8): |               ~~^~~ | ValueError: operands could not be broadcast together with shapes (26,2) (26,)",
+  "construction": null
+}

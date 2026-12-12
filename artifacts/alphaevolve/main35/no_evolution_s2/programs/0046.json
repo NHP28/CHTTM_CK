@@ -1,0 +1,8 @@
+{
+  "id": 46,
+  "parent": 0,
+  "valid": false,
+  "score": 0.0,
+  "error": "with time_budget=1s: runtime error:     grid_centers = np.array( |                    ^^^^^^^^^ | IndexError: too many indices for array: array is 0-dimensional, but 1 were indexed",
+  "construction": null
+}

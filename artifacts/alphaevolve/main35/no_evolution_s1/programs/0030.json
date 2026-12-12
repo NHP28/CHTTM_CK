@@ -1,0 +1,8 @@
+{
+  "id": 30,
+  "parent": 0,
+  "valid": false,
+  "score": 0.0,
+  "error": "with time_budget=1s: radius 23 is not positive (-1.856e-01)",
+  "construction": null
+}

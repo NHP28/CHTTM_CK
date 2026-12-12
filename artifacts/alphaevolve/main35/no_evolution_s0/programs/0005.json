@@ -1,0 +1,8 @@
+{
+  "id": 5,
+  "parent": 0,
+  "valid": false,
+  "score": 0.0,
+  "error": "with time_budget=1s: circles 9 and 19 overlap by 3.822e-02",
+  "construction": null
+}

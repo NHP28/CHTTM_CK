@@ -1,0 +1,282 @@
+"""Initial program: n equal circles on a square grid (sum of radii 26/12 = 2.1667 for n = 26)."""
+
+
+# EVOLVE-BLOCK-START
+import time
+import numpy as np
+from scipy.optimize import minimize
+
+def construct_packing(n, time_budget):
+    start_time = time.perf_counter()
+    
+    candidates = []
+    
+    def get_structured_layout(seed_val, corner_r=0.13, edge_r=0.085, int_r=0.09):
+        np.random.seed(seed_val)
+        centers = []
+        radii = []
+        
+        # 4 corners with larger radii
+        corner_coords = [[0.12, 0.12], [0.88, 0.12], [0.12, 0.88], [0.88, 0.88]]
+        for pt in corner_coords:
+            centers.append(pt)
+            radii.append(corner_r)
+            
+        # Edges
+        for x in [0.32, 0.5, 0.68]:
+            centers.append([x, 0.075])
+            radii.append(edge_r)
+            centers.append([x, 0.925])
+            radii.append(edge_r)
+        for y in [0.32, 0.5, 0.68]:
+            centers.append([0.075, y])
+            radii.append(edge_r)
+            centers.append([0.925, y])
+            radii.append(edge_r)
+            
+        # Interior
+        grid_pts = [
+            [0.3, 0.3], [0.5, 0.3], [0.7, 0.3],
+            [0.3, 0.5], [0.5, 0.5], [0.7, 0.5],
+            [0.3, 0.7], [0.5, 0.7], [0.7, 0.7]
+        ]
+        for pt in grid_pts:
+            if len(centers) < n:
+                centers.append(pt)
+                radii.append(int_r)
+                
+        while len(centers) < n:
+            centers.append([np.random.uniform(0.2, 0.8), np.random.uniform(0.2, 0.8)])
+            radii.append(0.06)
+            
+        centers = np.array(centers[:n], dtype=float)
+        radii = np.array(radii[:n], dtype=float)
+        
+        centers += np.random.normal(0, 0.005, size=centers.shape)
+        centers = np.clip(centers, radii[:, None], 1.0 - radii[:, None])
+        return centers, radii
+
+    # Hexagonal-like layouts
+    for rows in [4, 5, 6]:
+        cols = int(np.ceil(n / rows))
+        c_list = []
+        r_list = []
+        for i in range(rows):
+            for j in range(cols):
+                if len(c_list) >= n:
+                    break
+                x = (j + 0.5 * (i % 2) + 0.5) / (cols + 0.5)
+                y = (i + 0.5) / (rows + 0.5)
+                c_list.append([x, y])
+                r_list.append(0.46 / max(rows, cols))
+        if len(c_list) == n:
+            c_arr = np.array(c_list)
+            r_arr = np.array(r_list)
+            c_arr = np.clip(c_arr, r_arr[:, None], 1.0 - r_arr[:, None])
+            candidates.append((c_arr, r_arr))
+
+    # Generate candidates with different seeds / strategies / parameters
+    for s in [42, 123, 999, 2024, 777, 314, 555, 888, 1337]:
+        c, r = get_structured_layout(s, corner_r=0.135, edge_r=0.088, int_r=0.092)
+        candidates.append((c, r))
+        c2, r2 = get_structured_layout(s + 10, corner_r=0.14, edge_r=0.082, int_r=0.085)
+        candidates.append((c2, r2))
+
+    # Randomized grid layout
+    np.random.seed(1337)
+    k = int(np.ceil(np.sqrt(n)))
+    r_val = 0.46 / k
+    c_grid = np.array([[(2 * i + 1) * 0.5 / k, (2 * j + 1) * 0.5 / k] for i in range(k) for j in range(k)][:n])
+    c_grid += np.random.uniform(-0.01, 0.01, size=c_grid.shape)
+    r_grid = np.full(n, r_val)
+    candidates.append((c_grid, r_grid))
+
+    best_packing = None
+    best_score = -1.0
+
+    pair_i, pair_j = np.triu_indices(n, k=1)
+    num_pairs = len(pair_i)
+
+    # Pre-allocate gradient arrays for efficiency
+    obj_jac = np.zeros(3 * n)
+    obj_jac[2*n:] = -1.0
+
+    box_jac = np.zeros((4 * n, 3 * n))
+    for i in range(n):
+        box_jac[4*i, 2*i] = 1.0
+        box_jac[4*i, 2*n + i] = -1.0
+        box_jac[4*i+1, 2*i] = -1.0
+        box_jac[4*i+1, 2*n + i] = -1.0
+        box_jac[4*i+2, 2*i+1] = 1.0
+        box_jac[4*i+2, 2*n + i] = -1.0
+        box_jac[4*i+3, 2*i+1] = -1.0
+        box_jac[4*i+3, 2*n + i] = -1.0
+
+    def objective(v):
+        r = v[2*n:]
+        # Slightly penalize tiny radii to help encourage diversity / avoid collapse
+        return -np.sum(r) - 0.001 * np.sum(np.log(r + 1e-3))
+
+    def objective_jac(v):
+        r = v[2*n:]
+        jac = np.zeros(3 * n)
+        jac[2*n:] = -1.0 - 0.001 / (r + 1e-3)
+        return jac
+
+    def constraint_box(v):
+        c = v[:2*n].reshape((n, 2))
+        r = v[2*n:]
+        res = np.empty(4 * n)
+        res[0::4] = c[:, 0] - r
+        res[1::4] = 1.0 - r - c[:, 0]
+        res[2::4] = c[:, 1] - r
+        res[3::4] = 1.0 - r - c[:, 1]
+        return res
+
+    def constraint_box_jac(v):
+        return box_jac
+
+    def constraint_overlap(v):
+        c = v[:2*n].reshape((n, 2))
+        r = v[2*n:]
+        diff = c[pair_i] - c[pair_j]
+        dist = np.sqrt(np.sum(diff * diff, axis=1) + 1e-16)
+        return dist - (r[pair_i] + r[pair_j])
+
+    def constraint_overlap_jac(v):
+        c = v[:2*n].reshape((n, 2))
+        r = v[2*n:]
+        diff = c[pair_i] - c[pair_j]
+        dist = np.sqrt(np.sum(diff * diff, axis=1) + 1e-16)
+        
+        jac = np.zeros((num_pairs, 3 * n))
+        inv_dist = 1.0 / dist
+        dx = diff[:, 0] * inv_dist
+        dy = diff[:, 1] * inv_dist
+
+        for p_idx in range(num_pairs):
+            i = pair_i[p_idx]
+            j = pair_j[p_idx]
+            
+            jac[p_idx, 2*i] = dx[p_idx]
+            jac[p_idx, 2*i+1] = dy[p_idx]
+            jac[p_idx, 2*j] = -dx[p_idx]
+            jac[p_idx, 2*j+1] = -dy[p_idx]
+            jac[p_idx, 2*n + i] = -1.0
+            jac[p_idx, 2*n + j] = -1.0
+            
+        return jac
+
+    cons = [
+        {'type': 'ineq', 'fun': constraint_box, 'jac': constraint_box_jac},
+        {'type': 'ineq', 'fun': constraint_overlap, 'jac': constraint_overlap_jac}
+    ]
+
+    bounds = [(0.0, 1.0)] * (2 * n) + [(0.005, 0.45)] * n
+
+    for centers_init, radii_init in candidates:
+        if time.perf_counter() - start_time > time_budget * 0.70:
+            break
+
+        x0 = np.concatenate([centers_init.flatten(), radii_init.flatten()])
+
+        try:
+            res = minimize(
+                objective, x0, jac=objective_jac, method='SLSQP', bounds=bounds, constraints=cons,
+                options={'maxiter': 700, 'ftol': 1e-11, 'disp': False}
+            )
+            if res.success or res.fun < 0:
+                v_opt = res.x
+                c_opt = v_opt[:2*n].reshape((n, 2))
+                r_opt = v_opt[2*n:]
+                
+                r_opt = np.maximum(r_opt, 0.001)
+                for _ in range(30):
+                    box_ok = np.all(c_opt[:, 0] - r_opt >= 0) and \
+                             np.all(c_opt[:, 0] + r_opt <= 1) and \
+                             np.all(c_opt[:, 1] - r_opt >= 0) and \
+                             np.all(c_opt[:, 1] + r_opt <= 1)
+                    diff = c_opt[pair_i] - c_opt[pair_j]
+                    dist = np.sqrt(np.sum(diff * diff, axis=1))
+                    overlap_ok = np.all(dist >= r_opt[pair_i] + r_opt[pair_j] - 1e-12)
+
+                    if box_ok and overlap_ok:
+                        break
+                    r_opt *= 0.9995
+
+                score = np.sum(r_opt)
+                if score > best_score:
+                    best_score = score
+                    best_packing = (c_opt.copy(), r_opt.copy())
+        except Exception:
+            continue
+
+    # Use remaining time budget to perturb the best packing and re-optimize
+    loop_seed = 0
+    while best_packing is not None and time.perf_counter() - start_time < time_budget * 0.92:
+        loop_seed += 1
+        np.random.seed(loop_seed)
+        c_pert = best_packing[0] + np.random.normal(0, 0.003, size=best_packing[0].shape)
+        r_pert = best_packing[1] * np.random.uniform(0.99, 1.01, size=best_packing[1].shape)
+        c_pert = np.clip(c_pert, r_pert[:, None], 1.0 - r_pert[:, None])
+        x0 = np.concatenate([c_pert.flatten(), r_pert.flatten()])
+
+        try:
+            res = minimize(
+                objective, x0, jac=objective_jac, method='SLSQP', bounds=bounds, constraints=cons,
+                options={'maxiter': 500, 'ftol': 1e-11, 'disp': False}
+            )
+            if res.success or res.fun < 0:
+                v_opt = res.x
+                c_opt = v_opt[:2*n].reshape((n, 2))
+                r_opt = v_opt[2*n:]
+                
+                r_opt = np.maximum(r_opt, 0.001)
+                for _ in range(30):
+                    box_ok = np.all(c_opt[:, 0] - r_opt >= 0) and \
+                             np.all(c_opt[:, 0] + r_opt <= 1) and \
+                             np.all(c_opt[:, 1] - r_opt >= 0) and \
+                             np.all(c_opt[:, 1] + r_opt <= 1)
+                    diff = c_opt[pair_i] - c_opt[pair_j]
+                    dist = np.sqrt(np.sum(diff * diff, axis=1))
+                    overlap_ok = np.all(dist >= r_opt[pair_i] + r_opt[pair_j] - 1e-12)
+
+                    if box_ok and overlap_ok:
+                        break
+                    r_opt *= 0.9995
+
+                score = np.sum(r_opt)
+                if score > best_score:
+                    best_score = score
+                    best_packing = (c_opt.copy(), r_opt.copy())
+        except Exception:
+            continue
+
+    if best_packing is not None:
+        centers, radii = best_packing
+    else:
+        k = int(np.ceil(np.sqrt(n)))
+        r = 0.45 / k
+        centers = np.array([[(2 * i + 1) * 0.5 / k, (2 * j + 1) * 0.5 / k] for i in range(k) for j in range(k)][:n])
+        radii = np.full(n, r)
+
+    for _ in range(50):
+        valid = True
+        for i in range(n):
+            if centers[i, 0] - radii[i] < 0 or centers[i, 0] + radii[i] > 1 or \
+               centers[i, 1] - radii[i] < 0 or centers[i, 1] + radii[i] > 1:
+                valid = False
+        for i in range(n):
+            for j in range(i + 1, n):
+                if np.linalg.norm(centers[i] - centers[j]) < radii[i] + radii[j] - 1e-11:
+                    valid = False
+        if valid:
+            break
+        radii *= 0.9995
+
+    return centers, radii
+# EVOLVE-BLOCK-END
+
+
+def run_packing(n=26, time_budget=10.0):
+    return construct_packing(n, time_budget)

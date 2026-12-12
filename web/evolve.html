@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>AlphaEvolve · Xếp hình tròn</title>
+<link rel="stylesheet" href="evolve.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">α <span>ALPHAEVOLVE <b>LAB</b> · XẾP HÌNH TRÒN</span></div>
+  <div class="local"><i></i> CHẠY TRÊN MÁY NÀY</div>
+</header>
+<main>
+  <section class="intro">
+    <div>
+      <div class="eyebrow">ALPHAEVOLVE · PHỤ LỤC B.12 · THỰC NGHIỆM CỦA NHÓM</div>
+      <h1>26 hình tròn, một hình vuông.<br><span>LLM sửa chương trình để tổng bán kính lớn dần.</span></h1>
+      <p>Mỗi điểm trên biểu đồ là một lần LLM sửa chương trình. Chương trình mới được chạy thật, cách xếp nó trả về được kiểm chứng độc lập, và điểm là tổng bán kính.</p>
+    </div>
+    <div class="formula" aria-label="Bài toán">
+      <span class="small-label">BÀI TOÁN</span>
+      <p>cực đại hóa <b>S = r₁ + r₂ + … + r₂₆</b></p>
+      <p>rᵢ ≤ xᵢ ≤ 1 − rᵢ, &nbsp; rᵢ ≤ yᵢ ≤ 1 − rᵢ</p>
+      <p>‖cᵢ − cⱼ‖ ≥ rᵢ + rⱼ &nbsp; với mọi i ≠ j</p>
+    </div>
+  </section>
+
+  <section class="controls">
+    <label>Lượt chạy đã lưu
+      <select id="run"></select>
+    </label>
+    <div class="tiles" id="tiles"></div>
+  </section>
+  <p id="status" class="status" role="status" aria-live="polite">Đang đọc các lượt chạy…</p>
+
+  <section class="stage">
+    <article class="panel">
+      <div class="panel-head">
+        <div><span class="small-label">CÁCH XẾP</span><h2 id="packing-title">—</h2></div>
+        <label class="inline"><input type="checkbox" id="show-best" checked> Hiện cách xếp tốt nhất đến lúc này</label>
+      </div>
+      <svg id="packing" viewBox="-0.01 -0.01 1.02 1.02" role="img" aria-label="Cách xếp các hình tròn trong hình vuông đơn vị"></svg>
+      <p class="caption" id="packing-caption"></p>
+      <div class="actions under">
+        <button id="verify" class="secondary">Kiểm chứng cách xếp này</button>
+        <button id="rerun" class="secondary">Chạy lại chương trình này (10 s)</button>
+      </div>
+      <p id="action-result" class="result" role="status" aria-live="polite"></p>
+    </article>
+    <article class="panel">
+      <div class="panel-head">
+        <div><span class="small-label">QUÁ TRÌNH TIẾN HÓA</span><h2>Tổng bán kính theo số mẫu LLM</h2></div>
+        <label class="inline"><input type="checkbox" id="zoom" checked> Phóng to vùng trên 2,55</label>
+      </div>
+      <div class="legend">
+        <span><i class="key line"></i> Tốt nhất đến lúc này</span>
+        <span><i class="key dot"></i> Mẫu hợp lệ</span>
+        <span><i class="key cross">×</i> Mẫu lỗi</span>
+        <span><i class="key below">▾</i> Hợp lệ, dưới thang đo</span>
+        <span><i class="key chosen"></i> Mẫu đang xem</span>
+      </div>
+      <div class="chart-wrap"><svg id="chart" role="img" aria-label="Biểu đồ tổng bán kính theo số mẫu LLM"></svg><div id="tooltip" class="tooltip" hidden></div></div>
+      <div class="playback">
+        <button id="play" class="secondary">Phát</button>
+        <input id="timeline" type="range" min="0" max="1" value="0" aria-label="Mẫu LLM đang xem">
+        <span id="tick">mẫu 0</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel detail">
+    <div class="panel-head">
+      <div><span class="small-label">MẪU ĐANG XEM</span><h2 id="detail-title">—</h2></div>
+    </div>
+    <p id="detail-meta" class="meta"></p>
+    <div class="columns">
+      <div><span class="small-label">Ý TƯỞNG LLM NÊU RA</span><p id="idea" class="idea"></p></div>
+      <div>
+        <div class="tabs"><button id="tab-diff" class="tab active">Thay đổi so với chương trình cha</button><button id="tab-code" class="tab">Toàn bộ chương trình</button></div>
+        <pre id="code" tabindex="0"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel live">
+    <div class="panel-head">
+      <div><span class="small-label">CHẠY TRỰC TIẾP</span><h2>Tiến hóa thêm một bước</h2></div>
+      <div class="actions">
+        <label>Cấu hình
+          <select id="live-mode"><option value="full">Đầy đủ</option><option value="no_evolution">Không tiến hóa</option><option value="no_context">Không ngữ cảnh</option></select>
+        </label>
+        <button id="step" class="primary">Gọi LLM 1 lần</button>
+      </div>
+    </div>
+    <p class="meta">Mỗi lần bấm là một lần gọi LLM thật, sau đó chương trình mới được chạy 5 giây và chấm điểm. Kết quả được nối vào lượt <code>live</code> và hiện ngay trên biểu đồ.</p>
+    <p id="live-result" class="result" role="status" aria-live="polite"></p>
+  </section>
+
+  <details class="panel">
+    <summary>Bảng tất cả các mẫu của lượt chạy</summary>
+    <div class="table-wrap"><table id="table"></table></div>
+  </details>
+
+  <footer>Thực nghiệm của nhóm, tái lập ở quy mô nhỏ mục B.12 của bài báo AlphaEvolve (arXiv:2506.13131). Bài báo báo cáo 2,635 với n = 26.</footer>
+</main>
+<script src="evolve.js"></script>
+</body>
+</html>

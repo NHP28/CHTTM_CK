@@ -1,0 +1,32 @@
+{
+  "source_sha256": "a654e94b47a80a84024fa1fbec1307e8e7ce555731997bab03b51450726a8ceb",
+  "rows": [
+    {
+      "program": "circle_packing",
+      "n": 26,
+      "time_budget": 10.0,
+      "valid": true,
+      "score": 2.166666666666667,
+      "seconds": 0.7195923999970546,
+      "error": ""
+    },
+    {
+      "program": "slsqp_baseline",
+      "n": 26,
+      "time_budget": 10.0,
+      "valid": true,
+      "score": 2.6041173290848114,
+      "seconds": 10.89373969999724,
+      "error": ""
+    },
+    {
+      "program": "slsqp_baseline",
+      "n": 26,
+      "time_budget": 60.0,
+      "valid": true,
+      "score": 2.6262080741081557,
+      "seconds": 51.863976199994795,
+      "error": ""
+    }
+  ]
+}

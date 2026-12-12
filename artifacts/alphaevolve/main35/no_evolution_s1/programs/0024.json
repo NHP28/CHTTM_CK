@@ -1,0 +1,8 @@
+{
+  "id": 24,
+  "parent": 0,
+  "valid": false,
+  "score": 0.0,
+  "error": "syntax error: cannot use assignment expressions with expression (line 65)",
+  "construction": null
+}

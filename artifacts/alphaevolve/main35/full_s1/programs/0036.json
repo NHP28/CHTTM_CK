@@ -1,0 +1,8 @@
+{
+  "id": 36,
+  "parent": 16,
+  "valid": false,
+  "score": 0.0,
+  "error": "with time_budget=1s: circle 0 leaves the unit square by 3.921e-01",
+  "construction": null
+}

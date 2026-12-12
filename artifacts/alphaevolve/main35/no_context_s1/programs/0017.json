@@ -1,0 +1,8 @@
+{
+  "id": 17,
+  "parent": 14,
+  "valid": false,
+  "score": 0.0,
+  "error": "circle 5 leaves the unit square by 7.767e-01",
+  "construction": null
+}

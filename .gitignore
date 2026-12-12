@@ -47,3 +47,15 @@ node_modules/
 
 # Keep README files, processed datasets, manifests, experiment artifacts/results,
 # application source, tests and reproducibility tools under version control.
+
+# AlphaEvolve: các lượt chạy thử, không dùng cho báo cáo
+/artifacts/alphaevolve/live/
+/artifacts/alphaevolve/main/
+/artifacts/alphaevolve/smoke/
+/artifacts/alphaevolve/smoke2/
+
+# AlphaEvolve: prompt gửi LLM, chỉ là log, không code nào đọc lại
+/artifacts/alphaevolve/*/*/prompts/
+
+# Cấu hình Claude Code cá nhân
+/.claude/

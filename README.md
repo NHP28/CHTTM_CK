@@ -4,6 +4,8 @@ Dự án khảo sát phương pháp tiến hóa chương trình trong bài báo 
 
 Bài toán là phân bổ các task lên cụm máy có giới hạn CPU và RAM. Mỗi task có thời điểm đến, yêu cầu tài nguyên và thời lượng chạy. Hệ thống tìm kiếm hàm chấm điểm máy chủ nhằm tăng tỷ lệ task được tiếp nhận trong hạn chờ cho phép.
 
+Thực nghiệm thứ hai, xếp hình tròn theo phụ lục B.12 của bài báo, nằm trong `alphaevolve/` và có hướng dẫn riêng tại [alphaevolve/README.md](alphaevolve/README.md). Phần còn lại của file này nói về bài lập lịch.
+
 ## Phương pháp
 
 Chương trình bắt đầu từ Best Fit và tìm các biểu thức ưu tiên mới theo quy trình:
